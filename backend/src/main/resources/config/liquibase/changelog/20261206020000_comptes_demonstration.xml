@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        Comptes de démonstration nommés (contexte "dev" uniquement, jamais en production).
+        Ils remplacent les comptes génériques « admin » et « gestionnaire » créés par JHipster
+        (fichier data/user.csv du changeset initial, que l'on ne modifie pas : Liquibase refuserait
+        de démarrer sur une base existante si un changeset déjà appliqué changeait).
+
+        | Identifiant     | Mot de passe  | Profil                                   |
+        | mariama.sall    | Admin2026!    | Administratrice (cheffe du service)      |
+        | fatou.diop      | Gestion2026!  | Gestionnaire (chargée de coopération)    |
+        | ousmane.ndiaye  | Gestion2026!  | Gestionnaire (chargé de coopération)     |
+
+        Personnes FICTIVES, adresses en « .test » (domaine réservé, aucun e-mail réel).
+        Les mots de passe sont enregistrés chiffrés (BCrypt), comme le fait l'application.
+        Ce sont des mots de passe de DÉMONSTRATION : à changer avant toute mise en production.
+    -->
+
+    <changeSet id="20261206020000-comptes" author="cooperation" context="dev">
+        <loadData file="../demo/utilisateur.csv" relativeToChangelogFile="true" separator=";" tableName="jhi_user" usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="activated" type="boolean"/>
+        </loadData>
+        <loadData file="../demo/utilisateur_role.csv" relativeToChangelogFile="true" separator=";" tableName="jhi_user_authority" usePreparedStatements="true">
+            <column name="user_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <!-- Suppression des comptes génériques de JHipster (admin/admin et gestionnaire/gestionnaire) -->
+    <changeSet id="20261206020000-suppression-comptes-generiques" author="cooperation" context="dev">
+        <delete tableName="jhi_user_authority">
+            <where>user_id in (1, 2)</where>
+        </delete>
+        <delete tableName="jhi_user">
+            <where>id in (1, 2)</where>
+        </delete>
+    </changeSet>
+</databaseChangeLog>

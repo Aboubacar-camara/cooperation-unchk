@@ -1,0 +1,4 @@
+id;login;password_hash;first_name;last_name;email;image_url;activated;lang_key;created_by;last_modified_by
+10;mariama.sall;$2a$10$QenSmQPE0FLGTxQp3tE3YuXt5t8/T0rD1PdJm5A.E.Aia/Ad7Xqo.;Mariama;Sall;mariama.sall@unchk.test;;true;fr;system;system
+11;fatou.diop;$2a$10$H6Sc8Zpdmigwm48K6QoCW.YnjEC6gMZ43CUcAB4EPdsC2.loutw/G;Fatou;Diop;fatou.diop@unchk.test;;true;fr;system;system
+12;ousmane.ndiaye;$2a$10$H6Sc8Zpdmigwm48K6QoCW.YnjEC6gMZ43CUcAB4EPdsC2.loutw/G;Ousmane;Ndiaye;ousmane.ndiaye@unchk.test;;true;fr;system;system

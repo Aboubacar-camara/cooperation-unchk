@@ -30,5 +30,7 @@
     <include file="config/liquibase/changelog/20261206000000_donnees_demonstration.xml" relativeToChangelogFile="false"/>
     <!-- Table ajoutée à la main : demandes du formulaire « Devenir partenaire » -->
     <include file="config/liquibase/changelog/20261206010000_added_entity_DemandePartenariat.xml" relativeToChangelogFile="false"/>
+    <!-- Comptes de démonstration nommés (contexte dev) : remplacent admin/admin et gestionnaire/gestionnaire -->
+    <include file="config/liquibase/changelog/20261206020000_comptes_demonstration.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>
