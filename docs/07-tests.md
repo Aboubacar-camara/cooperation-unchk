@@ -94,7 +94,7 @@ Nous les avons conservés ; certains ont été adaptés car l'utilisateur de tes
 
 ## 7.4 Tests unitaires du frontend
 
-Commande : `cd frontend && npm test` — **18 tests** dans 9 fichiers.
+Commande : `cd frontend && npm test` — **19 tests** dans 10 fichiers.
 
 | Fichier | Vérification |
 |---|---|
@@ -106,6 +106,7 @@ Commande : `cd frontend && npm test` — **18 tests** dans 9 fichiers.
 | `section-partenaires.spec.ts` | Calcul des initiales affichées dans la pastille d'un partenaire |
 | `modeles-documents.spec.ts` | Un modèle doit être un PDF, DOC ou DOCX de 10 Mo au maximum |
 | `administration.spec.ts` | Le profil (administrateur, gestionnaire, aucun) est déduit des rôles ; changer de profil conserve `ROLE_USER` |
+| `connexion.spec.ts` | Le message d’erreur distingue mauvais identifiants (401), serveur arrêté et refus du serveur (403…) |
 | `app.spec.ts` | Le composant racine se crée |
 
 Les règles du formulaire sont testées côté frontend **et** côté backend : le frontend les vérifie pour aider l'utilisateur
@@ -147,7 +148,7 @@ Dernière exécution (6 décembre 2026) :
 | Commande | Résultat |
 |---|---|
 | `./mvnw verify` (backend) | **99 tests unitaires** et **358 tests d'intégration** réussis, 0 échec (dont les 15 + 10 + 10 + 4 tests écrits par nous) |
-| `npm test` (frontend) | **18 tests** réussis dans 9 fichiers, 0 échec |
+| `npm test` (frontend) | **19 tests** réussis dans 10 fichiers, 0 échec |
 | `npm run build` (frontend) | compilation de production réussie |
 
 ## 7.7 Limites
