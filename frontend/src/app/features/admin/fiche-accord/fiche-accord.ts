@@ -23,7 +23,7 @@ import {
   tailleLisible,
 } from '../../../core/utils/fichiers';
 import { StatusBadgeComponent } from '../../../shared/status-badge/status-badge';
-import { verifierScan } from '../formulaire-accord/regles-formulaire';
+import { dateRealisationSiRealisee, verifierScan } from '../formulaire-accord/regles-formulaire';
 
 type FiltreActivites = 'TOUTES' | 'PROGRAMMEE' | 'REALISEE';
 
@@ -74,6 +74,20 @@ export class FicheAccordComponent {
     description: [''],
   });
 
+  // --- Déroulement d'une activité (statut, date de réalisation, compte rendu) ---
+  /** Identifiant de l'activité dont le formulaire « déroulement » est ouvert (une seule à la fois). */
+  protected readonly activiteEnCours = signal<number | null>(null);
+  protected readonly envoiDeroulement = signal(false);
+  protected readonly formulaireDeroulement = inject(FormBuilder).nonNullable.group(
+    {
+      statut: ['REALISEE' as StatutActivite, Validators.required],
+      dateRealisation: [''],
+      lieu: ['', Validators.maxLength(150)],
+      description: [''],
+    },
+    { validators: dateRealisationSiRealisee },
+  );
+
   // --- Version scannée ---
   protected readonly versionSignee = computed(
     () => this.fiche()?.documents.find((d) => d.typeDocument === 'VERSION_SIGNEE') ?? null,
@@ -114,8 +128,13 @@ export class FicheAccordComponent {
   }
 
   /** « Visioconférence · bilan des mobilités 2026 » */
+  /** Ligne d'information sous le titre : lieu et, si elle est réalisée, la date prévue d'origine. */
   protected detailActivite(a: Activite): string {
-    return [a.lieu, a.description].filter((texte) => !!texte).join(' · ');
+    const prevue =
+      a.statut === 'REALISEE' && a.dateRealisation && a.dateRealisation !== a.datePrevue
+        ? `prévue le ${a.datePrevue.split('-').reverse().join('/')}`
+        : null;
+    return [a.lieu, prevue].filter((texte) => !!texte).join(' · ');
   }
 
   protected initiales(nom: string): string {
@@ -162,6 +181,54 @@ export class FicheAccordComponent {
           this.charger(f.accord.id!);
         },
         error: () => this.erreur.set("L'activité n'a pas pu être enregistrée."),
+      });
+  }
+
+  /**
+   * Ouvre le formulaire « déroulement » d'une activité, prérempli.
+   * Pour une activité encore programmée, on propose directement « Réalisée » à la date prévue.
+   */
+  protected ouvrirDeroulement(a: Activite): void {
+    const programmee = a.statut === 'PROGRAMMEE';
+    this.formulaireDeroulement.reset({
+      statut: programmee ? 'REALISEE' : a.statut,
+      dateRealisation: a.dateRealisation ?? (programmee ? a.datePrevue : ''),
+      lieu: a.lieu ?? '',
+      description: a.description ?? '',
+    });
+    this.activiteEnCours.set(a.id ?? null);
+  }
+
+  /** Enregistre le déroulement : l'activité complète est renvoyée au backend (PUT /api/activites/{id}). */
+  protected enregistrerDeroulement(a: Activite): void {
+    const f = this.fiche();
+    if (!f || this.formulaireDeroulement.invalid) {
+      this.formulaireDeroulement.markAllAsTouched();
+      return;
+    }
+    const v = this.formulaireDeroulement.getRawValue();
+    this.envoiDeroulement.set(true);
+    this.activiteService
+      .modifier({
+        ...a,
+        statut: v.statut,
+        // Une activité qui n'est pas réalisée n'a pas de date de réalisation
+        dateRealisation: v.statut === 'REALISEE' ? v.dateRealisation : null,
+        lieu: v.lieu.trim() || null,
+        description: v.description.trim() || null,
+        accord: { id: f.accord.id! },
+      })
+      .subscribe({
+        next: () => {
+          this.envoiDeroulement.set(false);
+          this.activiteEnCours.set(null);
+          this.afficherMessage("Le déroulement de l'activité a été enregistré.");
+          this.charger(f.accord.id!);
+        },
+        error: () => {
+          this.envoiDeroulement.set(false);
+          this.erreur.set("Le déroulement de l'activité n'a pas pu être enregistré.");
+        },
       });
   }
 

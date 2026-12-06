@@ -171,15 +171,75 @@
               </div>
               <div class="activite-texte">
                 <div class="activite-titre">{{ a.titre }}</div>
-                <div class="secondaire">{{ detailActivite(a) }}</div>
+                @if (detailActivite(a)) {
+                  <div class="secondaire">{{ detailActivite(a) }}</div>
+                }
+                @if (a.description) {
+                  <p class="deroulement">{{ a.description }}</p>
+                }
               </div>
-              <span
-                class="pastille-info"
-                [class.verte]="a.statut === 'REALISEE'"
-                [class.grise]="a.statut === 'ANNULEE'"
-                >{{ libellesStatutActivite[a.statut] }}</span
-              >
+              <div class="activite-actions">
+                <span
+                  class="pastille-info"
+                  [class.verte]="a.statut === 'REALISEE'"
+                  [class.grise]="a.statut === 'ANNULEE'"
+                  >{{ libellesStatutActivite[a.statut] }}</span
+                >
+                @if (activiteEnCours() !== a.id) {
+                  <button type="button" class="btn-lien" (click)="ouvrirDeroulement(a)">
+                    {{ a.statut === 'PROGRAMMEE' ? 'Renseigner le déroulement' : 'Modifier' }}
+                  </button>
+                }
+              </div>
             </div>
+
+            <!-- Formulaire « déroulement » : statut, date de réalisation, compte rendu -->
+            @if (activiteEnCours() === a.id) {
+              <form
+                class="nouvelle-activite"
+                [formGroup]="formulaireDeroulement"
+                (ngSubmit)="enregistrerDeroulement(a)"
+                novalidate
+                [attr.aria-label]="'Déroulement de « ' + a.titre + ' »'"
+              >
+                <label class="fld">
+                  Statut
+                  <select formControlName="statut">
+                    <option value="PROGRAMMEE">Programmée</option>
+                    <option value="REALISEE">Réalisée</option>
+                    <option value="ANNULEE">Annulée</option>
+                  </select>
+                </label>
+                @if (formulaireDeroulement.controls.statut.value === 'REALISEE') {
+                  <label class="fld">
+                    Date de réalisation *
+                    <input type="date" formControlName="dateRealisation" />
+                    @if (formulaireDeroulement.hasError('dateRealisationManquante')) {
+                      <span class="erreur-champ"
+                        >Indiquez la date à laquelle l'activité a eu lieu.</span
+                      >
+                    }
+                  </label>
+                }
+                <label class="fld">Lieu<input type="text" formControlName="lieu" /></label>
+                <label class="fld large">
+                  Déroulement / compte rendu
+                  <textarea
+                    formControlName="description"
+                    rows="4"
+                    placeholder="Participants, points abordés, résultats, suites à donner…"
+                  ></textarea>
+                </label>
+                <div class="boutons-activite">
+                  <button type="button" class="btn-lien" (click)="activiteEnCours.set(null)">
+                    Annuler
+                  </button>
+                  <button type="submit" class="btn-admin" [disabled]="envoiDeroulement()">
+                    {{ envoiDeroulement() ? 'Enregistrement…' : 'Enregistrer le déroulement' }}
+                  </button>
+                </div>
+              </form>
+            }
           } @empty {
             <p class="vide">Aucune activité pour ce filtre.</p>
           }

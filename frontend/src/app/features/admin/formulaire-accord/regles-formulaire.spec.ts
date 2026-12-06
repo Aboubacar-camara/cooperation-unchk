@@ -4,6 +4,7 @@ import {
   auMoinsUnPresident,
   avenantAvecParent,
   dateFinApresSignature,
+  dateRealisationSiRealisee,
   partenaireRenseigne,
   verifierScan,
 } from './regles-formulaire';
@@ -64,5 +65,15 @@ describe('Règles du formulaire d’accord', () => {
       type: 'application/pdf',
     });
     expect(verifierScan(gros)).toContain('10 Mo');
+  });
+
+  it('exige la date de réalisation d’une activité réalisée', () => {
+    const groupe = (statut: string, date: string) =>
+      dateRealisationSiRealisee(
+        new FormGroup({ statut: new FormControl(statut), dateRealisation: new FormControl(date) }),
+      );
+    expect(groupe('REALISEE', '')).toEqual({ dateRealisationManquante: true });
+    expect(groupe('REALISEE', '2026-11-20')).toBeNull();
+    expect(groupe('PROGRAMMEE', '')).toBeNull();
   });
 });

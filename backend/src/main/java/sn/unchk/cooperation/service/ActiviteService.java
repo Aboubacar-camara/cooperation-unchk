@@ -39,6 +39,8 @@ public class ActiviteService {
      */
     public ActiviteDTO save(ActiviteDTO activiteDTO) {
         LOG.debug("Request to save Activite : {}", activiteDTO);
+        // Règle métier : une activité réalisée a une date de réalisation
+        ActiviteRegles.valider(activiteDTO.getStatut(), activiteDTO.getDateRealisation());
         Activite activite = activiteMapper.toEntity(activiteDTO);
         activite = activiteRepository.save(activite);
         return activiteMapper.toDto(activite);
@@ -52,6 +54,8 @@ public class ActiviteService {
      */
     public ActiviteDTO update(ActiviteDTO activiteDTO) {
         LOG.debug("Request to update Activite : {}", activiteDTO);
+        // Règle métier : une activité réalisée a une date de réalisation
+        ActiviteRegles.valider(activiteDTO.getStatut(), activiteDTO.getDateRealisation());
         Activite activite = activiteMapper.toEntity(activiteDTO);
         activite = activiteRepository.save(activite);
         return activiteMapper.toDto(activite);
@@ -70,7 +74,8 @@ public class ActiviteService {
             .findById(activiteDTO.getId())
             .map(existingActivite -> {
                 activiteMapper.partialUpdate(existingActivite, activiteDTO);
-
+                // Règle métier vérifiée sur l'activité complète, après fusion des champs envoyés
+                ActiviteRegles.valider(existingActivite.getStatut(), existingActivite.getDateRealisation());
                 return existingActivite;
             })
             .map(activiteRepository::save)

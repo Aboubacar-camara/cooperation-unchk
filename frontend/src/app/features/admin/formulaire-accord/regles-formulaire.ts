@@ -60,3 +60,15 @@ export function verifierScan(fichier: File): string | null {
   if (fichier.size > TAILLE_MAX_SCAN) return 'La version scannée ne doit pas dépasser 10 Mo.';
   return null;
 }
+
+/**
+ * Une activité « réalisée » doit indiquer sa date de réalisation
+ * (validateur du formulaire « déroulement » de la fiche ; même règle que ActiviteRegles.java).
+ */
+export const dateRealisationSiRealisee: ValidatorFn = (
+  groupe: AbstractControl,
+): ValidationErrors | null => {
+  const statut = groupe.get('statut')?.value;
+  const date = groupe.get('dateRealisation')?.value;
+  return statut === 'REALISEE' && !date ? { dateRealisationManquante: true } : null;
+};
