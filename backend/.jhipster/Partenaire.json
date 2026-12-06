@@ -1,0 +1,89 @@
+{
+  "annotations": {
+    "changelogDate": "20231221022639"
+  },
+  "applications": ["cooperation"],
+  "documentation": "Organisme avec lequel l'UNCHK signe des accords (université, entreprise, agence...).",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nom",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "200"
+    },
+    {
+      "fieldName": "sigle",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "30"
+    },
+    {
+      "fieldName": "typeOrganisme",
+      "fieldType": "TypeOrganisme",
+      "fieldTypeDocumentation": "Nature de l'organisme partenaire.",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "UNIVERSITE,INSTITUT,ENTREPRISE,ORGANISATION,COLLECTIVITE"
+    },
+    {
+      "fieldName": "pays",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "ville",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "region",
+      "fieldType": "Region",
+      "fieldTypeDocumentation": "Zone géographique d'un partenaire (utilisée pour la cartographie et les statistiques).",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "SENEGAL,AFRIQUE,EUROPE,AMERIQUES,ASIE"
+    },
+    {
+      "fieldName": "latitude",
+      "fieldType": "Double",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "90",
+      "fieldValidateRulesMin": "-90"
+    },
+    {
+      "fieldName": "longitude",
+      "fieldType": "Double",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "180",
+      "fieldValidateRulesMin": "-180"
+    },
+    {
+      "fieldName": "siteWeb",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Partenaire",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "documentation": "Un partenaire peut avoir plusieurs accords.",
+      "otherEntityName": "accord",
+      "otherEntityRelationshipName": "partenaire",
+      "relationshipName": "accord",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

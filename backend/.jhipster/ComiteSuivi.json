@@ -1,0 +1,43 @@
+{
+  "annotations": {
+    "changelogDate": "20231221022939"
+  },
+  "applications": ["cooperation"],
+  "documentation": "Comité chargé du suivi de la mise en œuvre d'un accord.",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nom",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "200"
+    },
+    {
+      "fieldName": "dateCreation",
+      "fieldType": "LocalDate"
+    }
+  ],
+  "name": "ComiteSuivi",
+  "relationships": [
+    {
+      "documentation": "Chaque accord a au plus un comité de suivi.",
+      "otherEntityField": "reference",
+      "otherEntityName": "accord",
+      "otherEntityRelationshipName": "comiteSuivi",
+      "relationshipName": "accord",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "documentation": "Un comité de suivi compte plusieurs membres.",
+      "otherEntityName": "membreComite",
+      "otherEntityRelationshipName": "comite",
+      "relationshipName": "membre",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

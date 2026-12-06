@@ -1,0 +1,23 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "cooperation",
+    "buildTool": "maven",
+    "cacheProvider": "no",
+    "creationTimestamp": 1703125539459,
+    "devDatabaseType": "postgresql",
+    "enableHibernateCache": false,
+    "entities": ["Partenaire", "Accord", "DocumentAccord", "ComiteSuivi", "MembreComite", "Activite", "ModeleDocument"],
+    "jhipsterVersion": "9.5.0",
+    "jwtSecretKey": "NTlkYTQxYzgwY2Y1YWVmMTBmZmUyYzhjODUxZjMwYmVjMjAwNzM4YmYxMzVmOGNmY2RmMWEzNWU2YmJhMWYyMThlZjMwZjFhYjU2NWM2NDgyZTJhNDQ1ZGEwYjUyNmE3Mzk1M2I1NjY5OGFhZDkxZGVmOGYwOTc0NjU1NzIyYWE=",
+    "languages": ["fr", "en"],
+    "lastLiquibaseTimestamp": 1703125959000,
+    "nativeLanguage": "fr",
+    "packageName": "sn.unchk.cooperation",
+    "prodDatabaseType": "postgresql",
+    "serverPort": "8080",
+    "skipClient": true,
+    "testFrameworks": []
+  }
+}

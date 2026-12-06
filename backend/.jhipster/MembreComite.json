@@ -1,0 +1,56 @@
+{
+  "annotations": {
+    "changelogDate": "20231221023039"
+  },
+  "applications": ["cooperation"],
+  "documentation": "Membre d'un comité de suivi.",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nomComplet",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "fonction",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "role",
+      "fieldType": "RoleComite",
+      "fieldTypeDocumentation": "Rôle d'un membre dans le comité de suivi.",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PRESIDENT,CO_PRESIDENT,SECRETAIRE,MEMBRE"
+    },
+    {
+      "fieldName": "etablissement",
+      "fieldType": "Etablissement",
+      "fieldTypeDocumentation": "Établissement auquel appartient un membre du comité.",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "UNCHK,PARTENAIRE"
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    }
+  ],
+  "name": "MembreComite",
+  "relationships": [
+    {
+      "otherEntityField": "nom",
+      "otherEntityName": "comiteSuivi",
+      "otherEntityRelationshipName": "membre",
+      "relationshipName": "comite",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

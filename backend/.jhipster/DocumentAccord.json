@@ -1,0 +1,42 @@
+{
+  "annotations": {
+    "changelogDate": "20231221022839"
+  },
+  "applications": ["cooperation"],
+  "documentation": "Fichier rattaché à un accord (version scannée signée, compte rendu...).",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nomFichier",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "typeDocument",
+      "fieldType": "TypeDocument",
+      "fieldTypeDocumentation": "Nature d'un document rattaché à un accord.",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "VERSION_SIGNEE,AVENANT,COMPTE_RENDU,AUTRE"
+    },
+    {
+      "fieldName": "fichier",
+      "fieldType": "Blob",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "DocumentAccord",
+  "relationships": [
+    {
+      "otherEntityField": "reference",
+      "otherEntityName": "accord",
+      "otherEntityRelationshipName": "document",
+      "relationshipName": "accord",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

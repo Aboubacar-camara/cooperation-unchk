@@ -1,0 +1,56 @@
+{
+  "annotations": {
+    "changelogDate": "20231221023139"
+  },
+  "applications": ["cooperation"],
+  "documentation": "Activité réalisée ou programmée dans le cadre d'un accord.",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "titre",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "datePrevue",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "dateRealisation",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "statut",
+      "fieldType": "StatutActivite",
+      "fieldTypeDocumentation": "Avancement d'une activité menée dans le cadre d'un accord.",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PROGRAMMEE,REALISEE,ANNULEE"
+    },
+    {
+      "fieldName": "lieu",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    }
+  ],
+  "name": "Activite",
+  "relationships": [
+    {
+      "otherEntityField": "reference",
+      "otherEntityName": "accord",
+      "otherEntityRelationshipName": "activite",
+      "relationshipName": "accord",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

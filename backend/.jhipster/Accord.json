@@ -1,0 +1,119 @@
+{
+  "annotations": {
+    "changelogDate": "20231221022739"
+  },
+  "applications": ["cooperation"],
+  "documentation": "Accord de coopération signé (ou en négociation) avec un partenaire.",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "reference",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "30"
+    },
+    {
+      "fieldName": "intitule",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "TypeAccord",
+      "fieldTypeDocumentation": "Type d'accord de coopération.",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACCORD_CADRE,CONVENTION_SPECIFIQUE,MEMORANDUM,AVENANT"
+    },
+    {
+      "fieldName": "domaine",
+      "fieldType": "DomaineCooperation",
+      "fieldTypeDocumentation": "Domaine principal de la coopération.",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "FORMATION,RECHERCHE,MOBILITE,STAGES"
+    },
+    {
+      "fieldName": "objet",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "dateSignature",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "dateEntreeVigueur",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dateFin",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "reconduction",
+      "fieldType": "Reconduction",
+      "fieldTypeDocumentation": "Mode de reconduction d'un accord à son échéance.",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "AUCUNE,TACITE,EXPRESSE"
+    },
+    {
+      "fieldName": "statut",
+      "fieldType": "StatutAccord",
+      "fieldTypeDocumentation": "Statut d'un accord (ECHEANCE_PROCHE est calculé : date de fin à moins de 90 jours).",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "EN_NEGOCIATION,ACTIF,ECHEANCE_PROCHE,EXPIRE"
+    },
+    {
+      "fieldName": "visiblePublic",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Accord",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "documentation": "Un accord possède plusieurs documents.",
+      "otherEntityName": "documentAccord",
+      "otherEntityRelationshipName": "accord",
+      "relationshipName": "document",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "documentation": "Un accord donne lieu à plusieurs activités.",
+      "otherEntityName": "activite",
+      "otherEntityRelationshipName": "accord",
+      "relationshipName": "activite",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "documentation": "Un avenant modifie un accord existant : l'accord parent.",
+      "otherEntityField": "reference",
+      "otherEntityName": "accord",
+      "relationshipName": "accordParent",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "comiteSuivi",
+      "otherEntityRelationshipName": "accord",
+      "relationshipName": "comiteSuivi",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityField": "nom",
+      "otherEntityName": "partenaire",
+      "otherEntityRelationshipName": "accord",
+      "relationshipName": "partenaire",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

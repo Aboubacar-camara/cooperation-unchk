@@ -1,0 +1,37 @@
+{
+  "annotations": {
+    "changelogDate": "20231221023239"
+  },
+  "applications": ["cooperation"],
+  "documentation": "Modèle de document proposé au téléchargement (site public si publié).",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "titre",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "200"
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "TypeModele",
+      "fieldTypeDocumentation": "Catégorie d'un modèle de document téléchargeable.",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "MODELE_ACCORD,MODELE_AVENANT,LISTE_CONVENTIONS,AUTRE"
+    },
+    {
+      "fieldName": "fichier",
+      "fieldType": "Blob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "publie",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "ModeleDocument",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}
