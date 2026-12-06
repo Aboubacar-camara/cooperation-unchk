@@ -1,0 +1,136 @@
+// Styles communs aux écrans de gestion (Partenaires, Modèles de documents, Administration).
+// Tableau et formulaire repris de la recherche des accords (maquette 03) et de la fiche (maquette 04).
+
+.barre-filtres {
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+
+  .fld {
+    flex: 1 1 200px;
+  }
+}
+
+.bloc-tableau {
+  padding: 0;
+  overflow: hidden;
+}
+.compteur {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--separateur);
+  font-size: 14px;
+  color: var(--texte-2);
+  strong {
+    color: var(--marine);
+  }
+}
+.defilable {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 760px;
+}
+thead tr {
+  text-align: left;
+  color: var(--texte-2);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #f7f9fb;
+}
+th {
+  padding: 12px;
+  font-weight: 600;
+}
+tbody tr {
+  border-top: 1px solid var(--separateur);
+}
+td {
+  padding: 14px 12px;
+  vertical-align: top;
+}
+.premiere {
+  padding-left: 20px;
+}
+.derniere {
+  padding-right: 20px;
+}
+.principal {
+  font-weight: 600;
+  color: var(--marine);
+}
+.secondaire {
+  color: var(--texte-2);
+  font-size: 13px;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.actions-ligne {
+  text-align: right;
+  white-space: nowrap;
+
+  button + button {
+    margin-left: 14px;
+  }
+}
+// Bouton « Supprimer » : même lien que .btn-lien, en orange
+.btn-lien.danger {
+  color: var(--orange-texte);
+}
+
+// Formulaire d'ajout / modification affiché au-dessus du tableau
+.formulaire-gestion {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+
+  .card-titre,
+  .large,
+  .aide,
+  .alerte,
+  .boutons {
+    grid-column: 1 / -1;
+  }
+  .card-titre {
+    margin-bottom: 0;
+  }
+}
+.aide {
+  font-size: 13px;
+  color: var(--texte-2);
+  margin: 0;
+}
+.case {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte-3);
+  min-height: 42px;
+}
+.boutons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+}
+.btn2.petit {
+  min-height: 36px;
+  font-size: 13px;
+}
+
+// Message de confirmation ou d'erreur après une action (« … a été ajouté »)
+.message-info {
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--marine);
+}

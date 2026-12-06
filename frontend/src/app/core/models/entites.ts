@@ -113,3 +113,27 @@ export interface Compte {
   langKey?: string;
   authorities: string[];
 }
+
+/** Demande reçue par le formulaire « Devenir partenaire » (réponse de GET /api/demandes-partenariat). */
+export interface DemandePartenariat {
+  id: number;
+  etablissement: string;
+  email: string;
+  projet: string;
+  dateDemande: string; // date et heure ISO, ex. « 2026-12-06T09:30:00Z »
+  traitee: boolean;
+}
+
+/** Compte utilisateur vu par l'administrateur (AdminUserDTO de JHipster, /api/admin/users). */
+export interface UtilisateurAdmin {
+  id: number;
+  login: string;
+  firstName?: string | null;
+  lastName?: string | null;
+  email?: string | null;
+  activated: boolean;
+  langKey?: string | null;
+  authorities: string[];
+  createdDate?: string | null;
+  lastModifiedDate?: string | null;
+}
