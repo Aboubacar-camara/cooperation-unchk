@@ -34,6 +34,9 @@ export interface Partenaire {
 export interface AccordReference {
   id: number;
   reference?: string;
+  /** Renseignés pour l'accord parent (« AC-2021-003 · Accord-cadre »). */
+  type?: TypeAccord;
+  intitule?: string;
 }
 
 export interface Accord {
@@ -50,8 +53,8 @@ export interface Accord {
   statut: StatutAccord;
   visiblePublic: boolean;
   accordParent?: AccordReference | null;
-  /** Le backend renvoie seulement { id, nom } du partenaire. */
-  partenaire: { id: number; nom?: string };
+  /** Le backend renvoie un résumé du partenaire : id, nom, pays, ville et région. */
+  partenaire: { id: number; nom?: string; pays?: string; ville?: string | null; region?: Region };
 }
 
 export interface DocumentAccord {

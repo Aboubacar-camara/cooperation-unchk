@@ -250,3 +250,208 @@ a:hover {
   font-size: 40px;
   line-height: 1.05;
 }
+
+// =============================================================================
+// Espace gestionnaire (maquettes 03 à 06) : classes communes aux écrans admin
+// =============================================================================
+
+// Conteneur d'une page admin (balise <main> des maquettes 03 à 06)
+.page-admin {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+// Titre H1 des pages admin
+.titre-admin {
+  margin: 6px 0 0;
+  font-family: var(--police-titre);
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+// Ligne « fil d'Ariane + titre » à gauche, boutons à droite
+.entete-page {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+// Carte blanche des écrans admin (.card des maquettes)
+.card {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  padding: 24px;
+  box-shadow: var(--ombre-carte);
+}
+.card-titre {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+// Bouton principal des écrans admin (lien ou bouton bleu, rayon 8px)
+.btn-admin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bleu);
+  color: var(--blanc);
+  text-decoration: none;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  min-height: 44px;
+  cursor: pointer;
+  &:hover:not(:disabled) {
+    background: var(--bleu-fonce);
+    color: var(--blanc);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+// Bouton secondaire (.btn2 des maquettes)
+.btn2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--blanc);
+  color: var(--marine);
+  border: 1px solid var(--bordure-champ);
+  padding: 0 16px;
+  border-radius: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: none;
+  &:hover {
+    color: var(--marine);
+    border-color: var(--marine);
+  }
+}
+
+// Bouton présenté comme un lien
+.btn-lien {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--bleu);
+  cursor: pointer;
+  min-height: 36px;
+  &:hover {
+    color: var(--bleu-fonce);
+    text-decoration: underline;
+  }
+}
+
+// Champ de formulaire admin (.fld des maquettes 03 et 05)
+.fld {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texte-3);
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--marine);
+    border: 1px solid var(--bordure-champ);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--blanc);
+    min-height: 42px;
+    width: 100%;
+  }
+  input[readonly] {
+    background: var(--fond);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--bleu);
+    outline-offset: 1px;
+  }
+  .ng-invalid.ng-touched {
+    border-color: var(--orange-texte);
+  }
+}
+
+// Pastille de filtre des écrans admin (statuts, activités) : sélection = fond bleu
+.chip-admin {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0 14px;
+  min-height: 36px;
+  cursor: pointer;
+  border: 1px solid var(--bordure-champ);
+  background: var(--blanc);
+  color: var(--texte-3);
+  &[aria-pressed='true'] {
+    border-color: var(--bleu);
+    background: var(--bleu);
+    color: var(--blanc);
+  }
+}
+
+// Pastille d'information (« Visible sur le site public », « Programmée »...)
+.pastille-info {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--fond-bleu);
+  color: var(--bleu-fonce);
+  &.verte {
+    background: var(--fond-vert);
+    color: var(--vert-texte);
+  }
+  &.grise {
+    background: var(--fond-gris);
+    color: var(--texte-3);
+  }
+  &.orange {
+    background: var(--fond-orange);
+    color: var(--orange-texte);
+  }
+}
+
+// Message de chargement / vide
+.message-vide {
+  padding: 40px;
+  text-align: center;
+  color: var(--texte-2);
+  font-size: 14px;
+}

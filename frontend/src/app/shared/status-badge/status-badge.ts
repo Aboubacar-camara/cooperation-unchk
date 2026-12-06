@@ -5,10 +5,13 @@ import { LIBELLES_STATUT_ACCORD, StatutAccord } from '../../core/models/enumerat
  * Pastille de statut d'un accord (DESIGN.md §4) :
  * Actif (vert), Échéance proche (orange), En négociation (bleu), Expiré (gris).
  * Utilisation : <app-status-badge [statut]="accord.statut" />
+ * Un complément facultatif s'ajoute après le libellé : « Échéance proche · 39 jours » (fiche accord).
  */
 @Component({
   selector: 'app-status-badge',
-  template: `<span [class]="'pastille ' + statut().toLowerCase()">{{ libelle() }}</span>`,
+  template: `<span [class]="'pastille ' + statut().toLowerCase()"
+    >{{ libelle() }}{{ complement() ? ' · ' + complement() : '' }}</span
+  >`,
   styles: `
     .pastille {
       display: inline-block;
@@ -38,5 +41,6 @@ import { LIBELLES_STATUT_ACCORD, StatutAccord } from '../../core/models/enumerat
 })
 export class StatusBadgeComponent {
   readonly statut = input.required<StatutAccord>();
+  readonly complement = input<string | null>(null);
   protected readonly libelle = computed(() => LIBELLES_STATUT_ACCORD[this.statut()]);
 }
