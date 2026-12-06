@@ -44,8 +44,14 @@ public class SecurityConfiguration {
                     .requestMatchers("/api/activate").permitAll()
                     .requestMatchers("/api/account/reset-password/init").permitAll()
                     .requestMatchers("/api/account/reset-password/finish").permitAll()
+                    // API publique en lecture seule (site public de la coopération)
+                    .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()
+                    .requestMatchers(HttpMethod.POST, "/api/public/demandes-partenariat").permitAll()
                     .requestMatchers("/api/admin/**").hasAuthority(AuthoritiesConstants.ADMIN)
-                    .requestMatchers("/api/**").authenticated()
+                    // Compte connecté (profil, changement de mot de passe) : tout utilisateur authentifié
+                    .requestMatchers("/api/account/**").authenticated()
+                    // Toutes les autres API métier : réservées aux administrateurs et gestionnaires
+                    .requestMatchers("/api/**").hasAnyAuthority(AuthoritiesConstants.ADMIN, AuthoritiesConstants.GESTIONNAIRE)
                     .requestMatchers("/v3/api-docs/**").hasAuthority(AuthoritiesConstants.ADMIN)
                     .requestMatchers("/management/health").permitAll()
                     .requestMatchers("/management/health/**").permitAll()
