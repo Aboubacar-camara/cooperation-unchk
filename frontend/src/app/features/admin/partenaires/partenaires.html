@@ -1,0 +1,242 @@
+<div class="entete-page">
+  <div>
+    <div class="fil-ariane">
+      <a routerLink="/admin/tableau-de-bord">Tableau de bord</a> / Partenaires
+    </div>
+    <h1 class="titre-admin">Partenaires</h1>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn-admin" (click)="nouveau()">+ Nouveau partenaire</button>
+  </div>
+</div>
+
+@if (message()) {
+  <div class="card message-info" role="status">{{ message() }}</div>
+}
+
+@if (formulaireOuvert()) {
+  <form
+    class="card formulaire-gestion"
+    [formGroup]="formulaire"
+    (ngSubmit)="enregistrer()"
+    novalidate
+  >
+    <h2 class="card-titre">
+      {{ idEnModification() ? 'Modifier le partenaire' : 'Nouveau partenaire' }}
+    </h2>
+
+    <label class="fld large">
+      Nom de l'organisme *
+      <input type="text" formControlName="nom" />
+      @if (formulaire.controls.nom.invalid && formulaire.controls.nom.touched) {
+        <span class="erreur-champ">Le nom est obligatoire.</span>
+      }
+    </label>
+    <label class="fld">Sigle<input type="text" formControlName="sigle" /></label>
+    <label class="fld">
+      Type d'organisme *
+      <select formControlName="typeOrganisme">
+        @for (t of types; track t) {
+          <option [value]="t">{{ libellesType[t] }}</option>
+        }
+      </select>
+    </label>
+    <label class="fld">
+      Pays *
+      <input type="text" formControlName="pays" list="liste-pays" (change)="paysChoisi()" />
+      <datalist id="liste-pays">
+        @for (p of pays; track p.nom) {
+          <option [value]="p.nom"></option>
+        }
+      </datalist>
+      @if (formulaire.controls.pays.invalid && formulaire.controls.pays.touched) {
+        <span class="erreur-champ">Le pays est obligatoire.</span>
+      }
+    </label>
+    <label class="fld">Ville<input type="text" formControlName="ville" /></label>
+    <label class="fld">
+      Région *
+      <select formControlName="region">
+        @for (r of regions; track r) {
+          <option [value]="r">{{ libellesRegion[r] }}</option>
+        }
+      </select>
+    </label>
+    <label class="fld">
+      Latitude
+      <input type="number" step="any" formControlName="latitude" placeholder="ex. 14.6928" />
+      @if (formulaire.controls.latitude.invalid) {
+        <span class="erreur-champ">Entre -90 et 90.</span>
+      }
+    </label>
+    <label class="fld">
+      Longitude
+      <input type="number" step="any" formControlName="longitude" placeholder="ex. -17.4467" />
+      @if (formulaire.controls.longitude.invalid) {
+        <span class="erreur-champ">Entre -180 et 180.</span>
+      }
+    </label>
+    <p class="aide">
+      Les coordonnées GPS de la ville placent le partenaire sur la cartographie. On les trouve
+      facilement sur un site de cartes (clic droit sur la ville).
+    </p>
+    <label class="fld">Site web<input type="url" formControlName="siteWeb" /></label>
+    <label class="fld">
+      E-mail de contact
+      <input type="email" formControlName="email" />
+      @if (formulaire.controls.email.invalid && formulaire.controls.email.touched) {
+        <span class="erreur-champ">Adresse e-mail invalide.</span>
+      }
+    </label>
+
+    @if (erreurFormulaire()) {
+      <div class="alerte" role="alert">{{ erreurFormulaire() }}</div>
+    }
+    <div class="boutons">
+      <button type="button" class="btn-lien" (click)="fermer()">Annuler</button>
+      <button type="submit" class="btn-admin" [disabled]="envoi()">
+        {{ envoi() ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+}
+
+<section class="card bloc-tableau">
+  <div class="barre-filtres">
+    <label class="fld">
+      Rechercher
+      <input
+        type="search"
+        [ngModel]="recherche()"
+        (ngModelChange)="recherche.set($event)"
+        placeholder="Nom, sigle, ville, pays…"
+      />
+    </label>
+    <label class="fld">
+      Région
+      <select [ngModel]="region()" (ngModelChange)="region.set($event)">
+        <option value="">Toutes les régions</option>
+        @for (r of regions; track r) {
+          <option [value]="r">{{ libellesRegion[r] }}</option>
+        }
+      </select>
+    </label>
+  </div>
+  <div class="compteur" aria-live="polite">
+    <strong>{{ lignesFiltrees().length }}</strong> partenaire(s)
+  </div>
+  <div class="defilable">
+    <table>
+      <thead>
+        <tr>
+          <th class="premiere">Partenaire</th>
+          <th>Type</th>
+          <th>Ville / pays</th>
+          <th>Région</th>
+          <th>Accords</th>
+          <th>Cartographie</th>
+          <th class="derniere"><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (l of lignesFiltrees(); track l.partenaire.id) {
+          <tr>
+            <td class="premiere">
+              <div class="principal">{{ l.partenaire.nom }}</div>
+              @if (l.partenaire.sigle) {
+                <div class="secondaire">{{ l.partenaire.sigle }}</div>
+              }
+            </td>
+            <td class="nowrap">{{ libellesType[l.partenaire.typeOrganisme] }}</td>
+            <td>
+              {{ l.partenaire.ville ? l.partenaire.ville + ', ' : '' }}{{ l.partenaire.pays }}
+            </td>
+            <td class="nowrap">{{ libellesRegion[l.partenaire.region] }}</td>
+            <td>
+              @if (l.nbAccords > 0) {
+                <a routerLink="/admin/accords" [queryParams]="{ q: l.partenaire.nom }">
+                  {{ l.nbAccords }} accord(s)
+                </a>
+              } @else {
+                <span class="secondaire">Aucun</span>
+              }
+            </td>
+            <td>
+              @if (surLaCarte(l.partenaire)) {
+                <span class="pastille-info verte">Placé</span>
+              } @else {
+                <span class="pastille-info orange">Coordonnées manquantes</span>
+              }
+            </td>
+            <td class="derniere actions-ligne">
+              <button type="button" class="btn-lien" (click)="modifier(l.partenaire)">
+                Modifier
+              </button>
+              @if (l.nbAccords === 0) {
+                <button type="button" class="btn-lien danger" (click)="supprimer(l)">
+                  Supprimer
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (chargement()) {
+    <div class="message-vide">Chargement…</div>
+  } @else if (erreurChargement()) {
+    <div class="message-vide">
+      Les partenaires ne peuvent pas être chargés. Vérifiez que le serveur est démarré.
+    </div>
+  } @else if (lignesFiltrees().length === 0) {
+    <div class="message-vide">Aucun partenaire ne correspond à ces critères.</div>
+  }
+</section>
+
+<section class="card demandes" aria-labelledby="titre-demandes">
+  <div class="demandes-entete">
+    <div>
+      <h2 class="card-titre" id="titre-demandes">Demandes de partenariat</h2>
+      <p class="aide">
+        Reçues par le formulaire « Devenir partenaire » du site public ·
+        <strong>{{ nbATraiter() }}</strong> à traiter
+      </p>
+    </div>
+    <label class="case">
+      <input
+        type="checkbox"
+        [ngModel]="afficherTraitees()"
+        (ngModelChange)="afficherTraitees.set($event)"
+      />
+      Afficher aussi les demandes traitées
+    </label>
+  </div>
+
+  @for (d of demandesAffichees(); track d.id) {
+    <article class="demande" [class.traitee]="d.traitee">
+      <div class="demande-texte">
+        <div class="principal">{{ d.etablissement }}</div>
+        <div class="secondaire">
+          Reçue le {{ d.dateDemande | date: 'd MMMM y à HH:mm' }} ·
+          <a [href]="'mailto:' + d.email">{{ d.email }}</a>
+        </div>
+        <p class="projet">{{ d.projet }}</p>
+      </div>
+      <div class="demande-actions">
+        @if (d.traitee) {
+          <span class="pastille-info verte">Traitée</span>
+        } @else {
+          <span class="pastille-info orange">À traiter</span>
+        }
+        <button type="button" class="btn2 petit" (click)="basculerTraitee(d)">
+          {{ d.traitee ? 'Remettre à traiter' : 'Marquer comme traitée' }}
+        </button>
+      </div>
+    </article>
+  } @empty {
+    <div class="message-vide">
+      {{ afficherTraitees() ? 'Aucune demande reçue.' : 'Aucune demande à traiter.' }}
+    </div>
+  }
+</section>
