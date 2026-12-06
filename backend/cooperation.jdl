@@ -1,0 +1,192 @@
+/*
+ * Modèle de données — Plateforme de gestion des accords de coopération (UNCHK)
+ * Ce fichier JDL (JHipster Domain Language) décrit l'application, les entités,
+ * leurs relations et les options de génération (DTO, services, pagination, filtres).
+ * Génération : jhipster jdl cooperation.jdl --skip-install
+ */
+
+application {
+  config {
+    applicationType monolith
+    baseName cooperation
+    packageName sn.unchk.cooperation
+    authenticationType jwt
+    buildTool maven
+    skipClient true
+    prodDatabaseType postgresql
+    devDatabaseType postgresql
+    cacheProvider no
+    enableHibernateCache false
+    nativeLanguage fr
+    languages [fr, en]
+    serverPort 8080
+    testFrameworks []
+  }
+  entities *
+}
+
+// ---------------------------------------------------------------------------
+// Énumérations
+// ---------------------------------------------------------------------------
+
+/** Zone géographique d'un partenaire (utilisée pour la cartographie et les statistiques). */
+enum Region {
+  SENEGAL, AFRIQUE, EUROPE, AMERIQUES, ASIE
+}
+
+/** Nature de l'organisme partenaire. */
+enum TypeOrganisme {
+  UNIVERSITE, INSTITUT, ENTREPRISE, ORGANISATION, COLLECTIVITE
+}
+
+/** Type d'accord de coopération. */
+enum TypeAccord {
+  ACCORD_CADRE, CONVENTION_SPECIFIQUE, MEMORANDUM, AVENANT
+}
+
+/** Domaine principal de la coopération. */
+enum DomaineCooperation {
+  FORMATION, RECHERCHE, MOBILITE, STAGES
+}
+
+/** Mode de reconduction d'un accord à son échéance. */
+enum Reconduction {
+  AUCUNE, TACITE, EXPRESSE
+}
+
+/** Statut d'un accord (ECHEANCE_PROCHE est calculé : date de fin à moins de 90 jours). */
+enum StatutAccord {
+  EN_NEGOCIATION, ACTIF, ECHEANCE_PROCHE, EXPIRE
+}
+
+/** Nature d'un document rattaché à un accord. */
+enum TypeDocument {
+  VERSION_SIGNEE, AVENANT, COMPTE_RENDU, AUTRE
+}
+
+/** Rôle d'un membre dans le comité de suivi. */
+enum RoleComite {
+  PRESIDENT, CO_PRESIDENT, SECRETAIRE, MEMBRE
+}
+
+/** Établissement auquel appartient un membre du comité. */
+enum Etablissement {
+  UNCHK, PARTENAIRE
+}
+
+/** Avancement d'une activité menée dans le cadre d'un accord. */
+enum StatutActivite {
+  PROGRAMMEE, REALISEE, ANNULEE
+}
+
+/** Catégorie d'un modèle de document téléchargeable. */
+enum TypeModele {
+  MODELE_ACCORD, MODELE_AVENANT, LISTE_CONVENTIONS, AUTRE
+}
+
+// ---------------------------------------------------------------------------
+// Entités
+// ---------------------------------------------------------------------------
+
+/** Organisme avec lequel l'UNCHK signe des accords (université, entreprise, agence...). */
+entity Partenaire {
+  nom String required maxlength(200)
+  sigle String maxlength(30)
+  typeOrganisme TypeOrganisme required
+  pays String required maxlength(100)
+  ville String maxlength(100)
+  region Region required
+  latitude Double min(-90) max(90)
+  longitude Double min(-180) max(180)
+  siteWeb String maxlength(255)
+  email String maxlength(150)
+}
+
+/** Accord de coopération signé (ou en négociation) avec un partenaire. */
+entity Accord {
+  reference String required unique maxlength(30)
+  intitule String required maxlength(255)
+  type TypeAccord required
+  domaine DomaineCooperation required
+  objet TextBlob
+  dateSignature LocalDate required
+  dateEntreeVigueur LocalDate
+  dateFin LocalDate
+  reconduction Reconduction required
+  statut StatutAccord required
+  visiblePublic Boolean required
+}
+
+/** Fichier rattaché à un accord (version scannée signée, compte rendu...). */
+entity DocumentAccord {
+  nomFichier String required maxlength(255)
+  typeDocument TypeDocument required
+  fichier Blob required
+}
+
+/** Comité chargé du suivi de la mise en œuvre d'un accord. */
+entity ComiteSuivi {
+  nom String required maxlength(200)
+  dateCreation LocalDate
+}
+
+/** Membre d'un comité de suivi. */
+entity MembreComite {
+  nomComplet String required maxlength(150)
+  fonction String maxlength(150)
+  role RoleComite required
+  etablissement Etablissement required
+  email String maxlength(150)
+}
+
+/** Activité réalisée ou programmée dans le cadre d'un accord. */
+entity Activite {
+  titre String required maxlength(255)
+  description TextBlob
+  datePrevue LocalDate required
+  dateRealisation LocalDate
+  statut StatutActivite required
+  lieu String maxlength(150)
+}
+
+/** Modèle de document proposé au téléchargement (site public si publié). */
+entity ModeleDocument {
+  titre String required maxlength(200)
+  type TypeModele required
+  fichier Blob required
+  publie Boolean required
+}
+
+// ---------------------------------------------------------------------------
+// Relations
+// ---------------------------------------------------------------------------
+
+relationship OneToMany {
+  /** Un partenaire peut avoir plusieurs accords. */
+  Partenaire{accord} to Accord{partenaire(nom) required}
+  /** Un accord possède plusieurs documents. */
+  Accord{document} to DocumentAccord{accord(reference) required}
+  /** Un accord donne lieu à plusieurs activités. */
+  Accord{activite} to Activite{accord(reference) required}
+  /** Un comité de suivi compte plusieurs membres. */
+  ComiteSuivi{membre} to MembreComite{comite(nom) required}
+}
+
+relationship ManyToOne {
+  /** Un avenant modifie un accord existant : l'accord parent. */
+  Accord{accordParent(reference)} to Accord
+}
+
+relationship OneToOne {
+  /** Chaque accord a au plus un comité de suivi. */
+  ComiteSuivi{accord(reference) required} to Accord{comiteSuivi}
+}
+
+// ---------------------------------------------------------------------------
+// Options de génération
+// ---------------------------------------------------------------------------
+
+dto * with mapstruct
+service * with serviceClass
+paginate Accord, Partenaire with pagination
+filter Accord, Partenaire
