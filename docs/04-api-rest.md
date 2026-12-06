@@ -46,6 +46,8 @@ Rôles : **public** = sans connexion ; **gestionnaire** = `ROLE_GESTIONNAIRE` ou
 | POST | `/api/accords/formulaire` | gestionnaire | Création d'un accord complet **en une transaction** : nouveau partenaire éventuel, accord, version scannée (base64), comité de suivi |
 | PUT | `/api/accords/{id}/formulaire` | gestionnaire | Modification d'un accord complet (la référence ne change pas) |
 | GET | `/api/document-accords/{id}/fichier` | gestionnaire | Contenu d'un document joint (ouverture du PDF) |
+| GET | `/api/demandes-partenariat` | gestionnaire | Demandes reçues par le formulaire « Devenir partenaire », les plus récentes d'abord |
+| PATCH | `/api/demandes-partenariat/{id}?traitee=true` | gestionnaire | Marque une demande comme traitée (`traitee=false` pour la remettre à traiter) |
 
 ### Recherche multicritère des accords
 
@@ -87,13 +89,14 @@ Chaque entité possède les mêmes opérations :
 
 avec `<entités>` = `accords`, `partenaires`, `activites`, `comite-suivis`, `membre-comites`, `document-accords`,
 `modele-documents`. Rôle requis : **gestionnaire**. Les règles métier (dates, avenant, référence unique, statut calculé)
-s'appliquent aussi à `POST` et `PUT /api/accords`.
+s'appliquent aussi à `POST` et `PUT /api/accords`. `DELETE /api/partenaires/{id}` renvoie une erreur 400
+(`error.partenaireavecaccords`) si le partenaire a des accords.
 
 ## 4.5 Administration
 
 | Méthode | URL | Rôle requis | Description |
 |---|---|---|---|
-| GET / POST / PUT / DELETE | `/api/admin/users` | admin | Gestion des comptes utilisateurs (généré par JHipster) |
+| GET / POST / PUT / DELETE | `/api/admin/users` | admin | Gestion des comptes utilisateurs (généré par JHipster) ; utilisé par l'écran « Administration » (`PUT /api/admin/users/{login}`) |
 | GET | `/api/authorities` | admin | Liste des rôles |
 | GET | `/admin/docs` | admin | Documentation Swagger |
 

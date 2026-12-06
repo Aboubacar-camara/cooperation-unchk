@@ -21,7 +21,10 @@ sur un **site public**.
 - recherche multicritère paginée avec export CSV ;
 - fiche complète d'un accord : activités, version scannée, comité de suivi, avenants ;
 - formulaire d'accord en 6 sections avec comité de suivi dynamique ;
-- cartographie filtrable avec export PNG.
+- cartographie filtrable avec export PNG ;
+- gestion des partenaires (dont leurs coordonnées GPS) et traitement des demandes de partenariat ;
+- gestion des modèles de documents publiés sur le site public ;
+- administration des comptes utilisateurs (réservée à l'administrateur).
 
 **Règles métier** : statut calculé (« échéance proche » à moins de 90 jours), date de fin postérieure à la signature,
 avenant rattaché à un accord parent, référence unique générée automatiquement.

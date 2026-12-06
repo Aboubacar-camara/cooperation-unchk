@@ -14,3 +14,6 @@ Déposer ici les captures référencées dans `docs/06-guide-utilisateur.md` et 
 | `08-recherche-accords.png` | Recherche multicritère |
 | `09-fiche-accord.png` | Fiche d'un accord |
 | `10-cartographie.png` | Cartographie de l'espace gestionnaire |
+| `11-partenaires.png` | Partenaires et demandes de partenariat |
+| `12-modeles-documents.png` | Modèles de documents |
+| `13-administration.png` | Administration des comptes |

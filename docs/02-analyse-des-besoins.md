@@ -42,7 +42,10 @@ L'administrateur possède aussi le rôle gestionnaire : il peut donc faire tout 
 | BF-14 | Filtrer les activités d'un accord (toutes, programmées, réalisées) |
 | BF-15 | Ouvrir / télécharger la version scannée d'un accord |
 | BF-16 | Visualiser la cartographie des partenariats avec filtres et détail par ville, l'exporter en image PNG |
-| BF-17 | Gérer les utilisateurs (administrateur uniquement, via l'API d'administration JHipster) |
+| BF-17 | Gérer les partenaires : ajouter, modifier (dont les coordonnées GPS pour la carte), supprimer un partenaire sans accord |
+| BF-18 | Consulter les demandes de partenariat reçues du site public et les marquer comme traitées |
+| BF-19 | Gérer les modèles de documents : ajouter, remplacer le fichier, publier ou retirer du site public, supprimer |
+| BF-20 | Gérer les comptes utilisateurs : activer / désactiver, choisir le profil (administrateur uniquement) |
 
 ### Règles de gestion
 
@@ -55,7 +58,9 @@ L'administrateur possède aussi le rôle gestionnaire : il peut donc faire tout 
 | RG-05 | Un accord définitif doit avoir une date de fin (un brouillon peut s'en passer). |
 | RG-06 | La version scannée est un fichier **PDF, JPG ou PNG** de **10 Mo** au maximum. |
 | RG-07 | Un comité de suivi saisi doit compter au moins un **président**. |
-| RG-08 | Seuls les accords marqués « visibles sur le site public » apparaissent sur le site public. |
+| RG-08 | Seuls les accords marqués « visibles sur le site public » apparaissent sur le site public ; de même, seuls les modèles « publiés » y sont proposés. |
+| RG-09 | Un partenaire qui a au moins un accord ne peut pas être supprimé. |
+| RG-10 | Un administrateur ne peut ni désactiver son propre compte ni se retirer le profil administrateur. |
 
 ## 2.3 Besoins non fonctionnels
 
@@ -99,15 +104,19 @@ flowchart LR
         UC13(["Joindre la version scannée"])
         UC14(["Consulter la fiche d'un accord"])
         UC15(["Consulter la cartographie"])
+        UC17(["Gérer les partenaires"])
+        UC18(["Traiter les demandes de partenariat"])
+        UC19(["Gérer les modèles de documents"])
         UC16(["Gérer les utilisateurs"])
     end
 
     V --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6
-    G --- UC7 & UC8 & UC9 & UC11 & UC14 & UC15
+    G --- UC7 & UC8 & UC9 & UC11 & UC14 & UC15 & UC17 & UC18 & UC19
     A --- UC16
     A -. "hérite de" .-> G
 
     UC9 -. "« extend »" .-> UC10
+    UC6 -. "alimente" .-> UC18
     UC11 -. "« include »" .-> UC12
     UC11 -. "« include »" .-> UC13
     UC8 -. "« include »" .-> UC7

@@ -23,7 +23,8 @@ Autres commandes :
 
 ```bash
 npm run build      # version de production dans dist/frontend
-npm test           # tests unitaires (Vitest) : carte, pastilles, site public, règles du formulaire, export CSV
+npm test           # tests unitaires (Vitest) : carte, pastilles, site public, règles du formulaire, export CSV,
+                   # fichiers des modèles, profils des comptes
 ```
 
 ## Comptes de test
@@ -44,6 +45,9 @@ npm test           # tests unitaires (Vitest) : carte, pastilles, site public, r
 | `/admin/accords/:id` | Fiche d'un accord | gestionnaire / admin |
 | `/admin/nouvel-accord`, `/admin/accords/:id/modifier` | Formulaire d'accord | gestionnaire / admin |
 | `/admin/cartographie` | Cartographie des partenariats | gestionnaire / admin |
+| `/admin/partenaires` | Partenaires + demandes de partenariat | gestionnaire / admin |
+| `/admin/modeles-documents` | Modèles de documents | gestionnaire / admin |
+| `/admin/administration` | Comptes utilisateurs | admin uniquement (`adminGuard`) |
 
 ## Organisation du code (`src/`)
 
@@ -69,7 +73,11 @@ src/
 │   │       ├── liste-accords/     # maquette 03 : recherche multicritère, pagination, tri, export CSV
 │   │       ├── fiche-accord/      # maquette 04 : informations, activités, PDF, comité, avenants
 │   │       ├── formulaire-accord/ # maquette 05 : formulaire réactif en 6 sections (+ règles de validation)
-│   │       └── cartographie/      # maquette 06 : carte filtrable, panneau de détail, export PNG
+│   │       ├── cartographie/      # maquette 06 : carte filtrable, panneau de détail, export PNG
+│   │       ├── partenaires/       # liste, ajout/modification (coordonnées GPS), demandes de partenariat
+│   │       ├── modeles-documents/ # modèles téléchargeables : ajout, publication sur le site public
+│   │       ├── administration/    # comptes utilisateurs : activation, profil (admin uniquement)
+│   │       └── gestion-commune.scss # tableau et formulaire communs aux trois écrans ci-dessus
 │   ├── app.routes.ts          # routes
 │   └── app.config.ts          # HttpClient + intercepteur, Router, langue française
 ├── assets/                    # logos, photo, monde-points.svg (copiés de docs/design/assets)
@@ -97,6 +105,11 @@ src/
   (`POST /api/accords/formulaire`), la version scannée étant encodée en base64.
 - **Documents** : un PDF est ouvert via `HttpClient` (et non un simple lien) pour que le jeton JWT soit envoyé.
 - **Export PNG de la carte** : la carte est redessinée dans un `<canvas>` (fond, courbes, points) puis téléchargée.
+- **Partenaires, modèles, administration** : écrans sans maquette dédiée ; ils réutilisent les composants des
+  maquettes 03 et 04 (cartes, tableau, champs `.fld`, pastilles). Un partenaire sans coordonnées GPS est signalé
+  « Coordonnées manquantes » car il n'apparaît pas sur la cartographie.
+- **Chargement à la demande** : les écrans `/admin` sont déclarés avec `loadComponent` dans `app.routes.ts` ;
+  un visiteur du site public ne télécharge pas leur code.
 
 ## Carte du monde (`shared/world-map`)
 

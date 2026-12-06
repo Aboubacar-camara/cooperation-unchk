@@ -10,6 +10,7 @@
 | Site public fidèle à la maquette 01 | Réalisé |
 | Tableau de bord, recherche multicritère, fiche, formulaire, cartographie (maquettes 02 à 06) | Réalisé |
 | Export CSV de la recherche, export PNG de la carte | Réalisé |
+| Gestion des partenaires, des modèles de documents, des demandes de partenariat et des comptes | Réalisé |
 | Données de démonstration | Réalisé (13 partenaires fictifs, 18 accords) |
 | Documentation du projet | Réalisé (le présent dossier) |
 
@@ -47,11 +48,14 @@ nous passons donc par `HttpClient` pour récupérer le fichier.
 
 ## 8.3 Limites de la version actuelle
 
-- Les entrées **« Partenaires »**, **« Modèles de documents »** et **« Administration »** du menu latéral sont affichées
-  (elles font partie de la maquette) mais n'ont pas encore d'écran : ces données sont pour l'instant gérées
-  par l'API (CRUD JHipster, Swagger) ou à travers le formulaire d'accord.
-- Les **demandes de partenariat** sont enregistrées en base mais il n'existe pas encore d'écran pour les consulter
-  et les traiter.
+- Les écrans **Partenaires**, **Modèles de documents** et **Administration** n'avaient pas de maquette : ils réutilisent
+  les composants des autres écrans, mais leur mise en page n'a pas été validée comme celle des maquettes 01 à 06.
+- La **création d'un compte utilisateur** n'a pas d'écran : avec JHipster, elle envoie un e-mail d'activation,
+  et aucun serveur d'e-mail n'est configuré. Elle se fait pour l'instant par l'API d'administration (Swagger).
+- Les **coordonnées GPS** d'un partenaire sont saisies à la main ; un partenaire créé depuis le formulaire d'accord
+  n'en a pas et n'apparaît sur la carte qu'une fois complété dans l'écran « Partenaires ».
+- Les demandes de partenariat ne peuvent être que marquées « traitées » : la réponse au demandeur se fait par e-mail,
+  en dehors de l'application.
 - Les **membres de comité** n'ont pas de compte et ne peuvent pas consulter les accords qu'ils suivent.
 - Les fichiers sont stockés **dans la base de données** : c'est simple, mais la base grossira vite avec beaucoup de scans.
 - Aucune **notification** n'est envoyée lorsqu'une échéance approche : il faut consulter le tableau de bord.
@@ -64,7 +68,8 @@ nous passons donc par `HttpClient` pour récupérer le fichier.
 1. **Notifications d'échéance par e-mail** : la tâche planifiée qui recalcule les statuts chaque nuit pourrait envoyer
    un e-mail au gestionnaire et au président du comité 90, 60 et 30 jours avant la fin d'un accord
    (JHipster fournit déjà un `MailService`).
-2. **Écrans de gestion** des partenaires, des modèles de documents, des demandes de partenariat et des utilisateurs.
+2. **Création de comptes** depuis l'écran « Administration », avec envoi de l'e-mail d'activation une fois un serveur
+   d'e-mail configuré ; **géocodage automatique** des villes partenaires (coordonnées GPS trouvées à partir du nom).
 3. **Espace membre de comité** : un rôle `ROLE_COMITE` donnant accès en lecture aux accords suivis et la possibilité
    de déposer des comptes rendus.
 4. **Déploiement** : construire une image Docker du backend, servir le frontend compilé, une base PostgreSQL de production

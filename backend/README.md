@@ -87,6 +87,8 @@ Connecté en **admin**, la documentation interactive est disponible sur
 | GET | `/api/accords/prochaine-reference` | gestionnaire | Prochaine référence libre (`AC-2026-019`) |
 | POST / PUT | `/api/accords/formulaire`, `/api/accords/{id}/formulaire` | gestionnaire | Formulaire complet en une transaction : nouveau partenaire, accord, version scannée, comité de suivi |
 | GET | `/api/document-accords/{id}/fichier` | gestionnaire | Contenu d'un document joint (consultation du PDF) |
+| GET | `/api/demandes-partenariat` | gestionnaire | Demandes reçues par le formulaire « Devenir partenaire » |
+| PATCH | `/api/demandes-partenariat/{id}?traitee=true` | gestionnaire | Marquer une demande comme traitée (ou non) |
 | — | `/api/admin/**` | admin | Gestion des utilisateurs |
 
 ## 6. Règles métier
@@ -97,7 +99,8 @@ Elles se trouvent dans `service/AccordRegles.java` (testées par `AccordReglesTe
   (un accord `EN_NEGOCIATION` garde son statut) ;
 - la **date de fin** doit être postérieure à la date de signature ;
 - un **avenant** doit obligatoirement avoir un accord parent ;
-- la **référence** d'un accord est unique.
+- la **référence** d'un accord est unique ;
+- un **partenaire** qui a des accords ne peut pas être supprimé (`PartenaireService`, erreur `error.partenaireavecaccords`).
 
 Le formulaire complet (`FicheAccordService`) ajoute :
 
@@ -121,7 +124,8 @@ Une règle non respectée renvoie une erreur **400** avec un message en françai
 | `security/`, `config/` | Sécurité JWT, rôles, CORS (autorise `http://localhost:4200`), configuration |
 
 Fichiers ajoutés au code généré : `AccordRegles`, `RegleMetierException`, `SitePublicService`, `TableauDeBordService`,
-`FicheAccordService`, `SitePublicResource`, `TableauDeBordResource`, `FicheAccordResource`, les DTO
-(`*PublicDTO`, `TableauDeBordDTO`, `FicheAccordDTO`, `FormulaireAccordDTO`), l'entité `DemandePartenariat`,
+`FicheAccordService`, `DemandePartenariatService`, `SitePublicResource`, `TableauDeBordResource`, `FicheAccordResource`,
+`DemandePartenariatResource`, les DTO
+(`*PublicDTO`, `TableauDeBordDTO`, `FicheAccordDTO`, `FormulaireAccordDTO`, `DemandeRecueDTO`), l'entité `DemandePartenariat`,
 les filtres `recherche` et `region` ajoutés à `AccordCriteria` / `AccordQueryService`,
 le changelog Liquibase `20261206000000_donnees_demonstration.xml` et le dossier `liquibase/demo/`.

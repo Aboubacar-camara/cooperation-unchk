@@ -77,6 +77,15 @@ les erreurs de type `<` au lieu de `<=`.
 | Recherche par mot-clé et par région | `recherche.contains` et `region.equals` renvoient les bons accords |
 | Prochaine référence | suit la dernière référence de l'année |
 
+### `GestionPartenairesIT` — écrans Partenaires et demandes (4 tests)
+
+| Test | Vérification |
+|---|---|
+| Un partenaire avec des accords ne peut pas être supprimé | `DELETE /api/partenaires/{id}` → 400 `error.partenaireavecaccords`, le partenaire est toujours en base |
+| Un partenaire sans accord peut être supprimé | → 204, le partenaire n'est plus en base |
+| Le gestionnaire consulte et traite les demandes | `GET /api/demandes-partenariat` → 200 ; `PATCH …?traitee=true` → la demande est marquée traitée en base |
+| Les demandes sont refusées à un simple utilisateur | rôle `ROLE_USER` → 403 |
+
 ### Tests générés par JHipster
 
 JHipster génère un test d'intégration par contrôleur (création, lecture, modification, suppression, filtres)
@@ -85,7 +94,7 @@ Nous les avons conservés ; certains ont été adaptés car l'utilisateur de tes
 
 ## 7.4 Tests unitaires du frontend
 
-Commande : `cd frontend && npm test` — **14 tests** dans 7 fichiers.
+Commande : `cd frontend && npm test` — **18 tests** dans 9 fichiers.
 
 | Fichier | Vérification |
 |---|---|
@@ -95,6 +104,8 @@ Commande : `cd frontend && npm test` — **14 tests** dans 7 fichiers.
 | `status-badge.spec.ts` | La pastille « Échéance proche » est orange |
 | `section-accords.spec.ts` | Les 3 accords les plus récents sont affichés ; la recherche ignore les accents (« senegal » trouve « Sénégal ») et le filtre par type fonctionne |
 | `section-partenaires.spec.ts` | Calcul des initiales affichées dans la pastille d'un partenaire |
+| `modeles-documents.spec.ts` | Un modèle doit être un PDF, DOC ou DOCX de 10 Mo au maximum |
+| `administration.spec.ts` | Le profil (administrateur, gestionnaire, aucun) est déduit des rôles ; changer de profil conserve `ROLE_USER` |
 | `app.spec.ts` | Le composant racine se crée |
 
 Les règles du formulaire sont testées côté frontend **et** côté backend : le frontend les vérifie pour aider l'utilisateur
@@ -120,6 +131,12 @@ pendant la saisie, et le backend les revérifie car on ne peut pas faire confian
 | R-14 | Cocher « visible sur le site public » sur un accord | L'accord apparaît dans les accords récents du site public | |
 | R-15 | Cliquer sur une ville de la cartographie puis exporter en PNG | Panneau de détail mis à jour, image téléchargée | |
 | R-16 | Se déconnecter puis revenir sur `/admin/accords` | Redirection vers `/connexion` | |
+| R-17 | Ajouter un partenaire avec ses coordonnées GPS | Il apparaît dans la liste (« Placé ») et sur la cartographie | |
+| R-18 | Chercher le bouton « Supprimer » d'un partenaire qui a des accords | Le bouton n'est pas proposé | |
+| R-19 | Envoyer une demande depuis le site public, puis la marquer comme traitée | La demande apparaît dans « Partenaires », puis passe en « Traitée » | |
+| R-20 | Ajouter un modèle publié, puis le retirer du site | Il apparaît puis disparaît des « Documents à télécharger » du site public | |
+| R-21 | Désactiver le compte `gestionnaire` (en admin) puis tenter de se connecter avec | Connexion refusée | |
+| R-22 | Se connecter en `gestionnaire` et ouvrir `/admin/administration` | Entrée absente du menu, redirection vers le tableau de bord | |
 
 La colonne « Résultat obtenu » est à remplir lors de la recette.
 
@@ -129,8 +146,8 @@ Dernière exécution (6 décembre 2026) :
 
 | Commande | Résultat |
 |---|---|
-| `./mvnw verify` (backend) | **99 tests unitaires** et **354 tests d'intégration** réussis, 0 échec (dont les 15 + 10 + 10 tests écrits par nous) |
-| `npm test` (frontend) | **14 tests** réussis dans 7 fichiers, 0 échec |
+| `./mvnw verify` (backend) | **99 tests unitaires** et **358 tests d'intégration** réussis, 0 échec (dont les 15 + 10 + 10 + 4 tests écrits par nous) |
+| `npm test` (frontend) | **18 tests** réussis dans 9 fichiers, 0 échec |
 | `npm run build` (frontend) | compilation de production réussie |
 
 ## 7.7 Limites

@@ -142,3 +142,57 @@ Dans le menu latéral, cliquer sur **« Cartographie »**.
 3. Les **totaux par région** sont affichés sous la carte.
 4. Cliquer sur **« Exporter la carte (PNG) »** pour télécharger une image de la carte (pour un rapport ou une présentation).
 5. « Voir la version publique » ouvre la carte du site public.
+
+---
+
+## 6.8 Gérer les partenaires et les demandes de partenariat
+
+Dans le menu latéral, cliquer sur **« Partenaires »**.
+
+![Écran Partenaires](captures/11-partenaires.png)
+
+1. Le tableau liste tous les partenaires avec leur type, leur ville, leur région et leur nombre d'accords
+   (un clic sur « N accord(s) » ouvre la recherche des accords de ce partenaire). Le champ « Rechercher » et
+   la liste « Région » filtrent le tableau.
+2. La colonne **Cartographie** indique si le partenaire est placé sur la carte. « Coordonnées manquantes » signifie
+   qu'il faut saisir la latitude et la longitude de sa ville (c'est le cas d'un partenaire créé depuis le formulaire d'accord).
+3. **« + Nouveau partenaire »** ouvre le formulaire : nom, sigle, type, pays (la région se remplit toute seule pour
+   les pays connus), ville, coordonnées GPS, site web, e-mail. Cliquer sur « Enregistrer ».
+4. **« Modifier »** ouvre le même formulaire déjà rempli.
+5. **« Supprimer »** n'apparaît que pour un partenaire **sans accord** ; une confirmation est demandée.
+
+Le bloc **« Demandes de partenariat »**, en bas de la page, affiche les demandes envoyées depuis le site public
+(établissement, date, e-mail, projet). Après avoir répondu au demandeur par e-mail (cliquer sur son adresse),
+cliquer sur **« Marquer comme traitée »**. La case « Afficher aussi les demandes traitées » permet de retrouver l'historique.
+
+---
+
+## 6.9 Gérer les modèles de documents
+
+Dans le menu latéral, cliquer sur **« Modèles de documents »**.
+
+![Écran Modèles de documents](captures/12-modeles-documents.png)
+
+1. Le tableau liste les modèles (modèle d'accord, d'avenant, liste des conventions…) ; cliquer sur « PDF · 12 Ko »
+   pour télécharger le fichier.
+2. **« + Nouveau modèle »** : saisir le titre, choisir la catégorie et le fichier (PDF, DOC ou DOCX, 10 Mo au maximum),
+   cocher « Proposer ce modèle au téléchargement sur le site public » si besoin, puis « Enregistrer ».
+3. **« Publier » / « Retirer du site »** affiche ou masque le modèle dans la section « Documents à télécharger »
+   du site public, en un clic.
+4. **« Modifier »** permet de changer le titre, la catégorie ou de remplacer le fichier ; **« Supprimer »** retire
+   définitivement le modèle.
+
+---
+
+## 6.10 Administrer les comptes (administrateur)
+
+L'entrée **« Administration »** du menu n'est visible que pour un administrateur (compte de test `admin` / `admin`).
+
+![Écran Administration](captures/13-administration.png)
+
+1. Le tableau liste les comptes de la plateforme avec leur profil et leur état.
+2. La liste **Profil** permet de choisir « Gestionnaire », « Administrateur » ou « Pas d'accès à l'espace gestionnaire ».
+3. **« Désactiver »** empêche un compte de se connecter ; **« Activer »** le rétablit.
+4. Par sécurité, l'administrateur ne peut pas modifier son propre compte (il risquerait de perdre son accès).
+
+La création d'un nouveau compte se fait pour l'instant par l'API d'administration (Swagger, <http://localhost:8080/admin/docs>).
