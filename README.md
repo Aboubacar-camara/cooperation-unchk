@@ -91,6 +91,7 @@ cooperation-unchk/
 | [01 — Présentation](docs/01-presentation.md) | Contexte, problématique, objectifs |
 | [02 — Analyse des besoins](docs/02-analyse-des-besoins.md) | Acteurs, besoins, cas d'utilisation |
 | [03 — Conception](docs/03-conception.md) | Diagramme de classes, architecture, choix techniques |
+| [Analyse du diagramme de classes](docs/analyse-diagramme-de-classes.html) | Page interactive : chaque classe, ses attributs et ses relations, une par une (à ouvrir dans un navigateur) |
 | [04 — API REST](docs/04-api-rest.md) | Principaux points d'accès de l'API |
 | [05 — Installation et lancement](docs/05-installation-et-lancement.md) | Prérequis, base de données, lancement |
 | [06 — Guide utilisateur](docs/06-guide-utilisateur.md) | Parcours pas à pas |

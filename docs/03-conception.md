@@ -106,6 +106,11 @@ Les énumérations utilisées sont :
 | `StatutActivite` | PROGRAMMEE, REALISEE, ANNULEE |
 | `TypeModele` | MODELE_ACCORD, MODELE_AVENANT, LISTE_CONVENTIONS, AUTRE |
 
+> **Analyse détaillée, classe par classe** : ouvrir [`analyse-diagramme-de-classes.html`](analyse-diagramme-de-classes.html)
+> dans un navigateur. Le diagramme y est cliquable ; chaque classe a sa fiche (attributs avec type et contraintes,
+> relations avec cardinalités et clé étrangère, règles métier, écrans concernés), suivie d'une synthèse des relations
+> et des 11 énumérations. Utile comme support de soutenance.
+
 ### Explication des entités
 
 - **Partenaire** : l'organisme avec lequel l'UNCHK signe des accords (université, institut, entreprise, organisation,
