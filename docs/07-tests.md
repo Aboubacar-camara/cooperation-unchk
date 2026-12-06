@@ -121,7 +121,7 @@ pendant la saisie, et le backend les revérifie car on ne peut pas faire confian
 | R-03 | Envoyer une demande de partenariat | Message de confirmation | |
 | R-04 | Ouvrir `/admin/tableau-de-bord` sans être connecté | Redirection vers `/connexion` | |
 | R-05 | Se connecter avec un mauvais mot de passe | Message d'erreur | |
-| R-06 | Se connecter en `gestionnaire` | Tableau de bord affiché | |
+| R-06 | Se connecter en `fatou.diop` | Tableau de bord affiché | |
 | R-07 | Créer un accord avec une date de fin avant la signature | Message d'erreur, accord non créé | |
 | R-08 | Créer un avenant sans accord parent | Message d'erreur | |
 | R-09 | Créer un accord complet avec scan PDF et comité | Fiche de l'accord affichée avec le PDF et le comité | |
@@ -136,8 +136,8 @@ pendant la saisie, et le backend les revérifie car on ne peut pas faire confian
 | R-18 | Chercher le bouton « Supprimer » d'un partenaire qui a des accords | Le bouton n'est pas proposé | |
 | R-19 | Envoyer une demande depuis le site public, puis la marquer comme traitée | La demande apparaît dans « Partenaires », puis passe en « Traitée » | |
 | R-20 | Ajouter un modèle publié, puis le retirer du site | Il apparaît puis disparaît des « Documents à télécharger » du site public | |
-| R-21 | Désactiver le compte `gestionnaire` (en admin) puis tenter de se connecter avec | Connexion refusée | |
-| R-22 | Se connecter en `gestionnaire` et ouvrir `/admin/administration` | Entrée absente du menu, redirection vers le tableau de bord | |
+| R-21 | Désactiver le compte `ousmane.ndiaye` (en tant que `mariama.sall`) puis tenter de se connecter avec | Connexion refusée | |
+| R-22 | Se connecter en `fatou.diop` et ouvrir `/admin/administration` | Entrée absente du menu, redirection vers le tableau de bord | |
 
 La colonne « Résultat obtenu » est à remplir lors de la recette.
 

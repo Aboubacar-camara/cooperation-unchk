@@ -39,7 +39,7 @@ Le site public est accessible sans compte à l'adresse <http://localhost:4200/>.
 ## 6.2 Se connecter (gestionnaire)
 
 1. Cliquer sur « Espace gestionnaire → » dans la barre du haut du site public, ou ouvrir <http://localhost:4200/connexion>.
-2. Saisir l'identifiant et le mot de passe (compte de test : `gestionnaire` / `gestionnaire`).
+2. Saisir l'identifiant et le mot de passe (compte de démonstration : `fatou.diop` / `Gestion2026!`).
 3. Cocher « Se souvenir de moi » pour rester connecté après la fermeture du navigateur.
 4. Cliquer sur « Se connecter » : le tableau de bord s'affiche.
 
@@ -186,7 +186,7 @@ Dans le menu latéral, cliquer sur **« Modèles de documents »**.
 
 ## 6.10 Administrer les comptes (administrateur)
 
-L'entrée **« Administration »** du menu n'est visible que pour un administrateur (compte de test `admin` / `admin`).
+L'entrée **« Administration »** du menu n'est visible que pour un administrateur (compte de démonstration `mariama.sall` / `Admin2026!`).
 
 ![Écran Administration](captures/13-administration.png)
 

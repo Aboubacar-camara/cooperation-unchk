@@ -64,7 +64,8 @@ npm install
 npm start
 ```
 
-Comptes de test : `gestionnaire` / `gestionnaire` et `admin` / `admin`.
+Comptes de démonstration : `mariama.sall` / `Admin2026!` (administratrice) et `fatou.diop` / `Gestion2026!` (gestionnaire) —
+liste complète dans [docs/05-installation-et-lancement.md](docs/05-installation-et-lancement.md#56-comptes-de-test).
 
 Le détail (installation sans Docker, problèmes fréquents) se trouve dans
 [docs/05-installation-et-lancement.md](docs/05-installation-et-lancement.md).

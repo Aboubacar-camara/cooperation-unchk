@@ -51,17 +51,22 @@ Autres commandes :
 
 ## 3. Comptes de test
 
-| Identifiant | Mot de passe | Rôles |
-|---|---|---|
-| `admin` | `admin` | `ROLE_ADMIN`, `ROLE_GESTIONNAIRE` |
-| `gestionnaire` | `gestionnaire` | `ROLE_GESTIONNAIRE` |
+| Identifiant | Mot de passe | Personne (fictive) | Rôles | Accès |
+|---|---|---|---|---|
+| `mariama.sall` | `Admin2026!` | Mariama Sall, cheffe du Service de la Coopération | `ROLE_ADMIN`, `ROLE_GESTIONNAIRE` | espace gestionnaire + administration + Swagger |
+| `fatou.diop` | `Gestion2026!` | Fatou Diop, chargée de coopération | `ROLE_GESTIONNAIRE` | espace gestionnaire |
+| `ousmane.ndiaye` | `Gestion2026!` | Ousmane Ndiaye, chargé de coopération | `ROLE_GESTIONNAIRE` | espace gestionnaire |
+
+Ces comptes sont créés par les données de démonstration (contexte `dev`) :
+`backend/src/main/resources/config/liquibase/demo/utilisateur.csv`. Ils remplacent les comptes génériques
+`admin` / `gestionnaire` de JHipster. Ce sont des **mots de passe de démonstration**, à changer avant toute mise en production.
 
 Pour obtenir un jeton JWT :
 
 ```bash
 curl -X POST http://localhost:8080/api/authenticate \
   -H "Content-Type: application/json" \
-  -d '{"username":"gestionnaire","password":"gestionnaire"}'
+  -d '{"username":"fatou.diop","password":"Gestion2026!"}'
 # → {"id_token":"eyJ..."} à envoyer ensuite dans l'en-tête  Authorization: Bearer eyJ...
 ```
 

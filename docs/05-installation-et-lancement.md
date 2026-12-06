@@ -77,10 +77,15 @@ Ouvrir ensuite <http://localhost:4200>. Les appels `/api/...` sont transmis au b
 
 ## 5.6 Comptes de test
 
-| Identifiant | Mot de passe | Rôles | Accès |
-|---|---|---|---|
-| `gestionnaire` | `gestionnaire` | `ROLE_GESTIONNAIRE` | espace gestionnaire |
-| `admin` | `admin` | `ROLE_ADMIN`, `ROLE_GESTIONNAIRE` | espace gestionnaire + administration + Swagger |
+| Identifiant | Mot de passe | Personne (fictive) | Rôles | Accès |
+|---|---|---|---|---|
+| `mariama.sall` | `Admin2026!` | Mariama Sall, cheffe du Service de la Coopération | `ROLE_ADMIN`, `ROLE_GESTIONNAIRE` | espace gestionnaire + administration + Swagger |
+| `fatou.diop` | `Gestion2026!` | Fatou Diop, chargée de coopération | `ROLE_GESTIONNAIRE` | espace gestionnaire |
+| `ousmane.ndiaye` | `Gestion2026!` | Ousmane Ndiaye, chargé de coopération | `ROLE_GESTIONNAIRE` | espace gestionnaire |
+
+Ces comptes sont créés par les données de démonstration (contexte `dev`) :
+`backend/src/main/resources/config/liquibase/demo/utilisateur.csv`. Ils remplacent les comptes génériques
+`admin` / `gestionnaire` de JHipster. Ce sont des **mots de passe de démonstration**, à changer avant toute mise en production.
 
 La page de connexion est <http://localhost:4200/connexion>.
 

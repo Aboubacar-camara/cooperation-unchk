@@ -106,7 +106,7 @@ s'appliquent aussi à `POST` et `PUT /api/accords`. `DELETE /api/partenaires/{id
 # 1. Connexion
 TOKEN=$(curl -s -X POST http://localhost:8080/api/authenticate \
   -H "Content-Type: application/json" \
-  -d '{"username":"gestionnaire","password":"gestionnaire"}' | sed 's/.*"id_token":"\([^"]*\)".*/\1/')
+  -d '{"username":"fatou.diop","password":"Gestion2026!"}' | grep -o '"id_token" *: *"[^"]*"' | cut -d'"' -f4)
 
 # 2. Tableau de bord
 curl -s http://localhost:8080/api/dashboard -H "Authorization: Bearer $TOKEN"
