@@ -190,3 +190,9 @@ dto * with mapstruct
 service * with serviceClass
 paginate Accord, Partenaire with pagination
 filter Accord, Partenaire
+
+// ---------------------------------------------------------------------------
+// Remarque : la table « demande_partenariat » (formulaire « Devenir partenaire » du site public)
+// n'est pas générée par JHipster. Elle est écrite à la main : domain/DemandePartenariat.java
+// et changelog Liquibase 20261206010000_added_entity_DemandePartenariat.xml.
+// ---------------------------------------------------------------------------

@@ -12,7 +12,7 @@ import sn.unchk.cooperation.domain.enumeration.TypeOrganisme;
  *
  * @param nbAccordsActifs nombre d'accords en cours (statut ACTIF ou ECHEANCE_PROCHE)
  * @param depuis          année de signature du premier accord (null si aucun accord)
- * @param domaines        domaines de coopération des accords du partenaire (FORMATION, MOBILITE...)
+ * @param domaines        domaines de coopération des accords du partenaire, du plus fréquent au moins fréquent
  */
 public record PartenairePublicDTO(
     Long id,

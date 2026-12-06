@@ -28,5 +28,7 @@
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- Données de démonstration (contexte dev) : chargées après les contraintes de clés étrangères -->
     <include file="config/liquibase/changelog/20261206000000_donnees_demonstration.xml" relativeToChangelogFile="false"/>
+    <!-- Table ajoutée à la main : demandes du formulaire « Devenir partenaire » -->
+    <include file="config/liquibase/changelog/20261206010000_added_entity_DemandePartenariat.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

@@ -1,25 +1,32 @@
 package sn.unchk.cooperation.web.rest;
 
+import jakarta.validation.Valid;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import sn.unchk.cooperation.service.SitePublicService;
 import sn.unchk.cooperation.service.dto.AccordPublicDTO;
+import sn.unchk.cooperation.service.dto.DemandePartenariatDTO;
 import sn.unchk.cooperation.service.dto.ModelePublicDTO;
 import sn.unchk.cooperation.service.dto.PartenairePublicDTO;
 import sn.unchk.cooperation.service.dto.StatistiquesPubliquesDTO;
 
 /**
- * API publique en LECTURE SEULE utilisée par le site public de la coopération.
+ * API publique utilisée par le site public de la coopération : lecture seule, sauf l'envoi
+ * d'une demande de partenariat.
  * <p>
- * Ces adresses sont accessibles sans connexion (voir SecurityConfiguration : GET /api/public/** en permitAll).
+ * Ces adresses sont accessibles sans connexion (voir SecurityConfiguration : GET /api/public/**
+ * et POST /api/public/demandes-partenariat en permitAll).
  * Elles ne renvoient que des informations non confidentielles.
  */
 @RestController
@@ -69,6 +76,16 @@ public class SitePublicResource {
                     .body(modele.getFichier());
             })
             .orElse(ResponseEntity.notFound().build());
+    }
+
+    /**
+     * {@code POST /api/public/demandes-partenariat} : formulaire « Devenir partenaire ».
+     * Réponse 201 (Created) sans contenu si la demande est valide, 400 sinon.
+     */
+    @PostMapping("/demandes-partenariat")
+    public ResponseEntity<Void> envoyerDemande(@Valid @RequestBody DemandePartenariatDTO demande) {
+        sitePublicService.enregistrerDemande(demande);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     private static String contentTypeOuDefaut(String contentType) {

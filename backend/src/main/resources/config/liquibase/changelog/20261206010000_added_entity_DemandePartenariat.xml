@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Table des demandes envoyées par le formulaire « Devenir partenaire » du site public. -->
+    <changeSet id="20261206010000-1" author="cooperation">
+        <createTable tableName="demande_partenariat" remarks="Demande de partenariat reçue depuis le site public.">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="etablissement" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="varchar(150)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="projet" type="varchar(2000)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_demande" type="${datetimeType}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="traitee" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

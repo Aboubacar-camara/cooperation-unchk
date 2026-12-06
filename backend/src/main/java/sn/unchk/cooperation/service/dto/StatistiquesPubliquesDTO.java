@@ -11,11 +11,13 @@ import java.util.Map;
  * @param nbPays                nombre de pays différents parmi les partenaires
  * @param nbNouveauxAccordsAnnee accords signés depuis le 1er janvier de l'année en cours
  * @param partenairesParRegion  nombre de partenaires par région (SENEGAL, AFRIQUE, EUROPE...)
+ * @param accordsParRegion      nombre d'accords en cours par région du partenaire (« 17 accords au Sénégal »)
  */
 public record StatistiquesPubliquesDTO(
     long nbAccordsActifs,
     long nbPartenaires,
     long nbPays,
     long nbNouveauxAccordsAnnee,
-    Map<String, Long> partenairesParRegion
+    Map<String, Long> partenairesParRegion,
+    Map<String, Long> accordsParRegion
 ) {}

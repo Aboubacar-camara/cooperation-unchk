@@ -24,6 +24,7 @@ import sn.unchk.cooperation.domain.enumeration.DomaineCooperation;
 import sn.unchk.cooperation.domain.enumeration.Reconduction;
 import sn.unchk.cooperation.domain.enumeration.StatutAccord;
 import sn.unchk.cooperation.domain.enumeration.TypeAccord;
+import sn.unchk.cooperation.repository.DemandePartenariatRepository;
 import sn.unchk.cooperation.security.AuthoritiesConstants;
 
 /**
@@ -40,6 +41,9 @@ class SitePublicResourceIT {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private DemandePartenariatRepository demandePartenariatRepository;
 
     private Partenaire partenaire;
 
@@ -65,8 +69,34 @@ class SitePublicResourceIT {
     @Test
     void lesPartenairesStatistiquesEtModelesSontPublics() throws Exception {
         mockMvc.perform(get("/api/public/partenaires")).andExpect(status().isOk()).andExpect(jsonPath("$.[*].id").value(hasItem(partenaire.getId().intValue())));
-        mockMvc.perform(get("/api/public/statistiques")).andExpect(status().isOk()).andExpect(jsonPath("$.nbPartenaires").isNumber());
+        mockMvc
+            .perform(get("/api/public/statistiques"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.nbPartenaires").isNumber())
+            .andExpect(jsonPath("$.accordsParRegion.SENEGAL").isNumber());
         mockMvc.perform(get("/api/public/modeles")).andExpect(status().isOk());
+    }
+
+    @Test
+    void uneDemandeDePartenariatEstEnregistreeSansConnexion() throws Exception {
+        long avant = demandePartenariatRepository.count();
+        String json =
+            """
+            {"etablissement":"Université de test","email":"contact@test.example.org","projet":"Mobilité d'étudiants en Master."}
+            """;
+        mockMvc.perform(post("/api/public/demandes-partenariat").contentType(MediaType.APPLICATION_JSON).content(json)).andExpect(status().isCreated());
+        org.assertj.core.api.Assertions.assertThat(demandePartenariatRepository.count()).isEqualTo(avant + 1);
+    }
+
+    @Test
+    void uneDemandeAvecUnEmailInvalideEstRefusee() throws Exception {
+        String json =
+            """
+            {"etablissement":"Université de test","email":"pas-un-email","projet":"Projet"}
+            """;
+        mockMvc
+            .perform(post("/api/public/demandes-partenariat").contentType(MediaType.APPLICATION_JSON).content(json))
+            .andExpect(status().isBadRequest());
     }
 
     @Test
