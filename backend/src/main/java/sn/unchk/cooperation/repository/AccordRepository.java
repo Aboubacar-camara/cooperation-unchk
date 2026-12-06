@@ -28,6 +28,13 @@ public interface AccordRepository extends JpaRepository<Accord, Long>, JpaSpecif
     )
     List<Accord> findAccordsPublics();
 
+    /** Avenants d'un accord, du plus ancien au plus récent. */
+    List<Accord> findByAccordParentIdOrderByDateSignatureAsc(Long accordParentId);
+
+    /** Références qui commencent par un préfixe (ex. « AC-2026- »), pour générer la suivante. */
+    @Query("select accord.reference from Accord accord where accord.reference like concat(:prefixe, '%')")
+    List<String> findReferencesCommencantPar(@Param("prefixe") String prefixe);
+
     default Optional<Accord> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

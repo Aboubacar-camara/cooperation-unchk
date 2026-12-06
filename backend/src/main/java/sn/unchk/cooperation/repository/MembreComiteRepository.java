@@ -14,6 +14,9 @@ import sn.unchk.cooperation.domain.MembreComite;
  */
 @Repository
 public interface MembreComiteRepository extends JpaRepository<MembreComite, Long> {
+    /** Membres d'un comité de suivi. */
+    List<MembreComite> findByComiteId(Long comiteId);
+
     default Optional<MembreComite> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

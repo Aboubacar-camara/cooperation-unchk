@@ -14,6 +14,12 @@ import sn.unchk.cooperation.domain.DocumentAccord;
  */
 @Repository
 public interface DocumentAccordRepository extends JpaRepository<DocumentAccord, Long> {
+    /** Documents d'un accord (fiche accord, remplacement de la version signée). */
+    List<DocumentAccord> findByAccordId(Long accordId);
+
+    /** Vrai si l'accord a au moins un document joint (liste des avenants). */
+    boolean existsByAccordId(Long accordId);
+
     default Optional<DocumentAccord> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

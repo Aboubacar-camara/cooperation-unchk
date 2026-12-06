@@ -14,6 +14,9 @@ import sn.unchk.cooperation.domain.Activite;
  */
 @Repository
 public interface ActiviteRepository extends JpaRepository<Activite, Long> {
+    /** Activités d'un accord (fiche accord). */
+    List<Activite> findByAccordId(Long accordId);
+
     default Optional<Activite> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

@@ -14,6 +14,9 @@ import sn.unchk.cooperation.domain.ComiteSuivi;
  */
 @Repository
 public interface ComiteSuiviRepository extends JpaRepository<ComiteSuivi, Long> {
+    /** Comité de suivi d'un accord (au plus un). */
+    Optional<ComiteSuivi> findByAccordId(Long accordId);
+
     default Optional<ComiteSuivi> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }
