@@ -1,0 +1,154 @@
+<div class="entete-page">
+  <div>
+    <div class="fil-ariane">
+      <a routerLink="/admin/tableau-de-bord">Tableau de bord</a> / Accords
+    </div>
+    <h1 class="titre-admin">Accords de coopération</h1>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn2" (click)="exporter()" [disabled]="exportEnCours()">
+      {{ exportEnCours() ? 'Export…' : 'Exporter (CSV)' }}
+    </button>
+    <a routerLink="/admin/nouvel-accord" class="btn-admin">+ Nouvel accord</a>
+  </div>
+</div>
+
+<section aria-label="Filtres" class="card filtres">
+  <div class="champs">
+    <label class="fld mot-cle">
+      Mot-clé
+      <input
+        type="search"
+        [(ngModel)]="filtres.q"
+        (ngModelChange)="filtrer(true)"
+        placeholder="Intitulé, partenaire, référence…"
+      />
+    </label>
+    <label class="fld">
+      Type d'accord
+      <select [(ngModel)]="filtres.type" (ngModelChange)="filtrer()">
+        <option value="">Tous les types</option>
+        @for (t of types; track t) {
+          <option [value]="t">{{ libellesType[t] }}</option>
+        }
+      </select>
+    </label>
+    <label class="fld">
+      Zone
+      <select [(ngModel)]="filtres.region" (ngModelChange)="filtrer()">
+        <option value="">Toutes les zones</option>
+        @for (r of regions; track r) {
+          <option [value]="r">{{ libellesRegion[r] }}</option>
+        }
+      </select>
+    </label>
+    <label class="fld">
+      Domaine
+      <select [(ngModel)]="filtres.domaine" (ngModelChange)="filtrer()">
+        <option value="">Tous les domaines</option>
+        @for (d of domaines; track d) {
+          <option [value]="d">{{ libellesDomaine[d] }}</option>
+        }
+      </select>
+    </label>
+    <label class="fld">
+      Signé après le
+      <input type="date" [(ngModel)]="filtres.depuis" (ngModelChange)="filtrer()" />
+    </label>
+  </div>
+  <div class="statuts">
+    <span class="statuts-libelle">Statut :</span>
+    @for (s of statuts; track s.valeur) {
+      <button
+        type="button"
+        class="chip-admin"
+        [attr.aria-pressed]="filtres.statut === s.valeur"
+        (click)="choisirStatut(s.valeur)"
+      >
+        {{ s.libelle }}
+      </button>
+    }
+    <button type="button" class="reinitialiser" (click)="reinitialiser()">Réinitialiser</button>
+  </div>
+</section>
+
+<section class="card resultats">
+  <div class="compteur" aria-live="polite">
+    <strong>{{ total() }}</strong> accord(s) trouvé(s)
+  </div>
+  <div class="defilable">
+    <table>
+      <thead>
+        <tr>
+          <th class="premiere" [attr.aria-sort]="sensTri('reference')">
+            <button type="button" (click)="trier(colonnesTriables.reference)">Réf.</button>
+          </th>
+          <th [attr.aria-sort]="sensTri('intitule')">
+            <button type="button" (click)="trier(colonnesTriables.intitule)">
+              Intitulé / partenaire
+            </button>
+          </th>
+          <th>Pays</th>
+          <th [attr.aria-sort]="sensTri('type')">
+            <button type="button" (click)="trier(colonnesTriables.type)">Type</button>
+          </th>
+          <th [attr.aria-sort]="sensTri('dateSignature')">
+            <button type="button" (click)="trier(colonnesTriables.periode)">Période</button>
+          </th>
+          <th [attr.aria-sort]="sensTri('statut')">
+            <button type="button" (click)="trier(colonnesTriables.statut)">Statut</button>
+          </th>
+          <th class="derniere"><span class="visually-hidden">Action</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of accords(); track a.id) {
+          <tr>
+            <td class="premiere reference">{{ a.reference }}</td>
+            <td>
+              <a [routerLink]="['/admin/accords', a.id]" class="intitule">{{ a.intitule }}</a>
+              <div class="secondaire">{{ a.partenaire.nom }}</div>
+            </td>
+            <td class="nowrap">{{ a.partenaire.pays }}</td>
+            <td class="nowrap">{{ libellesType[a.type] }}</td>
+            <td class="nowrap periode">{{ periode(a) }}</td>
+            <td><app-status-badge [statut]="a.statut" /></td>
+            <td class="derniere ouvrir"><a [routerLink]="['/admin/accords', a.id]">Ouvrir</a></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (chargement()) {
+    <div class="message-vide">Chargement…</div>
+  } @else if (erreur()) {
+    <div class="message-vide">
+      Les accords ne peuvent pas être chargés. Vérifiez que le serveur est démarré.
+    </div>
+  } @else if (accords().length === 0) {
+    <div class="message-vide">Aucun accord ne correspond à ces critères.</div>
+  }
+
+  @if (nombrePages > 1) {
+    <nav class="pagination" aria-label="Pagination">
+      <button
+        type="button"
+        class="btn2"
+        [disabled]="filtres.page === 0"
+        (click)="allerPage(filtres.page - 1)"
+      >
+        ← Précédent
+      </button>
+      <span>Page {{ filtres.page + 1 }} sur {{ nombrePages }}</span>
+      <button
+        type="button"
+        class="btn2"
+        [disabled]="filtres.page + 1 >= nombrePages"
+        (click)="allerPage(filtres.page + 1)"
+      >
+        Suivant →
+      </button>
+    </nav>
+  }
+</section>
