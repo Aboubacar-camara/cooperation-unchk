@@ -1,180 +1,113 @@
-# cooperation
+# Backend — API de gestion des accords de coopération (UNCHK)
 
-This application was generated using JHipster 9.5.0, you can find documentation and help at [https://www.jhipster.tech/documentation-archive/v9.5.0](https://www.jhipster.tech/documentation-archive/v9.5.0).
+API REST de la plateforme du **Service de la Coopération** de l'Université numérique Cheikh Hamidou Kane.
+Elle a été générée avec **JHipster 9** (option `skipClient` : pas de frontend généré) à partir du modèle
+[`cooperation.jdl`](cooperation.jdl), puis complétée par le code métier (commenté en français).
 
-## Project Structure
+## Prérequis
 
-Node is required for generation and recommended for development. `package.json` is always generated for a better development experience with prettier, commit hooks, scripts and so on.
+| Outil | Version |
+|---|---|
+| JDK | 21 ou plus (développé avec Java 25) |
+| PostgreSQL | 15 ou plus (ou Docker) |
+| Maven | inutile : le *Maven Wrapper* `./mvnw` est fourni |
 
-In the project root, JHipster generates configuration files for tools like git, prettier, eslint, husky, and others that are well known and you can find references in the web.
+## 1. Créer la base de données de développement
 
-`/src/*` structure follows default Java structure.
-
-- `.yo-rc.json` - Yeoman configuration file
-  JHipster configuration is stored in this file at `generator-jhipster` key. You may find `generator-jhipster-*` for specific blueprints configuration.
-- `.yo-resolve` (optional) - Yeoman conflict resolver
-  Allows to use a specific action when conflicts are found skipping prompts for files that matches a pattern. Each line should match `[pattern] [action]` with pattern been a [Minimatch](https://github.com/isaacs/minimatch#minimatch) pattern and action been one of skip (default if omitted) or force. Lines starting with `#` are considered comments and are ignored.
-- `.jhipster/*.json` - JHipster entity configuration files
-- `/src/main/docker` - Docker configurations for the application and services that the application depends on
-
-## Development
-
-To start your application in the dev profile, run:
+Avec Docker (le plus simple) :
 
 ```bash
-./mvnw
+docker run -d --name coop-postgres -p 5432:5432 \
+  -e POSTGRES_DB=cooperation -e POSTGRES_USER=coop_user -e POSTGRES_PASSWORD=coop_pass_2026 postgres:17
 ```
 
-For further instructions on how to develop with JHipster, have a look at [Using JHipster in development][].
+Ou avec un PostgreSQL installé localement :
 
-## Building for production
+```sql
+CREATE USER coop_user WITH PASSWORD 'coop_pass_2026';
+CREATE DATABASE cooperation OWNER coop_user;
+```
 
-### Packaging as jar
+Ces identifiants sont ceux du **profil de développement** uniquement (`src/main/resources/config/application-dev.yml`).
 
-To try the production build of the cooperation application locally, run:
+## 2. Lancer l'API
 
 ```bash
-./npmw run try-it
+./mvnw            # démarre l'API sur http://localhost:8080 (profil dev)
 ```
 
-It cleans the build, builds the production jar (`npm run java:jar:prod`) and runs it with the `prod` and `secret-samples` profiles: `java -jar target/*.jar --spring.profiles.include=secret-samples`.
-The `secret-samples` profile, in `src/main/resources/config/application-secret-samples.yml`, holds sample passwords and secrets, for development and tests only.
-To run the application in production, do not activate it: provide your own passwords and secrets to the `prod` profile instead, for example with environment variables.
+Au premier démarrage, **Liquibase** crée les tables et charge les **données de démonstration**
+(contexte `dev`) : 13 partenaires fictifs des maquettes (Lyon, Bamako, Dakar, Montréal, Kigali, Séoul…)
+avec les coordonnées GPS de leur ville, 18 accords, comités de suivi, activités et modèles de documents.
+Le statut des accords (actif, échéance proche, expiré) est **recalculé au démarrage** puis chaque nuit.
 
-To build the final jar and optimize the cooperation application for production, run:
+Autres commandes :
 
 ```bash
-./mvnw -Pprod clean verify
+./mvnw -DskipTests compile   # vérifier la compilation
+./mvnw test                  # tests unitaires
+./mvnw verify                # tests unitaires + tests d'intégration (nécessite Docker : Testcontainers)
 ```
 
-To ensure everything worked, run:
+## 3. Comptes de test
+
+| Identifiant | Mot de passe | Rôles |
+|---|---|---|
+| `admin` | `admin` | `ROLE_ADMIN`, `ROLE_GESTIONNAIRE` |
+| `gestionnaire` | `gestionnaire` | `ROLE_GESTIONNAIRE` |
+
+Pour obtenir un jeton JWT :
 
 ```bash
-java -jar target/*.jar --spring.profiles.include=secret-samples
+curl -X POST http://localhost:8080/api/authenticate \
+  -H "Content-Type: application/json" \
+  -d '{"username":"gestionnaire","password":"gestionnaire"}'
+# → {"id_token":"eyJ..."} à envoyer ensuite dans l'en-tête  Authorization: Bearer eyJ...
 ```
 
-Refer to [Using JHipster in production][] for more details.
+## 4. Documentation de l'API (Swagger)
 
-### Packaging as war
+Connecté en **admin**, la documentation interactive est disponible sur
+<http://localhost:8080/admin/docs> (description OpenAPI brute : `/v3/api-docs`).
 
-To package your application as a war in order to deploy it to an application server, run:
+## 5. Principales adresses
 
-```bash
-./mvnw -Pprod,war clean verify
-```
+| Méthode | URL | Accès | Description |
+|---|---|---|---|
+| POST | `/api/authenticate` | public | Connexion, renvoie un jeton JWT |
+| GET | `/api/public/partenaires` | public | Partenaires (site public, cartographie) |
+| GET | `/api/public/accords` | public | Accords marqués « visibles sur le site public » |
+| GET | `/api/public/statistiques` | public | Chiffres clés (accords actifs, partenaires, pays, régions) |
+| GET | `/api/public/modeles` | public | Modèles de documents publiés |
+| GET | `/api/public/modeles/{id}/fichier` | public | Téléchargement d'un modèle |
+| GET | `/api/dashboard` | gestionnaire | Indicateurs du tableau de bord |
+| GET/POST/PUT/PATCH/DELETE | `/api/accords`, `/api/partenaires`, `/api/activites`, `/api/comite-suivis`, `/api/membre-comites`, `/api/document-accords`, `/api/modele-documents` | gestionnaire | Gestion des données (CRUD JHipster) |
+| GET | `/api/accords?intitule.contains=…&type.equals=…&statut.equals=…` | gestionnaire | Recherche multicritère paginée |
+| — | `/api/admin/**` | admin | Gestion des utilisateurs |
 
-### JHipster Control Center
+## 6. Règles métier
 
-JHipster Control Center can help you manage and control your application(s). You can start a local control center server (accessible on http://localhost:7419) with:
+Elles se trouvent dans `service/AccordRegles.java` (testées par `AccordReglesTest`) et sont appliquées par `AccordService` :
 
-```bash
-docker compose -f src/main/docker/jhipster-control-center.yml up
-```
+- **Statut calculé** : date de fin dépassée → `EXPIRE` ; à moins de 90 jours → `ECHEANCE_PROCHE` ; sinon `ACTIF`
+  (un accord `EN_NEGOCIATION` garde son statut) ;
+- la **date de fin** doit être postérieure à la date de signature ;
+- un **avenant** doit obligatoirement avoir un accord parent ;
+- la **référence** d'un accord est unique.
 
-## Testing
+Une règle non respectée renvoie une erreur **400** avec un message en français et un code (`error.referenceexiste`,
+`error.datefininvalide`, `error.avenantsansparent`, `error.parentinvalide`).
 
-### Spring Boot tests
+## 7. Organisation du code (`src/main/java/sn/unchk/cooperation/`)
 
-To launch your application's tests, run:
+| Dossier | Rôle |
+|---|---|
+| `domain/` | Entités JPA (`Accord`, `Partenaire`, `Activite`…) et énumérations |
+| `repository/` | Accès aux données (Spring Data JPA) |
+| `service/` | Logique métier ; `dto/` objets échangés avec le frontend ; `mapper/` conversions MapStruct |
+| `web/rest/` | Contrôleurs REST (`/api/...`) |
+| `security/`, `config/` | Sécurité JWT, rôles, CORS (autorise `http://localhost:4200`), configuration |
 
-```bash
-./mvnw verify
-```
-
-## Others
-
-### Code quality using Sonar
-
-Sonar is used to analyse code quality. You can start a local Sonar server (accessible on http://localhost:9001) with:
-
-```bash
-docker compose -f src/main/docker/sonar.yml up -d
-```
-
-Note: we have turned off forced authentication redirect for UI in [src/main/docker/sonar.yml](src/main/docker/sonar.yml) for out of the box experience while trying out SonarQube, for real use cases turn it back on.
-
-You can run a Sonar analysis with using the [sonar-scanner](https://docs.sonarqube.org/display/SCAN/Analyzing+with+SonarQube+Scanner) or by using the maven plugin.
-
-The scanner needs a token. Log in at http://localhost:9001 as `admin`/`admin`, create a global analysis token under **My Account > Security**, and export it:
-
-```bash
-export SONAR_TOKEN=<your-token>
-```
-
-Then, run a Sonar analysis:
-
-```bash
-./mvnw -Pprod clean verify sonar:sonar
-```
-
-If you need to re-run the Sonar phase, please be sure to specify at least the `initialize` phase since Sonar properties are loaded from the sonar-project.properties file.
-
-```bash
-./mvnw initialize sonar:sonar
-```
-
-For more information, refer to the [Code quality page][].
-
-### Docker Compose support
-
-JHipster generates a number of Docker Compose configuration files in the [src/main/docker/](src/main/docker/) folder to launch required third party services.
-
-For example, to start required services in Docker containers, run:
-
-```bash
-docker compose -f src/main/docker/services.yml up -d
-```
-
-To stop and remove the containers, run:
-
-```bash
-docker compose -f src/main/docker/services.yml down
-```
-
-[Spring Docker Compose Integration](https://docs.spring.io/spring-boot/reference/features/dev-services.html) is enabled by default. It's possible to disable it in `application.yml`:
-
-```yaml
-spring:
-  ...
-  docker:
-    compose:
-      enabled: false
-```
-
-You can also fully dockerize your application and all the services that it depends on.
-To achieve this, first build a Docker image of your app by running:
-
-```bash
-./npmw run java:docker
-```
-
-Or build an arm64 Docker image when using an arm64 processor OS, i.e., Apple Silicon chips (M*), running:
-
-```bash
-npm run java:docker:arm64
-```
-
-Then run:
-
-```bash
-docker compose -f src/main/docker/app.yml up -d
-```
-
-For more information refer to [Docker and Docker-Compose](https://www.jhipster.tech/documentation-archive/v9.5.0/docker-compose/), this page also contains information on the Docker Compose sub-generator (`jhipster docker-compose`), which is able to generate Docker configurations for one or several JHipster applications.
-
-## Continuous Integration (optional)
-
-To configure CI for your project, run the ci-cd sub-generator (`jhipster ci-cd`), this will let you generate configuration files for a number of Continuous Integration systems. Consult the [Setting up Continuous Integration](https://www.jhipster.tech/documentation-archive/v9.5.0/setting-up-ci/) page for more information.
-
-## References
-
-- [JHipster Homepage and latest documentation](https://www.jhipster.tech/)
-- [JHipster 9.5.0 archive](https://www.jhipster.tech/documentation-archive/v9.5.0)
-- [Using JHipster in development](https://www.jhipster.tech/documentation-archive/v9.5.0/development/)
-- [Using Docker and Docker-Compose](https://www.jhipster.tech/documentation-archive/v9.5.0/docker-compose)
-- [Using JHipster in production](https://www.jhipster.tech/documentation-archive/v9.5.0/production/)
-- [Running tests page](https://www.jhipster.tech/documentation-archive/v9.5.0/running-tests/)
-- [Code quality page](https://www.jhipster.tech/documentation-archive/v9.5.0/code-quality/)
-- [Setting up Continuous Integration](https://www.jhipster.tech/documentation-archive/v9.5.0/setting-up-ci/)
-- [Node.js](https://nodejs.org/)
-- [NPM](https://www.npmjs.com/)
+Fichiers ajoutés au code généré : `AccordRegles`, `RegleMetierException`, `SitePublicService`, `TableauDeBordService`,
+`SitePublicResource`, `TableauDeBordResource`, les DTO publics (`*PublicDTO`, `TableauDeBordDTO`),
+le changelog Liquibase `20261206000000_donnees_demonstration.xml` et le dossier `liquibase/demo/`.
