@@ -1,0 +1,58 @@
+<div class="conteneur">
+  <div class="entete">
+    <div class="titres">
+      <div class="eyebrow">Cartographie des partenariats</div>
+      <h2 class="titre-section">Depuis Dakar, un réseau ouvert sur le monde</h2>
+      <p>
+        Chaque ligne relie l'UNCHK à un partenaire. Choisissez une région ou cliquez sur une ville.
+      </p>
+    </div>
+    <div role="group" aria-label="Filtrer par région" class="filtres">
+      @for (f of filtres; track f.libelle) {
+        <button
+          type="button"
+          [attr.aria-pressed]="region() === f.valeur"
+          (click)="choisirRegion(f.valeur)"
+        >
+          {{ f.libelle }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="cadre">
+    <app-world-map [villes]="villes()" [regionFiltre]="region()" [(selection)]="selection" />
+
+    @if (detail(); as d) {
+      <div class="panneau" aria-live="polite">
+        <div class="panneau-region">
+          <span [style.background]="d.couleur"></span>{{ d.region }} · {{ d.pays }}
+        </div>
+        <div class="panneau-ville">{{ d.ville }}</div>
+        <div class="panneau-partenaires">{{ d.partenaires }}</div>
+        <div class="panneau-chiffres">
+          <div>
+            <div class="panneau-nombre">{{ d.nbAccords }}</div>
+            <div class="panneau-legende">accords actifs</div>
+          </div>
+          <div>
+            <div class="panneau-domaine">{{ d.domaine }}</div>
+            <div class="panneau-legende">domaine principal</div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="regions">
+    @for (s of chiffresRegions(); track s.region) {
+      <div class="region">
+        <span class="trait" [style.background]="s.couleur" aria-hidden="true"></span>
+        <div>
+          <div class="region-nombre">{{ s.nombre }}</div>
+          <div class="region-libelle">{{ s.libelle }}</div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

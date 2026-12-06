@@ -1,0 +1,186 @@
+// Valeurs reprises de la maquette 01 (section #carte)
+:host {
+  display: block;
+  background: var(--marine-fonce);
+  color: var(--blanc);
+  margin-top: 48px;
+  overflow: hidden;
+}
+
+.conteneur {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.titres {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 620px;
+
+  .eyebrow {
+    color: var(--vert-clair);
+  }
+  .titre-section {
+    color: var(--blanc);
+    font-size: 46px;
+  }
+  p {
+    margin: 0;
+    color: var(--texte-menu);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+// Filtres sur fond sombre : contour blanc transparent, sélection = fond blanc
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    font: inherit;
+    font-weight: 800;
+    font-size: 14px;
+    border-radius: 999px;
+    padding: 0 16px;
+    min-height: 40px;
+    cursor: pointer;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: var(--blanc);
+  }
+  button[aria-pressed='true'] {
+    border-color: var(--blanc);
+    background: var(--blanc);
+    color: var(--marine);
+  }
+}
+
+.cadre {
+  position: relative;
+  border-radius: 26px;
+  background: #1d3b4b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.panneau {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  width: 300px;
+  max-width: calc(100% - 40px);
+  background: rgba(24, 50, 63, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.panneau-region {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texte-menu-titre);
+
+  span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+}
+.panneau-ville {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.panneau-partenaires {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e6eef3;
+}
+.panneau-chiffres {
+  display: flex;
+  gap: 18px;
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.panneau-nombre {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+}
+.panneau-domaine {
+  font-size: 15px;
+  font-weight: 800;
+  padding-top: 6px;
+}
+.panneau-legende {
+  font-size: 12px;
+  color: var(--texte-menu-titre);
+  font-weight: 700;
+}
+
+// Sur petit écran, le panneau passe sous la carte au lieu de la recouvrir
+@media (max-width: 640px) {
+  .panneau {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin: 12px;
+  }
+}
+
+.regions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+.region {
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.trait {
+  width: 10px;
+  height: 34px;
+  border-radius: 6px;
+}
+.region-nombre {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+}
+.region-libelle {
+  font-size: 13px;
+  color: var(--texte-menu);
+  font-weight: 700;
+}

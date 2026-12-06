@@ -1,0 +1,106 @@
+// Valeurs reprises de la maquette 01 (section #accords)
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.titres {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  align-items: start; // une fiche dépliée n'agrandit pas les autres cartes
+}
+
+article {
+  background: var(--fond);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ligne-haut {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.type {
+  color: var(--vert-texte);
+}
+.date {
+  display: inline-block; // nécessaire pour ::first-letter
+  color: var(--texte-2);
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.partenaire {
+  font-size: 15px;
+  color: var(--texte-3);
+}
+
+// Bouton présenté comme un lien (« Voir la fiche publique → »)
+.lien {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--bleu);
+  cursor: pointer;
+  &:hover {
+    color: var(--bleu-fonce);
+    text-decoration: underline;
+  }
+}
+
+.fiche {
+  margin: 4px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--bordure);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  font-size: 14px;
+
+  dt {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--texte-2);
+  }
+  dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+  }
+  .objet {
+    grid-column: 1 / -1;
+  }
+}
+
+.vide {
+  color: var(--texte-2);
+}

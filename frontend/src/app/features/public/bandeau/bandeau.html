@@ -1,0 +1,83 @@
+<!-- Motif décoratif (lettres « un » du logo) en bas à gauche -->
+<svg class="motif" aria-hidden="true" width="420" height="420" viewBox="0 0 420 420" fill="none">
+  <path
+    d="M40 20v170a90 90 0 0 0 180 0V20"
+    stroke="#086FB7"
+    stroke-width="28"
+    stroke-linecap="round"
+  ></path>
+  <path
+    d="M90 60v130a40 40 0 0 0 80 0V60"
+    stroke="#00A346"
+    stroke-width="28"
+    stroke-linecap="round"
+  ></path>
+  <path
+    d="M220 400V230a90 90 0 0 1 180 0v170"
+    stroke="#E08121"
+    stroke-width="28"
+    stroke-linecap="round"
+  ></path>
+</svg>
+
+<div class="conteneur">
+  <div class="texte">
+    <div class="eyebrow">Coopération nationale &amp; internationale</div>
+    <h1>Des partenariats qui relient l'université <span>au Sénégal et au monde</span></h1>
+    <p class="intro">
+      Consultez les accords signés par l'UNCHK, découvrez nos partenaires et téléchargez les modèles
+      officiels d'accord et d'avenant.
+    </p>
+
+    <form role="search" class="recherche" (ngSubmit)="envoyer()">
+      <label class="critere critere-texte">
+        Rechercher
+        <input
+          type="search"
+          name="texte"
+          [(ngModel)]="texte"
+          placeholder="Partenaire, pays, domaine…"
+        />
+      </label>
+      <label class="critere critere-type">
+        Type d'accord
+        <select name="type" [(ngModel)]="type">
+          <option value="">Tous</option>
+          @for (t of types; track t.valeur) {
+            <option [value]="t.valeur">{{ t.libelle }}</option>
+          }
+        </select>
+      </label>
+      <button type="submit">Rechercher</button>
+    </form>
+
+    <div class="chiffres">
+      <div>
+        <div class="chiffre bleu">{{ statistiques()?.nbAccordsActifs ?? '–' }}</div>
+        <div class="legende">accords actifs</div>
+      </div>
+      <div>
+        <div class="chiffre vert">{{ statistiques()?.nbPartenaires ?? '–' }}</div>
+        <div class="legende">partenaires</div>
+      </div>
+      <div>
+        <div class="chiffre orange">{{ statistiques()?.nbPays ?? '–' }}</div>
+        <div class="legende">pays</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="visuel">
+    <img
+      src="assets/unchk-batiment.jpg"
+      alt="Bâtiment de l'Université numérique Cheikh Hamidou Kane"
+    />
+    <div class="carte-flottante">
+      <div class="barres" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <div class="carte-flottante-titre">Un réseau qui grandit</div>
+        <div class="carte-flottante-texte">{{ texteCroissance() }}</div>
+      </div>
+    </div>
+  </div>
+</div>

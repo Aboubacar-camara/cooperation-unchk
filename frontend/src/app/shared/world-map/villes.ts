@@ -1,6 +1,11 @@
 import { PartenairePublic } from '../../core/models/site-public';
 import { VilleCarte } from './world-map';
 
+/** Clé de la ville d'un partenaire, par exemple « Lyon|France ». */
+export function cleVille(p: PartenairePublic): string {
+  return `${p.ville ?? p.pays}|${p.pays}`;
+}
+
 /**
  * Regroupe les partenaires par ville pour la carte : plusieurs partenaires de Dakar
  * ne donnent qu'un seul point « Dakar ». Les partenaires sans coordonnées GPS sont ignorés.

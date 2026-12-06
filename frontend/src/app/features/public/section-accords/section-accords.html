@@ -1,0 +1,63 @@
+<div class="titres">
+  @if (recherche()) {
+    <div class="eyebrow">Résultats de la recherche</div>
+    <h2 class="titre-section">{{ accordsAffiches().length }} accord(s) trouvé(s)</h2>
+    <button type="button" class="lien" (click)="effacerRecherche.emit()">
+      Effacer la recherche
+    </button>
+  } @else {
+    <div class="eyebrow">Accords récents</div>
+    <h2 class="titre-section">Dernières conventions signées</h2>
+  }
+</div>
+
+<div class="grille">
+  @for (a of accordsAffiches(); track a.id) {
+    <article>
+      <div class="ligne-haut">
+        <span class="type">{{ libellesType[a.type] }}</span>
+        <!-- « Nov. 2026 » : mois abrégé en français, première lettre en majuscule (voir .date) -->
+        <span class="date">{{ a.dateSignature | date: 'MMM y' }}</span>
+      </div>
+      <h3>{{ a.intitule }}</h3>
+      <div class="partenaire">{{ a.partenaireNom }} · {{ a.partenairePays }}</div>
+
+      @if (ficheOuverte() === a.id) {
+        <dl class="fiche" [id]="'fiche-' + a.id">
+          <div>
+            <dt>Référence</dt>
+            <dd>{{ a.reference }}</dd>
+          </div>
+          <div>
+            <dt>Signé le</dt>
+            <dd>{{ a.dateSignature | date: 'd MMMM y' }}</dd>
+          </div>
+          @if (a.dateFin) {
+            <div>
+              <dt>Jusqu'au</dt>
+              <dd>{{ a.dateFin | date: 'd MMMM y' }}</dd>
+            </div>
+          }
+          @if (a.objet) {
+            <div class="objet">
+              <dt>Objet</dt>
+              <dd>{{ a.objet }}</dd>
+            </div>
+          }
+        </dl>
+      }
+
+      <button
+        type="button"
+        class="lien"
+        [attr.aria-expanded]="ficheOuverte() === a.id"
+        [attr.aria-controls]="'fiche-' + a.id"
+        (click)="basculerFiche(a.id)"
+      >
+        {{ ficheOuverte() === a.id ? 'Masquer la fiche ↑' : 'Voir la fiche publique →' }}
+      </button>
+    </article>
+  } @empty {
+    <p class="vide">Aucun accord publié ne correspond à votre recherche.</p>
+  }
+</div>

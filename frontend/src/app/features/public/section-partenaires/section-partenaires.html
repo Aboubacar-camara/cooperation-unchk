@@ -1,0 +1,45 @@
+<div class="entete">
+  <div class="titres">
+    <div class="eyebrow">Nos partenaires</div>
+    <h2 class="titre-section">Ils coopèrent avec l'UNCHK</h2>
+  </div>
+  <div role="group" aria-label="Filtrer par région" class="filtres">
+    @for (f of filtres; track f.libelle) {
+      <button
+        type="button"
+        [attr.aria-pressed]="region() === f.valeur"
+        (click)="region.set(f.valeur)"
+      >
+        {{ f.libelle }}
+      </button>
+    }
+  </div>
+</div>
+
+<div class="grille">
+  @for (c of cartes(); track c.id) {
+    <article>
+      <div class="identite">
+        <div
+          class="initiales"
+          [style.background]="c.teinte"
+          [style.color]="c.encre"
+          aria-hidden="true"
+        >
+          {{ c.initiales }}
+        </div>
+        <div class="nom">
+          <h3>{{ c.nom }}</h3>
+          <div class="pays">{{ c.pays }}</div>
+        </div>
+      </div>
+      <div class="domaines">{{ c.domaines }}</div>
+      <div class="pied">
+        <span>{{ c.type }}</span>
+        <span>{{ c.nbAccords }} accord(s){{ c.depuis ? ' · depuis ' + c.depuis : '' }}</span>
+      </div>
+    </article>
+  } @empty {
+    <p class="vide">Aucun partenaire dans cette région pour le moment.</p>
+  }
+</div>

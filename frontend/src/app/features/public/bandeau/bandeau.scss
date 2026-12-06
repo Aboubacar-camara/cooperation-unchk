@@ -1,0 +1,194 @@
+// Valeurs reprises de la maquette 01 (section bannière)
+:host {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: var(--fond);
+}
+
+.motif {
+  position: absolute;
+  left: -90px;
+  bottom: -150px;
+  opacity: 0.14;
+}
+
+.conteneur {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 64px 24px 72px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: center;
+}
+
+.texte {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 64px;
+  line-height: 0.98;
+  color: var(--marine);
+
+  span {
+    color: var(--bleu);
+  }
+}
+
+.intro {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--texte-3);
+  max-width: 560px;
+}
+
+.recherche {
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 12px 32px rgba(33, 66, 84, 0.08);
+
+  button {
+    flex: 0 0 auto;
+    font: inherit;
+    font-weight: 800;
+    font-size: 15px;
+    background: var(--bleu);
+    color: var(--blanc);
+    border: 0;
+    border-radius: 12px;
+    padding: 0 26px;
+    min-height: 52px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--bleu-fonce);
+  }
+}
+
+.critere {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--texte-2);
+
+  input,
+  select {
+    border: 0;
+    outline: none;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--marine);
+    background: transparent;
+    padding: 4px 0;
+  }
+}
+.critere-texte {
+  flex: 2 1 220px;
+}
+.critere-type {
+  flex: 1 1 150px;
+  border-left: 1px solid var(--bordure);
+}
+
+.chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  margin-top: 10px;
+}
+.chiffre {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1;
+}
+.bleu {
+  color: var(--bleu);
+}
+.vert {
+  color: var(--vert-texte);
+}
+.orange {
+  color: var(--orange-texte);
+}
+.legende {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--texte-2);
+}
+
+.visuel {
+  flex: 1 1 440px;
+  min-width: 0;
+  position: relative;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3.4;
+    object-fit: cover;
+    border-radius: 28px 28px 28px 120px;
+  }
+}
+
+.carte-flottante {
+  position: absolute;
+  left: -18px;
+  bottom: 28px;
+  background: var(--blanc);
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: 0 14px 34px rgba(33, 66, 84, 0.18);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.barres {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  span {
+    width: 26px;
+    height: 5px;
+    border-radius: 3px;
+  }
+  span:nth-child(1) {
+    background: var(--bleu);
+  }
+  span:nth-child(2) {
+    background: var(--vert);
+  }
+  span:nth-child(3) {
+    background: var(--orange);
+  }
+}
+.carte-flottante-titre {
+  font-weight: 800;
+  font-size: 15px;
+}
+.carte-flottante-texte {
+  font-size: 13px;
+  color: var(--texte-2);
+}

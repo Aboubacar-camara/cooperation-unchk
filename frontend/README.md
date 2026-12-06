@@ -61,7 +61,7 @@ src/
 │   │   ├── status-badge/      # pastille de statut d'un accord
 │   │   └── world-map/         # carte du monde animée (site public et cartographie admin)
 │   ├── features/
-│   │   ├── public/            # site public
+│   │   ├── public/            # site public : accueil = en-tête, bannière, partenaires, carte, accords, documents + formulaire, pied de page
 │   │   ├── auth/              # écran de connexion
 │   │   └── admin/             # espace gestionnaire (gabarit admin-layout + écrans)
 │   ├── app.routes.ts          # routes

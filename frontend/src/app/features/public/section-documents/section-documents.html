@@ -1,0 +1,19 @@
+<div class="conteneur">
+  <div id="documents" class="documents">
+    <div class="eyebrow">Ressources</div>
+    <h2 class="titre-section">Documents à télécharger</h2>
+    @for (d of documents(); track d.id) {
+      <a class="document" [href]="d.url" download>
+        <span>
+          <span class="document-titre">{{ d.titre }}</span>
+          <span class="document-description">{{ d.description }}</span>
+        </span>
+        <span class="extension">{{ d.extension }}</span>
+      </a>
+    } @empty {
+      <p class="vide">Aucun document n'est disponible pour le moment.</p>
+    }
+  </div>
+
+  <app-formulaire-partenariat id="contact" />
+</div>

@@ -1,0 +1,62 @@
+// Valeurs reprises de la maquette 01 (section documents + contact)
+:host {
+  display: block;
+  background: var(--fond);
+}
+
+.conteneur {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 72px 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 48px;
+}
+
+.documents {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  .titre-section {
+    font-size: 34px;
+  }
+}
+
+.document {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--marine);
+
+  &:hover {
+    color: var(--marine);
+    border-color: var(--bleu);
+  }
+}
+.document-titre {
+  display: block;
+  font-weight: 800;
+  font-size: 16px;
+}
+.document-description {
+  font-size: 13px;
+  color: var(--texte-2);
+}
+.extension {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--bleu);
+  background: var(--fond-bleu);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.vide {
+  color: var(--texte-2);
+}

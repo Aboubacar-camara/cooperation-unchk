@@ -1,0 +1,85 @@
+// Valeurs reprises de la maquette 01 (form#contact)
+form {
+  margin: 0;
+  background: var(--blanc);
+  border-radius: 22px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 14px 34px rgba(33, 66, 84, 0.08);
+}
+
+.eyebrow {
+  color: var(--orange-texte);
+}
+.titre-section {
+  font-size: 34px;
+}
+.intro {
+  margin: 0;
+  font-size: 15px;
+  color: var(--texte-2);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+input,
+textarea {
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--marine);
+  border: 1.5px solid var(--bordure-champ);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+input {
+  min-height: 46px;
+}
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--bleu);
+  outline-offset: 1px;
+}
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched {
+  border-color: var(--orange-texte);
+}
+
+button {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  background: var(--bleu);
+  color: var(--blanc);
+  border: 0;
+  border-radius: 999px;
+  padding: 0 26px;
+  min-height: 48px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--bleu-fonce);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+.succes {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--fond-vert);
+  color: var(--vert-texte);
+}

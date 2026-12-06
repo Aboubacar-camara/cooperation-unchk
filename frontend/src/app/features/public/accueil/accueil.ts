@@ -1,71 +1,66 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  AccordPublic,
+  ModelePublic,
+  PartenairePublic,
+  StatistiquesPubliques,
+} from '../../../core/models/site-public';
 import { SitePublicService } from '../../../core/services/site-public.service';
-import { VilleCarte, WorldMapComponent } from '../../../shared/world-map/world-map';
-import { villesDepuisPartenaires } from '../../../shared/world-map/villes';
+import { BandeauComponent, RecherchePublique } from '../bandeau/bandeau';
+import { EnTetePublicComponent } from '../en-tete-public/en-tete-public';
+import { PiedDePageComponent } from '../pied-de-page/pied-de-page';
+import { SectionAccordsComponent } from '../section-accords/section-accords';
+import { SectionCarteComponent } from '../section-carte/section-carte';
+import { SectionDocumentsComponent } from '../section-documents/section-documents';
+import { SectionPartenairesComponent } from '../section-partenaires/section-partenaires';
 
 /**
- * Page d'accueil du site public — VERSION PROVISOIRE (phase 2).
- * Elle vérifie seulement le branchement sur l'API publique et la carte animée ;
- * la page complète de la maquette 01 est réalisée en phase 3.
+ * Page d'accueil du site public (maquette 01).
+ * Elle charge les données de l'API publique puis les transmet aux sections
+ * (chaque section est un composant, dans l'ordre de la maquette).
  */
 @Component({
   selector: 'app-accueil',
-  imports: [RouterLink, WorldMapComponent],
-  template: `
-    <header>
-      <img src="assets/logo-unchk-horizontal.png" alt="Université numérique Cheikh Hamidou Kane" />
-      <a routerLink="/connexion">Espace gestionnaire →</a>
-    </header>
-    <section class="carte-section">
-      <div class="eyebrow">Cartographie des partenariats</div>
-      <h1 class="titre">Depuis Dakar, un réseau ouvert sur le monde</h1>
-      <div class="cadre"><app-world-map [villes]="villes()" [(selection)]="selection" /></div>
-    </section>
-  `,
-  styles: `
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 32px;
-    }
-    header img {
-      height: 56px;
-    }
-    header a {
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .carte-section {
-      background: var(--marine-fonce);
-      padding: 48px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .titre {
-      color: var(--blanc);
-      font-size: 40px;
-    }
-    .cadre {
-      border-radius: 26px;
-      background: #1d3b4b;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-    .eyebrow {
-      color: var(--vert-clair);
-    }
-  `,
+  imports: [
+    EnTetePublicComponent,
+    BandeauComponent,
+    SectionPartenairesComponent,
+    SectionCarteComponent,
+    SectionAccordsComponent,
+    SectionDocumentsComponent,
+    PiedDePageComponent,
+  ],
+  templateUrl: './accueil.html',
 })
 export class AccueilComponent {
-  protected readonly villes = signal<VilleCarte[]>([]);
-  protected readonly selection = signal<string | null>('Dakar|Sénégal');
+  private readonly sitePublic = inject(SitePublicService);
+
+  protected readonly statistiques = signal<StatistiquesPubliques | null>(null);
+  protected readonly partenaires = signal<PartenairePublic[]>([]);
+  protected readonly accords = signal<AccordPublic[]>([]);
+  protected readonly modeles = signal<ModelePublic[]>([]);
+  protected readonly erreurChargement = signal(false);
+
+  /** Recherche lancée depuis la bannière (null = pas de recherche). */
+  protected readonly recherche = signal<RecherchePublique | null>(null);
 
   constructor() {
-    inject(SitePublicService)
+    // Quatre appels indépendants : si l'un échoue, le reste de la page s'affiche quand même
+    const enCasDErreur = () => this.erreurChargement.set(true);
+    this.sitePublic
+      .statistiques()
+      .subscribe({ next: (s) => this.statistiques.set(s), error: enCasDErreur });
+    this.sitePublic
       .partenaires()
-      .subscribe((partenaires) => this.villes.set(villesDepuisPartenaires(partenaires)));
+      .subscribe({ next: (p) => this.partenaires.set(p), error: enCasDErreur });
+    this.sitePublic.accords().subscribe({ next: (a) => this.accords.set(a), error: enCasDErreur });
+    this.sitePublic.modeles().subscribe({ next: (m) => this.modeles.set(m), error: enCasDErreur });
+  }
+
+  /** Affiche les résultats dans la section « Accords » et y fait défiler la page. */
+  protected rechercher(criteres: RecherchePublique): void {
+    const vide = criteres.texte === '' && criteres.type === '';
+    this.recherche.set(vide ? null : criteres);
+    document.getElementById('accords')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }

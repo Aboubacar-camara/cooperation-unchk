@@ -1,0 +1,27 @@
+<app-en-tete-public />
+
+<main>
+  @if (erreurChargement()) {
+    <div
+      class="alerte"
+      role="alert"
+      style="max-width: 1240px; margin: 16px auto; border-radius: 10px"
+    >
+      Certaines informations ne peuvent pas être chargées pour le moment. Veuillez réessayer plus
+      tard.
+    </div>
+  }
+
+  <app-bandeau [statistiques]="statistiques()" (rechercher)="rechercher($event)" />
+  <app-section-partenaires id="partenaires" [partenaires]="partenaires()" />
+  <app-section-carte id="carte" [partenaires]="partenaires()" [statistiques]="statistiques()" />
+  <app-section-accords
+    id="accords"
+    [accords]="accords()"
+    [recherche]="recherche()"
+    (effacerRecherche)="recherche.set(null)"
+  />
+  <app-section-documents [modeles]="modeles()" />
+</main>
+
+<app-pied-de-page />

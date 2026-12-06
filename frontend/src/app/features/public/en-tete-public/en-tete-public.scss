@@ -1,0 +1,71 @@
+// Valeurs reprises de la maquette 01
+.conteneur {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.barre-utilitaire {
+  background: var(--marine);
+  color: #d6e2ea;
+  font-size: 13px;
+
+  .conteneur {
+    padding: 8px 24px;
+    gap: 8px;
+  }
+  a {
+    color: var(--blanc);
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+header {
+  background: var(--blanc);
+  border-bottom: 1px solid var(--bordure);
+
+  .conteneur {
+    padding: 14px 24px;
+    align-items: center;
+    gap: 18px;
+  }
+  img {
+    height: 56px;
+    width: auto;
+    display: block;
+  }
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 26px;
+
+  a {
+    color: var(--marine);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 2px;
+  }
+  a:hover,
+  a.actif {
+    color: var(--bleu);
+  }
+  a.bouton {
+    background: var(--bleu);
+    color: var(--blanc);
+    padding: 0 20px;
+    border-radius: 999px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  a.bouton:hover {
+    background: var(--bleu-fonce);
+  }
+}

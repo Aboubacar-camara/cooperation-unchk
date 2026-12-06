@@ -1,0 +1,44 @@
+<form [formGroup]="formulaire" (ngSubmit)="envoyer()" novalidate>
+  <div class="eyebrow">Contact</div>
+  <h2 class="titre-section">Devenir partenaire</h2>
+  <p class="intro">Le Service de la Coopération vous répond dans les meilleurs délais.</p>
+
+  @if (etat() === 'envoye') {
+    <div class="succes" role="status">
+      Merci ! Votre demande a bien été envoyée au Service de la Coopération.
+    </div>
+  }
+  @if (etat() === 'erreur') {
+    <div class="alerte" role="alert">
+      L'envoi a échoué. Veuillez réessayer dans quelques instants.
+    </div>
+  }
+
+  <label>
+    Établissement
+    <input type="text" formControlName="etablissement" autocomplete="organization" />
+    @if (enErreur('etablissement')) {
+      <span class="erreur-champ">Indiquez le nom de votre établissement.</span>
+    }
+  </label>
+  <label>
+    E-mail professionnel
+    <input type="email" formControlName="email" autocomplete="email" />
+    @if (enErreur('email')) {
+      <span class="erreur-champ">Indiquez une adresse e-mail valide.</span>
+    }
+  </label>
+  <label>
+    Votre projet de coopération
+    <textarea rows="3" formControlName="projet"></textarea>
+    @if (enErreur('projet')) {
+      <span class="erreur-champ"
+        >Décrivez votre projet en quelques mots (2 000 caractères au plus).</span
+      >
+    }
+  </label>
+
+  <button type="submit" [disabled]="etat() === 'envoi'">
+    {{ etat() === 'envoi' ? 'Envoi…' : 'Envoyer ma demande' }}
+  </button>
+</form>
