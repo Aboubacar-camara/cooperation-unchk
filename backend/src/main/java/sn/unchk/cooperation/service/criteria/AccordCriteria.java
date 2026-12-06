@@ -130,6 +130,14 @@ public class AccordCriteria implements Serializable, Criteria {
 
     private Boolean distinct;
 
+    // --- Filtres ajoutés pour la recherche multicritère (maquette 03) ---
+
+    /** Mot-clé cherché dans l'intitulé, la référence, le nom et le pays du partenaire (?recherche.contains=...). */
+    private StringFilter recherche;
+
+    /** Région du partenaire (?region.equals=EUROPE). */
+    private PartenaireCriteria.RegionFilter region;
+
     public AccordCriteria() {}
 
     public AccordCriteria(AccordCriteria other) {
@@ -150,6 +158,24 @@ public class AccordCriteria implements Serializable, Criteria {
         this.comiteSuiviId = other.optionalComiteSuiviId().map(LongFilter::copy).orElse(null);
         this.partenaireId = other.optionalPartenaireId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
+        this.recherche = other.recherche == null ? null : other.recherche.copy();
+        this.region = other.region == null ? null : other.region.copy();
+    }
+
+    public StringFilter getRecherche() {
+        return recherche;
+    }
+
+    public void setRecherche(StringFilter recherche) {
+        this.recherche = recherche;
+    }
+
+    public PartenaireCriteria.RegionFilter getRegion() {
+        return region;
+    }
+
+    public void setRegion(PartenaireCriteria.RegionFilter region) {
+        this.region = region;
     }
 
     @Override
@@ -506,7 +532,9 @@ public class AccordCriteria implements Serializable, Criteria {
             Objects.equals(accordParentId, that.accordParentId) &&
             Objects.equals(comiteSuiviId, that.comiteSuiviId) &&
             Objects.equals(partenaireId, that.partenaireId) &&
-            Objects.equals(distinct, that.distinct)
+            Objects.equals(distinct, that.distinct) &&
+            Objects.equals(recherche, that.recherche) &&
+            Objects.equals(region, that.region)
         );
     }
 
@@ -529,7 +557,9 @@ public class AccordCriteria implements Serializable, Criteria {
             accordParentId,
             comiteSuiviId,
             partenaireId,
-            distinct
+            distinct,
+            recherche,
+            region
         );
     }
 
@@ -554,6 +584,8 @@ public class AccordCriteria implements Serializable, Criteria {
             optionalComiteSuiviId().map(f -> "comiteSuiviId=" + f + ", ").orElse("") +
             optionalPartenaireId().map(f -> "partenaireId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
+            (recherche != null ? "recherche=" + recherche + ", " : "") +
+            (region != null ? "region=" + region + ", " : "") +
         "}";
     }
 }

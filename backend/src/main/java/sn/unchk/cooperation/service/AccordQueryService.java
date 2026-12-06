@@ -15,6 +15,7 @@ import sn.unchk.cooperation.service.criteria.AccordCriteria;
 import sn.unchk.cooperation.service.dto.AccordDTO;
 import sn.unchk.cooperation.service.mapper.AccordMapper;
 import tech.jhipster.service.QueryService;
+import tech.jhipster.service.filter.StringFilter;
 
 /**
  * Service for executing complex queries for {@link Accord} entities in the database.
@@ -102,10 +103,34 @@ public class AccordQueryService extends QueryService<Accord> {
                     buildSpecification(criteria.getComiteSuiviId(), root ->
                         root.join(Accord_.comiteSuivi, JoinType.LEFT).get(ComiteSuivi_.id)
                     ),
-                    buildSpecification(criteria.getPartenaireId(), root -> root.join(Accord_.partenaire, JoinType.LEFT).get(Partenaire_.id))
+                    buildSpecification(criteria.getPartenaireId(), root -> root.join(Accord_.partenaire, JoinType.LEFT).get(Partenaire_.id)),
+                    // --- Filtres ajoutés (recherche multicritère) ---
+                    buildSpecification(criteria.getRegion(), root -> root.join(Accord_.partenaire, JoinType.LEFT).get(Partenaire_.region)),
+                    rechercheParMotCle(criteria.getRecherche())
                 )
             );
         }
         return specification;
+    }
+
+    /**
+     * Filtre « mot-clé » : l'accord est retenu si le texte apparaît (sans tenir compte des majuscules)
+     * dans son intitulé, sa référence, le nom ou le pays de son partenaire.
+     * Les filtres JHipster se combinent avec « ET » ; ici on a besoin d'un « OU » entre plusieurs champs.
+     */
+    private Specification<Accord> rechercheParMotCle(StringFilter recherche) {
+        if (recherche == null || recherche.getContains() == null || recherche.getContains().isBlank()) {
+            return Specification.unrestricted();
+        }
+        String motif = "%" + recherche.getContains().trim().toLowerCase() + "%";
+        return (root, query, builder) -> {
+            var partenaire = root.join(Accord_.partenaire, JoinType.LEFT);
+            return builder.or(
+                builder.like(builder.lower(root.get(Accord_.intitule)), motif),
+                builder.like(builder.lower(root.get(Accord_.reference)), motif),
+                builder.like(builder.lower(partenaire.get(Partenaire_.nom)), motif),
+                builder.like(builder.lower(partenaire.get(Partenaire_.pays)), motif)
+            );
+        };
     }
 }

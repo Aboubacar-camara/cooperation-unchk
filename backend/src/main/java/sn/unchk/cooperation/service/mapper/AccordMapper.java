@@ -19,11 +19,18 @@ public interface AccordMapper extends EntityMapper<AccordDTO, Accord> {
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
     @Mapping(target = "reference", source = "reference")
+    // Ajout : type et intitulé de l'accord parent (« AC-2021-003 · Accord-cadre » sur la fiche)
+    @Mapping(target = "type", source = "type")
+    @Mapping(target = "intitule", source = "intitule")
     AccordDTO toDtoAccordReference(Accord accord);
 
     @Named("partenaireNom")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
     @Mapping(target = "nom", source = "nom")
+    // Ajout : pays, ville et région du partenaire, affichés dans la liste et la fiche des accords
+    @Mapping(target = "pays", source = "pays")
+    @Mapping(target = "ville", source = "ville")
+    @Mapping(target = "region", source = "region")
     PartenaireDTO toDtoPartenaireNom(Partenaire partenaire);
 }
