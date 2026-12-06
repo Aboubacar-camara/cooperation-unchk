@@ -1,0 +1,95 @@
+<div class="entete-page">
+  <div>
+    <div class="fil-ariane">
+      <a routerLink="/admin/tableau-de-bord">Tableau de bord</a> / Administration
+    </div>
+    <h1 class="titre-admin">Administration</h1>
+  </div>
+</div>
+
+@if (message()) {
+  <div class="card message-info" role="status">{{ message() }}</div>
+}
+
+<section class="card bloc-tableau">
+  <div class="compteur" aria-live="polite">
+    <strong>{{ utilisateurs().length }}</strong> compte(s) utilisateur
+  </div>
+  <div class="defilable">
+    <table>
+      <thead>
+        <tr>
+          <th class="premiere">Utilisateur</th>
+          <th>E-mail</th>
+          <th>Profil</th>
+          <th>État</th>
+          <th>Dernière modification</th>
+          <th class="derniere"><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of utilisateurs(); track u.id) {
+          <tr>
+            <td class="premiere">
+              <div class="principal">{{ nom(u) }}{{ estMoi(u) ? ' (vous)' : '' }}</div>
+              <div class="secondaire">{{ u.login }}</div>
+            </td>
+            <td>{{ u.email }}</td>
+            <td>
+              <label class="fld">
+                <span class="visually-hidden">Profil de {{ u.login }}</span>
+                <select
+                  [value]="profilDe(u.authorities)"
+                  [disabled]="estMoi(u)"
+                  (change)="changerProfil(u, $any($event.target).value)"
+                >
+                  @for (p of profils; track p) {
+                    <option [value]="p" [selected]="p === profilDe(u.authorities)">
+                      {{ libellesProfil[p] }}
+                    </option>
+                  }
+                </select>
+              </label>
+            </td>
+            <td>
+              @if (u.activated) {
+                <span class="pastille-info verte">Actif</span>
+              } @else {
+                <span class="pastille-info grise">Désactivé</span>
+              }
+            </td>
+            <td class="nowrap secondaire">
+              {{ u.lastModifiedDate ? (u.lastModifiedDate | date: 'd MMM y') : '—' }}
+            </td>
+            <td class="derniere actions-ligne">
+              @if (!estMoi(u)) {
+                <button
+                  type="button"
+                  class="btn-lien"
+                  [class.danger]="u.activated"
+                  (click)="basculerActivation(u)"
+                >
+                  {{ u.activated ? 'Désactiver' : 'Activer' }}
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (chargement()) {
+    <div class="message-vide">Chargement…</div>
+  } @else if (erreurChargement()) {
+    <div class="message-vide">
+      Les comptes ne peuvent pas être chargés. Vérifiez que le serveur est démarré.
+    </div>
+  }
+</section>
+
+<p class="aide">
+  Un compte désactivé ne peut plus se connecter. Le profil « Gestionnaire » donne accès à tout
+  l'espace gestionnaire ; le profil « Administrateur » y ajoute cet écran. La création de nouveaux
+  comptes passe par l'API d'administration (Swagger), car elle nécessite l'envoi d'un e-mail
+  d'activation.
+</p>
