@@ -23,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 import sn.unchk.cooperation.IntegrationTest;
 import sn.unchk.cooperation.domain.ModeleDocument;
 import sn.unchk.cooperation.domain.enumeration.TypeModele;
+import sn.unchk.cooperation.security.AuthoritiesConstants;
 import sn.unchk.cooperation.repository.ModeleDocumentRepository;
 import sn.unchk.cooperation.service.dto.ModeleDocumentDTO;
 import sn.unchk.cooperation.service.mapper.ModeleDocumentMapper;
@@ -33,7 +34,8 @@ import tools.jackson.databind.ObjectMapper;
  */
 @IntegrationTest
 @AutoConfigureMockMvc
-@WithMockUser
+// Les API métier sont réservées aux gestionnaires (voir SecurityConfiguration)
+@WithMockUser(authorities = AuthoritiesConstants.GESTIONNAIRE)
 class ModeleDocumentResourceIT {
 
     private static final String DEFAULT_TITRE = "AAAAAAAAAA";

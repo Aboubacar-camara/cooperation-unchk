@@ -30,6 +30,7 @@ import sn.unchk.cooperation.IntegrationTest;
 import sn.unchk.cooperation.domain.Accord;
 import sn.unchk.cooperation.domain.DocumentAccord;
 import sn.unchk.cooperation.domain.enumeration.TypeDocument;
+import sn.unchk.cooperation.security.AuthoritiesConstants;
 import sn.unchk.cooperation.repository.DocumentAccordRepository;
 import sn.unchk.cooperation.service.DocumentAccordService;
 import sn.unchk.cooperation.service.dto.DocumentAccordDTO;
@@ -42,7 +43,8 @@ import tools.jackson.databind.ObjectMapper;
 @IntegrationTest
 @ExtendWith(MockitoExtension.class)
 @AutoConfigureMockMvc
-@WithMockUser
+// Les API métier sont réservées aux gestionnaires (voir SecurityConfiguration)
+@WithMockUser(authorities = AuthoritiesConstants.GESTIONNAIRE)
 class DocumentAccordResourceIT {
 
     private static final String DEFAULT_NOM_FICHIER = "AAAAAAAAAA";

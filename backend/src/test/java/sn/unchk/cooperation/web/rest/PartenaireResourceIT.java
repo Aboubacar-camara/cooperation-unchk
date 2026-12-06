@@ -23,6 +23,7 @@ import sn.unchk.cooperation.IntegrationTest;
 import sn.unchk.cooperation.domain.Partenaire;
 import sn.unchk.cooperation.domain.enumeration.Region;
 import sn.unchk.cooperation.domain.enumeration.TypeOrganisme;
+import sn.unchk.cooperation.security.AuthoritiesConstants;
 import sn.unchk.cooperation.repository.PartenaireRepository;
 import sn.unchk.cooperation.service.dto.PartenaireDTO;
 import sn.unchk.cooperation.service.mapper.PartenaireMapper;
@@ -33,7 +34,8 @@ import tools.jackson.databind.ObjectMapper;
  */
 @IntegrationTest
 @AutoConfigureMockMvc
-@WithMockUser
+// Les API métier sont réservées aux gestionnaires (voir SecurityConfiguration)
+@WithMockUser(authorities = AuthoritiesConstants.GESTIONNAIRE)
 class PartenaireResourceIT {
 
     private static final String DEFAULT_NOM = "AAAAAAAAAA";

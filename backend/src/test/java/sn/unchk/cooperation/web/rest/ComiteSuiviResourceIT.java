@@ -29,6 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
 import sn.unchk.cooperation.IntegrationTest;
 import sn.unchk.cooperation.domain.Accord;
 import sn.unchk.cooperation.domain.ComiteSuivi;
+import sn.unchk.cooperation.security.AuthoritiesConstants;
 import sn.unchk.cooperation.repository.ComiteSuiviRepository;
 import sn.unchk.cooperation.service.ComiteSuiviService;
 import sn.unchk.cooperation.service.dto.ComiteSuiviDTO;
@@ -41,7 +42,8 @@ import tools.jackson.databind.ObjectMapper;
 @IntegrationTest
 @ExtendWith(MockitoExtension.class)
 @AutoConfigureMockMvc
-@WithMockUser
+// Les API métier sont réservées aux gestionnaires (voir SecurityConfiguration)
+@WithMockUser(authorities = AuthoritiesConstants.GESTIONNAIRE)
 class ComiteSuiviResourceIT {
 
     private static final String DEFAULT_NOM = "AAAAAAAAAA";

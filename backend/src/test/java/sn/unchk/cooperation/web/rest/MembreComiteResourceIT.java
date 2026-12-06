@@ -30,6 +30,7 @@ import sn.unchk.cooperation.domain.ComiteSuivi;
 import sn.unchk.cooperation.domain.MembreComite;
 import sn.unchk.cooperation.domain.enumeration.Etablissement;
 import sn.unchk.cooperation.domain.enumeration.RoleComite;
+import sn.unchk.cooperation.security.AuthoritiesConstants;
 import sn.unchk.cooperation.repository.MembreComiteRepository;
 import sn.unchk.cooperation.service.MembreComiteService;
 import sn.unchk.cooperation.service.dto.MembreComiteDTO;
@@ -42,7 +43,8 @@ import tools.jackson.databind.ObjectMapper;
 @IntegrationTest
 @ExtendWith(MockitoExtension.class)
 @AutoConfigureMockMvc
-@WithMockUser
+// Les API métier sont réservées aux gestionnaires (voir SecurityConfiguration)
+@WithMockUser(authorities = AuthoritiesConstants.GESTIONNAIRE)
 class MembreComiteResourceIT {
 
     private static final String DEFAULT_NOM_COMPLET = "AAAAAAAAAA";

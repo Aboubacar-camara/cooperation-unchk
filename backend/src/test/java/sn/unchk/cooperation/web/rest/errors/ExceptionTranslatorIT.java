@@ -12,12 +12,14 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+import sn.unchk.cooperation.security.AuthoritiesConstants;
 import sn.unchk.cooperation.IntegrationTest;
 
 /**
  * Integration tests {@link ExceptionTranslator} controller advice.
  */
-@WithMockUser
+// Les adresses /api/** sont réservées aux gestionnaires (voir SecurityConfiguration)
+@WithMockUser(authorities = AuthoritiesConstants.GESTIONNAIRE)
 @AutoConfigureMockMvc
 @IntegrationTest
 class ExceptionTranslatorIT {

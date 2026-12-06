@@ -35,6 +35,7 @@ import sn.unchk.cooperation.domain.enumeration.DomaineCooperation;
 import sn.unchk.cooperation.domain.enumeration.Reconduction;
 import sn.unchk.cooperation.domain.enumeration.StatutAccord;
 import sn.unchk.cooperation.domain.enumeration.TypeAccord;
+import sn.unchk.cooperation.security.AuthoritiesConstants;
 import sn.unchk.cooperation.repository.AccordRepository;
 import sn.unchk.cooperation.service.AccordService;
 import sn.unchk.cooperation.service.dto.AccordDTO;
@@ -47,7 +48,8 @@ import tools.jackson.databind.ObjectMapper;
 @IntegrationTest
 @ExtendWith(MockitoExtension.class)
 @AutoConfigureMockMvc
-@WithMockUser
+// Les API métier sont réservées aux gestionnaires (voir SecurityConfiguration)
+@WithMockUser(authorities = AuthoritiesConstants.GESTIONNAIRE)
 class AccordResourceIT {
 
     private static final String DEFAULT_REFERENCE = "AAAAAAAAAA";
@@ -73,8 +75,10 @@ class AccordResourceIT {
     private static final LocalDate UPDATED_DATE_ENTREE_VIGUEUR = LocalDate.parse("2023-12-21");
     private static final LocalDate SMALLER_DATE_ENTREE_VIGUEUR = LocalDate.ofEpochDay(-1L);
 
-    private static final LocalDate DEFAULT_DATE_FIN = LocalDate.ofEpochDay(0L);
-    private static final LocalDate UPDATED_DATE_FIN = LocalDate.parse("2023-12-21");
+    // Règle métier : la date de fin doit être postérieure à la date de signature.
+    // Dates de fin lointaines pour que le statut recalculé reste celui attendu (pas d'« échéance proche »).
+    private static final LocalDate DEFAULT_DATE_FIN = LocalDate.now().plusYears(3);
+    private static final LocalDate UPDATED_DATE_FIN = LocalDate.now().plusYears(5);
     private static final LocalDate SMALLER_DATE_FIN = LocalDate.ofEpochDay(-1L);
 
     private static final Reconduction DEFAULT_RECONDUCTION = Reconduction.AUCUNE;
@@ -957,6 +961,8 @@ class AccordResourceIT {
         if (TestUtil.findAll(em, Accord.class).isEmpty()) {
             accordRepository.saveAndFlush(accord);
             accordParent = AccordResourceIT.createEntity(em);
+            // La référence d'un accord est unique : l'accord parent a sa propre référence
+            accordParent.setReference("PARENT-" + DEFAULT_REFERENCE);
         } else {
             accordParent = TestUtil.findAll(em, Accord.class).getFirst();
         }

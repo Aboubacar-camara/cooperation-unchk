@@ -30,6 +30,7 @@ import sn.unchk.cooperation.IntegrationTest;
 import sn.unchk.cooperation.domain.Accord;
 import sn.unchk.cooperation.domain.Activite;
 import sn.unchk.cooperation.domain.enumeration.StatutActivite;
+import sn.unchk.cooperation.security.AuthoritiesConstants;
 import sn.unchk.cooperation.repository.ActiviteRepository;
 import sn.unchk.cooperation.service.ActiviteService;
 import sn.unchk.cooperation.service.dto.ActiviteDTO;
@@ -42,7 +43,8 @@ import tools.jackson.databind.ObjectMapper;
 @IntegrationTest
 @ExtendWith(MockitoExtension.class)
 @AutoConfigureMockMvc
-@WithMockUser
+// Les API métier sont réservées aux gestionnaires (voir SecurityConfiguration)
+@WithMockUser(authorities = AuthoritiesConstants.GESTIONNAIRE)
 class ActiviteResourceIT {
 
     private static final String DEFAULT_TITRE = "AAAAAAAAAA";
