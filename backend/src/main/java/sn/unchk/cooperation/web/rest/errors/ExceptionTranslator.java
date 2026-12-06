@@ -99,6 +99,12 @@ public class ExceptionTranslator extends ResponseEntityExceptionHandler {
         if (
             ex instanceof sn.unchk.cooperation.service.InvalidPasswordException
         ) return (ProblemDetailWithCause) new InvalidPasswordException().getBody();
+        // Règle métier non respectée (dates, avenant, référence...) : réponse 400 avec le message en français
+        if (ex instanceof sn.unchk.cooperation.service.RegleMetierException regleMetier) return (ProblemDetailWithCause) new BadRequestAlertException(
+            regleMetier.getMessage(),
+            "accord",
+            regleMetier.getCode()
+        ).getBody();
 
         if (ex instanceof AuthenticationException) {
             // Ensure no information about existing users is revealed via failed authentication attempts

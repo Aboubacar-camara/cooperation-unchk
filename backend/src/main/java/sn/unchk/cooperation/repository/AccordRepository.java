@@ -14,6 +14,20 @@ import sn.unchk.cooperation.domain.Accord;
  */
 @Repository
 public interface AccordRepository extends JpaRepository<Accord, Long>, JpaSpecificationExecutor<Accord> {
+    // --- Requêtes ajoutées pour les règles métier et le site public ---
+
+    /** Vrai si un accord porte déjà cette référence (création). */
+    boolean existsByReferenceIgnoreCase(String reference);
+
+    /** Vrai si un AUTRE accord (id différent) porte déjà cette référence (modification). */
+    boolean existsByReferenceIgnoreCaseAndIdNot(String reference, Long id);
+
+    /** Accords publiés sur le site public, du plus récent au plus ancien (partenaire chargé en même temps). */
+    @Query(
+        "select accord from Accord accord left join fetch accord.partenaire where accord.visiblePublic = true order by accord.dateSignature desc"
+    )
+    List<Accord> findAccordsPublics();
+
     default Optional<Accord> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }
