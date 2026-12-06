@@ -1,0 +1,87 @@
+# Frontend — Application Angular (site public + espace gestionnaire)
+
+Interface web de la plateforme de coopération de l'UNCHK, réalisée avec **Angular** (composants *standalone*,
+signaux, Router, HttpClient, Reactive Forms) et **SCSS**, sans bibliothèque d'interface :
+le design reproduit fidèlement `docs/design/` (couleurs, polices, maquettes).
+
+## Prérequis
+
+- **Node.js** 22 ou plus (développé avec Node 24) et npm ;
+- le **backend** démarré sur `http://localhost:8080` (voir `../backend/README.md`).
+
+## Lancement
+
+```bash
+npm install
+npm start          # http://localhost:4200
+```
+
+En développement, les appels `/api/...` sont redirigés vers le backend par le proxy (`proxy.conf.json`) :
+pas de problème de CORS et pas d'adresse du serveur écrite dans le code.
+
+Autres commandes :
+
+```bash
+npm run build      # version de production dans dist/frontend
+npm test           # tests unitaires (Vitest)
+```
+
+## Comptes de test
+
+| Identifiant | Mot de passe | Accès |
+|---|---|---|
+| `gestionnaire` | `gestionnaire` | espace gestionnaire |
+| `admin` | `admin` | espace gestionnaire (administrateur) |
+
+## Adresses de l'application
+
+| Adresse | Écran | Accès |
+|---|---|---|
+| `/` | Site public (accueil) | tout le monde |
+| `/connexion` | Connexion | tout le monde |
+| `/admin/tableau-de-bord` | Tableau de bord | gestionnaire / admin |
+| `/admin/accords` | Recherche multicritère | gestionnaire / admin |
+| `/admin/accords/:id` | Fiche d'un accord | gestionnaire / admin |
+| `/admin/nouvel-accord`, `/admin/accords/:id/modifier` | Formulaire d'accord | gestionnaire / admin |
+| `/admin/cartographie` | Cartographie des partenariats | gestionnaire / admin |
+
+## Organisation du code (`src/`)
+
+```
+src/
+├── app/
+│   ├── core/                  # le « cœur » non visuel
+│   │   ├── models/            # interfaces TypeScript alignées sur les DTO du backend + libellés français
+│   │   ├── services/          # appels de l'API (ApiCrud = base commune lister/trouver/créer/modifier/supprimer)
+│   │   └── auth/              # AuthService (JWT), intercepteur (ajoute le jeton), authGuard (protège /admin)
+│   ├── shared/                # composants réutilisables
+│   │   ├── sidebar/           # menu latéral de l'espace gestionnaire
+│   │   ├── admin-header/      # en-tête : recherche rapide + utilisateur connecté
+│   │   ├── kpi-card/          # carte d'indicateur du tableau de bord
+│   │   ├── status-badge/      # pastille de statut d'un accord
+│   │   └── world-map/         # carte du monde animée (site public et cartographie admin)
+│   ├── features/
+│   │   ├── public/            # site public
+│   │   ├── auth/              # écran de connexion
+│   │   └── admin/             # espace gestionnaire (gabarit admin-layout + écrans)
+│   ├── app.routes.ts          # routes
+│   └── app.config.ts          # HttpClient + intercepteur, Router, langue française
+├── assets/                    # logos, photo, monde-points.svg (copiés de docs/design/assets)
+└── styles/
+    ├── _variables.scss        # jetons du design (DESIGN.md) en variables CSS : --bleu, --marine...
+    └── _base.scss             # styles communs : cartes, boutons, chips, champs, barre tricolore, animations
+```
+
+## Authentification
+
+1. L'écran de connexion envoie l'identifiant et le mot de passe à `POST /api/authenticate` ;
+2. le jeton JWT reçu est conservé dans le navigateur (`localStorage` si « Se souvenir de moi », sinon `sessionStorage`) ;
+3. `jwtInterceptor` ajoute `Authorization: Bearer <jeton>` à chaque appel de l'API protégée ;
+4. `authGuard` vérifie, avant d'ouvrir une page `/admin`, que l'utilisateur est connecté avec le rôle
+   `ROLE_GESTIONNAIRE` ou `ROLE_ADMIN` ; sinon il est redirigé vers `/connexion`.
+
+## Carte du monde (`shared/world-map`)
+
+Elle applique les règles de `DESIGN.md` §6 : projection équirectangulaire
+(`x = (longitude + 180) / 360 × 100`, `y = (80 − latitude) / 136 × 100`), courbes de Bézier animées depuis Dakar,
+halo qui pulse autour des villes, couleurs par région, animations coupées si `prefers-reduced-motion`.
