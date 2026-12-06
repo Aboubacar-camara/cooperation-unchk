@@ -18,6 +18,9 @@ npm start          # http://localhost:4200
 
 En développement, les appels `/api/...` sont redirigés vers le backend par le proxy (`proxy.conf.json`) :
 pas de problème de CORS et pas d'adresse du serveur écrite dans le code.
+Le proxy présente aussi les requêtes au backend avec l'origine `http://localhost:4200` (option `headers`) :
+la connexion fonctionne donc quelle que soit l'adresse affichée dans le navigateur
+(GitHub Codespaces `…app.github.dev`, port redirigé par VS Code, etc.).
 
 Autres commandes :
 
