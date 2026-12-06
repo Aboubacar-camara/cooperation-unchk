@@ -129,7 +129,8 @@ public class AccordQueryService extends QueryService<Accord> {
                 builder.like(builder.lower(root.get(Accord_.intitule)), motif),
                 builder.like(builder.lower(root.get(Accord_.reference)), motif),
                 builder.like(builder.lower(partenaire.get(Partenaire_.nom)), motif),
-                builder.like(builder.lower(partenaire.get(Partenaire_.pays)), motif)
+                builder.like(builder.lower(partenaire.get(Partenaire_.pays)), motif),
+                builder.like(builder.lower(partenaire.get(Partenaire_.ville)), motif)
             );
         };
     }

@@ -132,7 +132,7 @@ public class AccordCriteria implements Serializable, Criteria {
 
     // --- Filtres ajoutés pour la recherche multicritère (maquette 03) ---
 
-    /** Mot-clé cherché dans l'intitulé, la référence, le nom et le pays du partenaire (?recherche.contains=...). */
+    /** Mot-clé cherché dans l'intitulé, la référence, le nom, le pays et la ville du partenaire (?recherche.contains=...). */
     private StringFilter recherche;
 
     /** Région du partenaire (?region.equals=EUROPE). */
