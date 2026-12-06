@@ -1,0 +1,5 @@
+id;titre;type;fichier;fichier_content_type;publie
+1;Liste des conventions signées;LISTE_CONVENTIONS;../demo/fichiers/liste-conventions.pdf;application/pdf;true
+2;Modèle d'accord de coopération;MODELE_ACCORD;../demo/fichiers/modele-accord.docx;application/vnd.openxmlformats-officedocument.wordprocessingml.document;true
+3;Modèle d'avenant;MODELE_AVENANT;../demo/fichiers/modele-avenant.docx;application/vnd.openxmlformats-officedocument.wordprocessingml.document;true
+4;Modèle de convention de stage;AUTRE;../demo/fichiers/modele-convention-stage.docx;application/vnd.openxmlformats-officedocument.wordprocessingml.document;false

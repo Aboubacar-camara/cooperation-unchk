@@ -26,5 +26,7 @@
     <include file="config/liquibase/changelog/20231221023039_added_entity_constraints_MembreComite.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20231221023139_added_entity_constraints_Activite.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <!-- Données de démonstration (contexte dev) : chargées après les contraintes de clés étrangères -->
+    <include file="config/liquibase/changelog/20261206000000_donnees_demonstration.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

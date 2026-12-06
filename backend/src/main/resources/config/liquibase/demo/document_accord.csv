@@ -1,0 +1,4 @@
+id;nom_fichier;type_document;fichier;fichier_content_type;accord_id
+1;AC-2024-017-version-signee.pdf;VERSION_SIGNEE;../demo/fichiers/accord-signe-exemple.pdf;application/pdf;2
+2;AC-2023-009-version-signee.pdf;VERSION_SIGNEE;../demo/fichiers/accord-signe-exemple.pdf;application/pdf;5
+3;AC-2025-004-version-signee.pdf;VERSION_SIGNEE;../demo/fichiers/accord-signe-exemple.pdf;application/pdf;7

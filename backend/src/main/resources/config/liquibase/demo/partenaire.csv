@@ -1,0 +1,14 @@
+id;nom;sigle;type_organisme;pays;ville;region;latitude;longitude;site_web;email
+1;Université Lumière Atlantique;ULA;UNIVERSITE;France;Lyon;EUROPE;45.764;4.8357;https://ula.example.org;cooperation@ula.example.org
+2;Institut Sahel Numérique;ISN;INSTITUT;Mali;Bamako;AFRIQUE;12.6392;-8.0029;https://isn.example.org;contact@isn.example.org
+3;Teranga Tech;TT;ENTREPRISE;Sénégal;Dakar;SENEGAL;14.6928;-17.4467;https://terangatech.example.org;rh@terangatech.example.org
+4;Campus Numérique Francophone;CNF;ORGANISATION;Canada;Montréal;AMERIQUES;45.5019;-73.5674;https://cnf.example.org;partenariats@cnf.example.org
+5;Université des Grands Lacs;UGL;UNIVERSITE;Rwanda;Kigali;AFRIQUE;-1.9441;30.0619;https://ugl.example.org;international@ugl.example.org
+6;Université de Séoul-Est;USE;UNIVERSITE;Corée du Sud;Séoul;ASIE;37.5665;126.978;https://use.example.org;global@use.example.org
+7;Université Hanse du Nord;UHN;UNIVERSITE;Allemagne;Brême;EUROPE;53.0793;8.8017;https://uhn.example.org;international@uhn.example.org
+8;École Supérieure du Golfe;ESG;INSTITUT;Côte d'Ivoire;Abidjan;AFRIQUE;5.36;-4.0083;https://esg.example.org;cooperation@esg.example.org
+9;Collège Pacifique Ouest;CPO;UNIVERSITE;États-Unis;Seattle;AMERIQUES;47.6062;-122.3321;https://cpo.example.org;exchange@cpo.example.org
+10;Universidade do Atlântico;UATL;UNIVERSITE;Brésil;Recife;AMERIQUES;-8.0476;-34.877;https://uatl.example.org;internacional@uatl.example.org
+11;Institut Delta Tech;IDT;INSTITUT;Viêt Nam;Hô Chi Minh-Ville;ASIE;10.8231;106.6297;https://idt.example.org;contact@idt.example.org
+12;Université du Fleuve;UDF;UNIVERSITE;Sénégal;Dakar;SENEGAL;14.6928;-17.4467;https://udf.example.org;cooperation@udf.example.org
+13;Agence Numérique Ouest;ANO;ORGANISATION;Sénégal;Dakar;SENEGAL;14.6928;-17.4467;https://ano.example.org;contact@ano.example.org

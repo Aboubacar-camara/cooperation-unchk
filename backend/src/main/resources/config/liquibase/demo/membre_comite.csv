@@ -1,0 +1,9 @@
+id;nom_complet;fonction;role;etablissement;email;comite_id
+1;Fatou Diallo;Responsable de la coopération;PRESIDENT;UNCHK;fatou.diallo@unchk.example.org;1
+2;Marc Laurent;Directeur des relations internationales;CO_PRESIDENT;PARTENAIRE;marc.laurent@ula.example.org;1
+3;Awa Sow;Chargée de mobilité;SECRETAIRE;UNCHK;awa.sow@unchk.example.org;1
+4;Julie Robert;Enseignante référente;MEMBRE;PARTENAIRE;julie.robert@ula.example.org;1
+5;Ibrahima Ndiaye;Directeur de la recherche;PRESIDENT;UNCHK;ibrahima.ndiaye@unchk.example.org;2
+6;Mariam Traoré;Directrice scientifique;CO_PRESIDENT;PARTENAIRE;mariam.traore@isn.example.org;2
+7;Ousmane Fall;Responsable pédagogique;PRESIDENT;UNCHK;ousmane.fall@unchk.example.org;3
+8;Sophie Tremblay;Coordonnatrice des partenariats;CO_PRESIDENT;PARTENAIRE;sophie.tremblay@cnf.example.org;3

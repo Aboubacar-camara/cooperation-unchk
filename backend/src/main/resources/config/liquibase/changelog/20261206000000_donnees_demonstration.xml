@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        Données de démonstration (contexte "dev" uniquement, jamais en production).
+        Elles reprennent les partenaires et accords FICTIFS des maquettes (docs/design/maquettes)
+        avec les coordonnées GPS réelles de leur ville, pour alimenter la cartographie.
+        Les fichiers CSV se trouvent dans config/liquibase/demo/ (modifiables avec un tableur).
+        Les identifiants (1, 2, 3...) restent inférieurs à 1050, valeur de départ de la séquence
+        "sequence_generator" : les nouveaux enregistrements n'entrent donc pas en conflit.
+        Remarque : le statut des accords est de toute façon recalculé au démarrage (AccordService).
+    -->
+
+    <changeSet id="20261206000000-partenaire" author="cooperation" context="dev">
+        <loadData file="../demo/partenaire.csv" relativeToChangelogFile="true" separator=";" tableName="partenaire" usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="nom" type="string"/>
+            <column name="sigle" type="string"/>
+            <column name="type_organisme" type="string"/>
+            <column name="pays" type="string"/>
+            <column name="ville" type="string"/>
+            <column name="region" type="string"/>
+            <column name="latitude" type="numeric"/>
+            <column name="longitude" type="numeric"/>
+            <column name="site_web" type="string"/>
+            <column name="email" type="string"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261206000000-accord" author="cooperation" context="dev">
+        <loadData file="../demo/accord.csv" relativeToChangelogFile="true" separator=";" tableName="accord" usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="reference" type="string"/>
+            <column name="intitule" type="string"/>
+            <column name="type" type="string"/>
+            <column name="domaine" type="string"/>
+            <column name="objet" type="clob"/>
+            <column name="date_signature" type="date"/>
+            <column name="date_entree_vigueur" type="date"/>
+            <column name="date_fin" type="date"/>
+            <column name="reconduction" type="string"/>
+            <column name="statut" type="string"/>
+            <column name="visible_public" type="boolean"/>
+            <column name="accord_parent_id" type="numeric"/>
+            <column name="partenaire_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261206000000-comite_suivi" author="cooperation" context="dev">
+        <loadData file="../demo/comite_suivi.csv" relativeToChangelogFile="true" separator=";" tableName="comite_suivi" usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="nom" type="string"/>
+            <column name="date_creation" type="date"/>
+            <column name="accord_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261206000000-membre_comite" author="cooperation" context="dev">
+        <loadData file="../demo/membre_comite.csv" relativeToChangelogFile="true" separator=";" tableName="membre_comite" usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="nom_complet" type="string"/>
+            <column name="fonction" type="string"/>
+            <column name="role" type="string"/>
+            <column name="etablissement" type="string"/>
+            <column name="email" type="string"/>
+            <column name="comite_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261206000000-activite" author="cooperation" context="dev">
+        <loadData file="../demo/activite.csv" relativeToChangelogFile="true" separator=";" tableName="activite" usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="titre" type="string"/>
+            <column name="description" type="clob"/>
+            <column name="date_prevue" type="date"/>
+            <column name="date_realisation" type="date"/>
+            <column name="statut" type="string"/>
+            <column name="lieu" type="string"/>
+            <column name="accord_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261206000000-document_accord" author="cooperation" context="dev">
+        <loadData file="../demo/document_accord.csv" relativeToChangelogFile="true" separator=";" tableName="document_accord" usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="nom_fichier" type="string"/>
+            <column name="type_document" type="string"/>
+            <column name="fichier" type="blob"/>
+            <column name="fichier_content_type" type="string"/>
+            <column name="accord_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261206000000-modele_document" author="cooperation" context="dev">
+        <loadData file="../demo/modele_document.csv" relativeToChangelogFile="true" separator=";" tableName="modele_document" usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="titre" type="string"/>
+            <column name="type" type="string"/>
+            <column name="fichier" type="blob"/>
+            <column name="fichier_content_type" type="string"/>
+            <column name="publie" type="boolean"/>
+        </loadData>
+    </changeSet>
+
+</databaseChangeLog>
