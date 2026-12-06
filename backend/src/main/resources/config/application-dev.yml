@@ -66,8 +66,9 @@ jhipster:
   cors:
     # Autorise le frontend Angular lancé avec `ng serve` (http://localhost:4200)
     allowed-origins: 'http://localhost:4200,http://127.0.0.1:4200'
-    # Enable CORS when running in GitHub Codespaces
-    allowed-origin-patterns: 'https://*.githubpreview.dev'
+    # Autorise aussi GitHub Codespaces : ancien domaine (githubpreview.dev) et domaine actuel (app.github.dev),
+    # par exemple https://<nom-du-codespace>-4200.app.github.dev
+    allowed-origin-patterns: 'https://*.githubpreview.dev,https://*.app.github.dev'
     allowed-methods: '*'
     allowed-headers: '*'
     exposed-headers: 'Authorization,Link,X-Total-Count,X-${jhipster.clientApp.name}-alert,X-${jhipster.clientApp.name}-error,X-${jhipster.clientApp.name}-params'

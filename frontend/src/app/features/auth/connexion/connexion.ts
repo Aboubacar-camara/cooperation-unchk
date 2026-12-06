@@ -52,12 +52,19 @@ export class ConnexionComponent {
       },
       error: (erreur: HttpErrorResponse) => {
         this.enCours.set(false);
-        this.erreur.set(
-          erreur.status === 401
-            ? 'Identifiant ou mot de passe incorrect.'
-            : 'Le serveur ne répond pas. Vérifiez que le backend est démarré.',
-        );
+        this.erreur.set(messageConnexion(erreur.status));
       },
     });
   }
+}
+
+/**
+ * Message affiché selon le code de l'erreur :
+ * 401 = mauvais identifiants ; 0 = aucune réponse (backend arrêté) ;
+ * autre code (403, 500...) = le serveur répond mais refuse la demande.
+ */
+export function messageConnexion(statut: number): string {
+  if (statut === 401) return 'Identifiant ou mot de passe incorrect.';
+  if (statut === 0) return 'Le serveur ne répond pas. Vérifiez que le backend est démarré.';
+  return `La connexion a été refusée par le serveur (erreur ${statut}). Réessayez ou contactez l'administrateur.`;
 }

@@ -102,5 +102,6 @@ La page de connexion est <http://localhost:4200/connexion>.
 | `password authentication failed for user "coop_user"` | Utilisateur ou mot de passe différent | Recréer l'utilisateur avec les identifiants du § 5.3 |
 | `Port 8080 was already in use` | Un autre programme utilise le port | Arrêter l'autre programme (ou une ancienne instance du backend) |
 | Le site public s'affiche sans données | Le backend n'est pas lancé | Lancer le backend avant le frontend |
+| « La connexion a été refusée par le serveur (erreur 403) » dans GitHub Codespaces | L'adresse du navigateur (`…app.github.dev`) n'est pas autorisée par le CORS du backend | Vérifier `allowed-origin-patterns` dans `application-dev.yml` (déjà prévu pour `*.app.github.dev`) et redémarrer le backend |
 | Retour à l'écran de connexion après un moment | Le jeton JWT a expiré | Se reconnecter (cocher « Se souvenir de moi » pour une durée plus longue) |
 | Données de démonstration absentes | Base créée sans le profil `dev` | Supprimer et recréer la base, puis relancer `./mvnw` |
