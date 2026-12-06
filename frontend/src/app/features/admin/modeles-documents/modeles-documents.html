@@ -1,0 +1,126 @@
+<div class="entete-page">
+  <div>
+    <div class="fil-ariane">
+      <a routerLink="/admin/tableau-de-bord">Tableau de bord</a> / Modèles de documents
+    </div>
+    <h1 class="titre-admin">Modèles de documents</h1>
+  </div>
+  <div class="actions">
+    <a routerLink="/" fragment="documents" class="btn2">Voir sur le site public</a>
+    <button type="button" class="btn-admin" (click)="nouveau()">+ Nouveau modèle</button>
+  </div>
+</div>
+
+@if (message()) {
+  <div class="card message-info" role="status">{{ message() }}</div>
+}
+
+@if (formulaireOuvert()) {
+  <form
+    class="card formulaire-gestion"
+    [formGroup]="formulaire"
+    (ngSubmit)="enregistrer()"
+    novalidate
+  >
+    <h2 class="card-titre">{{ enModification() ? 'Modifier le modèle' : 'Nouveau modèle' }}</h2>
+
+    <label class="fld large">
+      Titre *
+      <input type="text" formControlName="titre" placeholder="ex. Modèle d'accord-cadre" />
+      @if (formulaire.controls.titre.invalid && formulaire.controls.titre.touched) {
+        <span class="erreur-champ">Le titre est obligatoire.</span>
+      }
+    </label>
+    <label class="fld">
+      Catégorie *
+      <select formControlName="type">
+        @for (t of types; track t) {
+          <option [value]="t">{{ libellesType[t] }}</option>
+        }
+      </select>
+    </label>
+    <label class="fld">
+      Fichier {{ enModification() ? '(laisser vide pour garder le fichier actuel)' : '*' }}
+      <input
+        type="file"
+        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        (change)="choisirFichier($event)"
+      />
+      @if (erreurFichier()) {
+        <span class="erreur-champ">{{ erreurFichier() }}</span>
+      }
+    </label>
+    <p class="aide">PDF, DOC ou DOCX · 10 Mo maximum.</p>
+    <label class="case large">
+      <input type="checkbox" formControlName="publie" />
+      Proposer ce modèle au téléchargement sur le site public
+    </label>
+
+    @if (erreurFormulaire()) {
+      <div class="alerte" role="alert">{{ erreurFormulaire() }}</div>
+    }
+    <div class="boutons">
+      <button type="button" class="btn-lien" (click)="fermer()">Annuler</button>
+      <button type="submit" class="btn-admin" [disabled]="envoi()">
+        {{ envoi() ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+}
+
+<section class="card bloc-tableau">
+  <div class="compteur" aria-live="polite">
+    <strong>{{ modeles().length }}</strong> modèle(s)
+  </div>
+  <div class="defilable">
+    <table>
+      <thead>
+        <tr>
+          <th class="premiere">Titre</th>
+          <th>Catégorie</th>
+          <th>Fichier</th>
+          <th>Site public</th>
+          <th class="derniere"><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (m of modeles(); track m.id) {
+          <tr>
+            <td class="premiere principal">{{ m.titre }}</td>
+            <td class="nowrap">{{ libellesType[m.type] }}</td>
+            <td class="nowrap">
+              <button type="button" class="btn-lien" (click)="telecharger(m)">
+                {{ extensionFichier(m.fichierContentType) }} · {{ taille(m) }}
+              </button>
+            </td>
+            <td>
+              @if (m.publie) {
+                <span class="pastille-info verte">Publié</span>
+              } @else {
+                <span class="pastille-info grise">Non publié</span>
+              }
+            </td>
+            <td class="derniere actions-ligne">
+              <button type="button" class="btn-lien" (click)="basculerPublication(m)">
+                {{ m.publie ? 'Retirer du site' : 'Publier' }}
+              </button>
+              <button type="button" class="btn-lien" (click)="modifier(m)">Modifier</button>
+              <button type="button" class="btn-lien danger" (click)="supprimer(m)">
+                Supprimer
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (chargement()) {
+    <div class="message-vide">Chargement…</div>
+  } @else if (erreurChargement()) {
+    <div class="message-vide">
+      Les modèles ne peuvent pas être chargés. Vérifiez que le serveur est démarré.
+    </div>
+  } @else if (modeles().length === 0) {
+    <div class="message-vide">Aucun modèle pour le moment.</div>
+  }
+</section>
