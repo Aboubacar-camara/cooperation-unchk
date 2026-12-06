@@ -94,7 +94,9 @@ spring:
     name: cooperation
   docker:
     compose:
-      enabled: true
+      # Désactivé : en développement nous utilisons une base PostgreSQL locale
+      # (voir README). Passer à true pour démarrer automatiquement src/main/docker/services.yml.
+      enabled: false
       lifecycle-management: start-only
       file: src/main/docker/services.yml
   profiles:
