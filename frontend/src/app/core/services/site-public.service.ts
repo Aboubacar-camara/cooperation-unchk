@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
   AccordPublic,
+  DemandePartenariat,
   ModelePublic,
   PartenairePublic,
   StatistiquesPubliques,
@@ -28,6 +29,11 @@ export class SitePublicService {
 
   modeles(): Observable<ModelePublic[]> {
     return this.http.get<ModelePublic[]>('/api/public/modeles');
+  }
+
+  /** Envoie une demande de partenariat (formulaire du site public). */
+  envoyerDemande(demande: DemandePartenariat): Observable<void> {
+    return this.http.post<void>('/api/public/demandes-partenariat', demande);
   }
 
   /** Adresse de téléchargement d'un modèle (utilisée directement dans un lien <a href>). */

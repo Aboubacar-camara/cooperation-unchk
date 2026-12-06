@@ -51,6 +51,15 @@ export interface StatistiquesPubliques {
   nbPays: number;
   nbNouveauxAccordsAnnee: number;
   partenairesParRegion: Record<Region, number>;
+  /** Accords en cours par région du partenaire. */
+  accordsParRegion: Record<Region, number>;
+}
+
+/** Formulaire « Devenir partenaire » (POST /api/public/demandes-partenariat). */
+export interface DemandePartenariat {
+  etablissement: string;
+  email: string;
+  projet: string;
 }
 
 export interface ModelePublic {

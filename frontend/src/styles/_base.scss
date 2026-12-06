@@ -238,3 +238,15 @@ a:hover {
     transition: none !important;
   }
 }
+
+// --- Titre de section du site public (classe .h2 de la maquette 01) ---
+.titre-section {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--marine);
+  font-size: 40px;
+  line-height: 1.05;
+}

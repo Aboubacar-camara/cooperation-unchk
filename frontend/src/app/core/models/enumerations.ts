@@ -36,6 +36,14 @@ export const LIBELLES_TYPE_ACCORD: Record<TypeAccord, string> = {
   AVENANT: 'Avenant',
 };
 
+/** Libellés courts utilisés sur le site public (maquette 01 : « Mémorandum »). */
+export const LIBELLES_TYPE_ACCORD_COURT: Record<TypeAccord, string> = {
+  ACCORD_CADRE: 'Accord-cadre',
+  CONVENTION_SPECIFIQUE: 'Convention spécifique',
+  MEMORANDUM: 'Mémorandum',
+  AVENANT: 'Avenant',
+};
+
 export const LIBELLES_DOMAINE: Record<DomaineCooperation, string> = {
   FORMATION: 'Formation',
   RECHERCHE: 'Recherche',
