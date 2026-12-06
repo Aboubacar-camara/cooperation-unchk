@@ -1,0 +1,74 @@
+// Valeurs reprises des maquettes 01 et 06 (DESIGN.md §6)
+:host {
+  display: block;
+}
+
+.zone-carte {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3600 / 1360;
+}
+
+.fond,
+.lignes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+// Lignes en pointillés qui « coulent » de Dakar vers les partenaires
+.arc {
+  stroke-dasharray: 14 18;
+  animation: flow 1.6s linear infinite;
+}
+
+.ville {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--blanc);
+    border-radius: 50%;
+  }
+}
+
+// Halo qui pulse (scale .7 → 2.8 en 2,2 s)
+.ping {
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  animation: ping 2.2s ease-out infinite;
+}
+
+.point {
+  position: absolute;
+  border-radius: 50%;
+  border: 2.5px solid var(--blanc);
+}
+
+.etiquette {
+  position: absolute;
+  transform: translate(-50%, -150%);
+  background: var(--blanc);
+  color: var(--marine);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+// prefers-reduced-motion : géré globalement dans _base.scss (animations coupées)

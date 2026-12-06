@@ -1,0 +1,51 @@
+<div class="zone-carte">
+  <img src="assets/monde-points.svg" alt="" aria-hidden="true" class="fond" />
+
+  <!-- Lignes animées depuis Dakar (même viewBox que l'image de fond) -->
+  <svg
+    aria-hidden="true"
+    [attr.viewBox]="'0 0 ' + largeur + ' ' + hauteur"
+    preserveAspectRatio="none"
+    fill="none"
+    stroke-linecap="round"
+    class="lignes"
+  >
+    @for (ligne of lignes(); track ligne.cle) {
+      <path
+        class="arc"
+        [attr.d]="ligne.chemin"
+        [attr.stroke]="ligne.couleur"
+        [attr.stroke-width]="ligne.epaisseur"
+        [attr.stroke-opacity]="ligne.opacite"
+      />
+    }
+  </svg>
+
+  <!-- Un bouton par ville : halo qui pulse + point bordé de blanc -->
+  @for (m of marqueurs(); track m.cle) {
+    <button
+      type="button"
+      class="ville"
+      [style.left.%]="m.x"
+      [style.top.%]="m.y"
+      [style.opacity]="m.opacite"
+      [attr.aria-pressed]="m.selectionne"
+      [attr.aria-label]="m.libelleAccessible"
+      (click)="choisir(m.cle)"
+    >
+      <span class="ping" [style.background]="m.couleur"></span>
+      <span
+        class="point"
+        [style.background]="m.couleur"
+        [style.width.px]="m.taille"
+        [style.height.px]="m.taille"
+        [style.left.px]="17 - m.taille / 2"
+        [style.top.px]="17 - m.taille / 2"
+      ></span>
+    </button>
+  }
+
+  @if (etiquette(); as e) {
+    <div class="etiquette" [style.left.%]="e.x" [style.top.%]="e.y">{{ e.texte }}</div>
+  }
+</div>

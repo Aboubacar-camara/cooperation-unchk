@@ -1,0 +1,32 @@
+<form class="recherche" role="search" (ngSubmit)="rechercher()">
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    aria-hidden="true"
+  >
+    <circle cx="11" cy="11" r="7"></circle>
+    <path d="m20 20-3.5-3.5"></path>
+  </svg>
+  <input
+    type="search"
+    name="motCle"
+    [(ngModel)]="motCle"
+    placeholder="Rechercher un accord, un partenaire, un pays…"
+    aria-label="Recherche rapide"
+  />
+</form>
+
+<div class="droite">
+  <span class="demo">Données fictives de démonstration</span>
+  <div class="utilisateur">
+    <div class="initiales" aria-hidden="true">{{ auth.initiales() }}</div>
+    <div class="identite">
+      <div class="nom">{{ auth.nomComplet() }}</div>
+      <div class="role">{{ auth.libelleRole() }}</div>
+    </div>
+  </div>
+</div>

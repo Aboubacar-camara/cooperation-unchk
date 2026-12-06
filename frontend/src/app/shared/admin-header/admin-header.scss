@@ -1,0 +1,77 @@
+// Valeurs reprises de la maquette 02 (header)
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: var(--blanc);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.recherche {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 280px;
+  max-width: 420px;
+  background: var(--fond);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--texte-2);
+  font-size: 14px;
+
+  input {
+    border: 0;
+    background: transparent;
+    outline: none;
+    font: inherit;
+    color: var(--marine);
+    width: 100%;
+  }
+}
+
+.droite {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.demo {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--orange-texte);
+  background: var(--fond-orange);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.utilisateur {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.initiales {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--fond-bleu);
+  color: var(--marine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.identite {
+  font-size: 13px;
+}
+.nom {
+  font-weight: 600;
+}
+.role {
+  color: var(--texte-2);
+}

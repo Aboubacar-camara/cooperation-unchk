@@ -1,0 +1,74 @@
+// Valeurs reprises de la maquette 02 (aside)
+:host {
+  flex: 1 1 240px;
+  max-width: 260px;
+  background: var(--marine);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.entete {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px 6px 0;
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 210px;
+    height: auto;
+  }
+}
+
+.plateforme {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte-menu-titre);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav a,
+.nav span,
+.deconnexion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--texte-menu);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav a:hover,
+.deconnexion:hover {
+  background: var(--marine-survol);
+  color: var(--blanc);
+}
+
+// Élément actif : fond #2C5468, texte blanc
+.nav a.actif {
+  background: var(--marine-survol);
+  color: var(--blanc);
+}
+
+.deconnexion {
+  margin-top: auto;
+  font: inherit;
+  font-size: 14px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
