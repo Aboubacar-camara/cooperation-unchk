@@ -1,0 +1,256 @@
+// Valeurs reprises de la maquette 02
+.contenu {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1180px;
+  width: 100%;
+}
+
+.banniere {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--marine);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.banniere-texte {
+  flex: 1 1 440px;
+  padding: 34px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  color: var(--blanc);
+
+  h1 {
+    margin: 0;
+    font-family: var(--police-titre);
+    font-size: 44px;
+    line-height: 1;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  p {
+    margin: 0;
+    color: var(--texte-menu);
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 520px;
+  }
+}
+.bonjour {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vert-clair);
+}
+.banniere-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--blanc);
+    text-decoration: none;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 14px;
+    min-height: 44px;
+  }
+}
+.bouton-plein {
+  background: var(--bleu);
+  &:hover {
+    background: var(--bleu-fonce);
+  }
+}
+.bouton-contour {
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  &:hover {
+    border-color: var(--blanc);
+  }
+}
+.banniere-photo {
+  flex: 1 1 320px;
+  max-width: 480px;
+  min-height: 230px;
+  position: relative;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+.barre-bas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  height: 6px;
+  span {
+    flex: 1;
+  }
+  span:nth-child(1) {
+    background: var(--bleu);
+  }
+  span:nth-child(2) {
+    background: var(--vert);
+  }
+  span:nth-child(3) {
+    background: var(--orange);
+  }
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.carte-titre.petit {
+  margin-bottom: 14px;
+}
+.carte-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+
+  .carte-titre {
+    margin: 0;
+  }
+  a {
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+.defilable {
+  overflow-x: auto;
+}
+
+.barres {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.barre {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.barre-ligne {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.barre-fond {
+  height: 8px;
+  background: var(--separateur);
+  border-radius: 99px;
+}
+.barre-valeur {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--bleu);
+  &.verte {
+    background: var(--vert);
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 420px;
+}
+th {
+  text-align: left;
+  color: var(--texte-2);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 0;
+  font-weight: 600;
+}
+tbody tr {
+  border-top: 1px solid var(--separateur);
+}
+.cellule-accord {
+  padding: 12px 8px 12px 0;
+}
+.cellule-date {
+  padding: 12px 0;
+  white-space: nowrap;
+}
+.cellule-action {
+  padding: 12px 0;
+  text-align: right;
+  a {
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+.lien-accord {
+  font-weight: 600;
+  text-decoration: none;
+}
+.date-fin {
+  color: var(--orange-texte);
+  background: var(--fond-orange);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.secondaire {
+  color: var(--texte-2);
+  font-size: 13px;
+}
+
+.activite {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--separateur);
+  text-decoration: none;
+  color: var(--marine);
+  font-size: 14px;
+  &:hover {
+    color: var(--marine);
+    .activite-titre {
+      color: var(--bleu);
+    }
+  }
+}
+.puce {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex: none;
+}
+.activite-titre {
+  font-weight: 600;
+}
+.vide {
+  color: var(--texte-2);
+  font-size: 14px;
+  padding: 12px 0;
+}

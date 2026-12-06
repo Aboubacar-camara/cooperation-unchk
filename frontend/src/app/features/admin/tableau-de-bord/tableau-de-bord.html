@@ -1,0 +1,151 @@
+<app-admin-header />
+
+<div class="contenu">
+  <!-- Bannière marine avec photo -->
+  <section class="banniere">
+    <div class="banniere-texte">
+      <div class="bonjour">Bonjour {{ prenom() }}</div>
+      <h1>Tableau de bord de la coopération</h1>
+      <p>
+        L'état des accords nationaux et internationaux de l'université, leurs échéances et leurs
+        activités.
+      </p>
+      <div class="banniere-boutons">
+        <a routerLink="/admin/nouvel-accord" class="bouton-plein">+ Enregistrer un accord</a>
+        <a routerLink="/admin/accords" class="bouton-contour">Rechercher un accord</a>
+      </div>
+    </div>
+    <div class="banniere-photo">
+      <img src="assets/unchk-batiment.jpg" alt="Bâtiment de l'UNCHK" />
+      <div class="barre-bas" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  @if (erreur()) {
+    <div class="alerte" role="alert">
+      Les indicateurs ne peuvent pas être chargés. Vérifiez que le serveur est démarré.
+    </div>
+  }
+
+  @if (donnees(); as d) {
+    <div class="kpis">
+      <app-kpi-card
+        libelle="Accords actifs"
+        [valeur]="d.nbAccordsActifs"
+        [note]="'sur ' + d.nbAccords + ' enregistrés'"
+        couleur="var(--bleu)"
+      />
+      <app-kpi-card
+        libelle="Partenaires"
+        [valeur]="d.nbPartenaires"
+        note="universités, agences, entreprises"
+        couleur="var(--vert)"
+      />
+      <app-kpi-card
+        libelle="Pays couverts"
+        [valeur]="d.nbPays"
+        [note]="'dont ' + d.nbPaysAfrique + ' en Afrique'"
+        couleur="var(--marine)"
+      />
+      <app-kpi-card
+        libelle="Échéance < 90 jours"
+        [valeur]="d.nbEcheanceProche"
+        note="à renouveler ou clôturer"
+        couleur="var(--orange)"
+      />
+    </div>
+
+    <div class="grille">
+      <section class="carte">
+        <h2 class="carte-titre">Accords par type</h2>
+        <div class="barres">
+          @for (t of types(); track t.libelle) {
+            <div class="barre">
+              <div class="barre-ligne">
+                <span>{{ t.libelle }}</span><strong>{{ t.nombre }}</strong>
+              </div>
+              <div class="barre-fond">
+                <div class="barre-valeur" [style.width.%]="t.pourcentage"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+      <section class="carte">
+        <div class="carte-entete">
+          <h2 class="carte-titre">Répartition géographique</h2>
+          <a routerLink="/admin/cartographie">Voir la carte</a>
+        </div>
+        <div class="barres">
+          @for (z of zones(); track z.libelle) {
+            <div class="barre">
+              <div class="barre-ligne">
+                <span>{{ z.libelle }}</span><strong>{{ z.nombre }}</strong>
+              </div>
+              <div class="barre-fond">
+                <div class="barre-valeur verte" [style.width.%]="z.pourcentage"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+
+    <div class="grille">
+      <section class="carte defilable">
+        <h2 class="carte-titre petit">Accords arrivant à échéance</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Accord</th>
+              <th>Fin</th>
+              <th><span class="visually-hidden">Action</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (e of d.echeances; track e.accordId) {
+              <tr>
+                <td class="cellule-accord">
+                  <a [routerLink]="['/admin/accords', e.accordId]" class="lien-accord">{{
+                    e.intitule
+                  }}</a>
+                  <div class="secondaire">{{ e.partenaireNom }} · {{ e.partenairePays }}</div>
+                </td>
+                <td class="cellule-date">
+                  <span class="date-fin">{{ e.dateFin | date: 'dd MMM y' }}</span>
+                </td>
+                <td class="cellule-action">
+                  <a [routerLink]="['/admin/accords', e.accordId, 'modifier']">Renouveler</a>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="3" class="vide">
+                  Aucun accord n'arrive à échéance dans les 90 prochains jours.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+      <section class="carte">
+        <h2 class="carte-titre petit">Activités récentes</h2>
+        <div>
+          @for (a of d.activitesRecentes; track a.activiteId) {
+            <a class="activite" [routerLink]="['/admin/accords', a.accordId]">
+              <div class="puce" [style.background]="couleurActivite[a.statut]"></div>
+              <div>
+                <div class="activite-titre">{{ a.titre }}</div>
+                <div class="secondaire">
+                  {{ a.partenaireNom }} · {{ a.date | date: 'dd MMM y' }}
+                </div>
+              </div>
+            </a>
+          } @empty {
+            <p class="vide">Aucune activité enregistrée.</p>
+          }
+        </div>
+      </section>
+    </div>
+  }
+</div>
