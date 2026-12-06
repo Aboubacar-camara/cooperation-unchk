@@ -82,7 +82,11 @@ Connecté en **admin**, la documentation interactive est disponible sur
 | GET | `/api/public/modeles/{id}/fichier` | public | Téléchargement d'un modèle |
 | GET | `/api/dashboard` | gestionnaire | Indicateurs du tableau de bord |
 | GET/POST/PUT/PATCH/DELETE | `/api/accords`, `/api/partenaires`, `/api/activites`, `/api/comite-suivis`, `/api/membre-comites`, `/api/document-accords`, `/api/modele-documents` | gestionnaire | Gestion des données (CRUD JHipster) |
-| GET | `/api/accords?intitule.contains=…&type.equals=…&statut.equals=…` | gestionnaire | Recherche multicritère paginée |
+| GET | `/api/accords?recherche.contains=…&type.equals=…&region.equals=…&statut.equals=…&dateSignature.greaterThan=…&page=0&size=20&sort=dateSignature,desc` | gestionnaire | Recherche multicritère paginée (le mot-clé porte sur l'intitulé, la référence, le nom, le pays et la ville du partenaire) |
+| GET | `/api/accords/{id}/fiche` | gestionnaire | Fiche complète : accord, partenaire, activités, documents, comité, avenants |
+| GET | `/api/accords/prochaine-reference` | gestionnaire | Prochaine référence libre (`AC-2026-019`) |
+| POST / PUT | `/api/accords/formulaire`, `/api/accords/{id}/formulaire` | gestionnaire | Formulaire complet en une transaction : nouveau partenaire, accord, version scannée, comité de suivi |
+| GET | `/api/document-accords/{id}/fichier` | gestionnaire | Contenu d'un document joint (consultation du PDF) |
 | — | `/api/admin/**` | admin | Gestion des utilisateurs |
 
 ## 6. Règles métier
@@ -95,8 +99,16 @@ Elles se trouvent dans `service/AccordRegles.java` (testées par `AccordReglesTe
 - un **avenant** doit obligatoirement avoir un accord parent ;
 - la **référence** d'un accord est unique.
 
+Le formulaire complet (`FicheAccordService`) ajoute :
+
+- la **référence** est générée automatiquement (`AC-<année>-<numéro>`) à la création et ne change plus ensuite ;
+- un accord définitif doit avoir une **date de fin** (un brouillon reste « en négociation » et peut s'en passer) ;
+- la **version scannée** doit être un PDF, JPG ou PNG de **10 Mo** au maximum ;
+- si un **comité de suivi** est saisi, il doit compter au moins un **président**.
+
 Une règle non respectée renvoie une erreur **400** avec un message en français et un code (`error.referenceexiste`,
-`error.datefininvalide`, `error.avenantsansparent`, `error.parentinvalide`).
+`error.datefininvalide`, `error.avenantsansparent`, `error.parentinvalide`, `error.datefinobligatoire`,
+`error.scanformat`, `error.scantroplourd`, `error.comitesanspresident`…).
 
 ## 7. Organisation du code (`src/main/java/sn/unchk/cooperation/`)
 
@@ -109,5 +121,7 @@ Une règle non respectée renvoie une erreur **400** avec un message en françai
 | `security/`, `config/` | Sécurité JWT, rôles, CORS (autorise `http://localhost:4200`), configuration |
 
 Fichiers ajoutés au code généré : `AccordRegles`, `RegleMetierException`, `SitePublicService`, `TableauDeBordService`,
-`SitePublicResource`, `TableauDeBordResource`, les DTO publics (`*PublicDTO`, `TableauDeBordDTO`),
+`FicheAccordService`, `SitePublicResource`, `TableauDeBordResource`, `FicheAccordResource`, les DTO
+(`*PublicDTO`, `TableauDeBordDTO`, `FicheAccordDTO`, `FormulaireAccordDTO`), l'entité `DemandePartenariat`,
+les filtres `recherche` et `region` ajoutés à `AccordCriteria` / `AccordQueryService`,
 le changelog Liquibase `20261206000000_donnees_demonstration.xml` et le dossier `liquibase/demo/`.

@@ -23,7 +23,7 @@ Autres commandes :
 
 ```bash
 npm run build      # version de production dans dist/frontend
-npm test           # tests unitaires (Vitest)
+npm test           # tests unitaires (Vitest) : carte, pastilles, site public, règles du formulaire, export CSV
 ```
 
 ## Comptes de test
@@ -53,6 +53,7 @@ src/
 │   ├── core/                  # le « cœur » non visuel
 │   │   ├── models/            # interfaces TypeScript alignées sur les DTO du backend + libellés français
 │   │   ├── services/          # appels de l'API (ApiCrud = base commune lister/trouver/créer/modifier/supprimer)
+│   │   ├── utils/             # utilitaires fichiers (base64, taille lisible, ouverture d'un PDF)
 │   │   └── auth/              # AuthService (JWT), intercepteur (ajoute le jeton), authGuard (protège /admin)
 │   ├── shared/                # composants réutilisables
 │   │   ├── sidebar/           # menu latéral de l'espace gestionnaire
@@ -63,7 +64,12 @@ src/
 │   ├── features/
 │   │   ├── public/            # site public : accueil = en-tête, bannière, partenaires, carte, accords, documents + formulaire, pied de page
 │   │   ├── auth/              # écran de connexion
-│   │   └── admin/             # espace gestionnaire (gabarit admin-layout + écrans)
+│   │   └── admin/             # espace gestionnaire : admin-layout (gabarit) + écrans ci-dessous
+│   │       ├── tableau-de-bord/   # maquette 02 : indicateurs, répartitions, échéances, activités
+│   │       ├── liste-accords/     # maquette 03 : recherche multicritère, pagination, tri, export CSV
+│   │       ├── fiche-accord/      # maquette 04 : informations, activités, PDF, comité, avenants
+│   │       ├── formulaire-accord/ # maquette 05 : formulaire réactif en 6 sections (+ règles de validation)
+│   │       └── cartographie/      # maquette 06 : carte filtrable, panneau de détail, export PNG
 │   ├── app.routes.ts          # routes
 │   └── app.config.ts          # HttpClient + intercepteur, Router, langue française
 ├── assets/                    # logos, photo, monde-points.svg (copiés de docs/design/assets)
@@ -79,6 +85,18 @@ src/
 3. `jwtInterceptor` ajoute `Authorization: Bearer <jeton>` à chaque appel de l'API protégée ;
 4. `authGuard` vérifie, avant d'ouvrir une page `/admin`, que l'utilisateur est connecté avec le rôle
    `ROLE_GESTIONNAIRE` ou `ROLE_ADMIN` ; sinon il est redirigé vers `/connexion`.
+
+## Espace gestionnaire : points à connaître
+
+- **Recherche multicritère** : les filtres sont écrits dans l'adresse (`/admin/accords?q=lyon&statut=ACTIF`) ;
+  la page peut donc être mise en favori, et la recherche rapide de l'en-tête ou la cartographie y mènent directement.
+  Ils sont envoyés au backend sous forme de critères JHipster (`recherche.contains`, `type.equals`, `region.equals`…).
+- **Export CSV** : fait dans le navigateur, séparateur `;` et encodage UTF-8 avec BOM pour Excel en français.
+- **Formulaire d'accord** : `FormGroup` par section, `FormArray` pour le comité de suivi, validateurs dans
+  `regles-formulaire.ts` (mêmes règles que le backend, qui les revérifie). Tout part en **une seule requête**
+  (`POST /api/accords/formulaire`), la version scannée étant encodée en base64.
+- **Documents** : un PDF est ouvert via `HttpClient` (et non un simple lien) pour que le jeton JWT soit envoyé.
+- **Export PNG de la carte** : la carte est redessinée dans un `<canvas>` (fond, courbes, points) puis téléchargée.
 
 ## Carte du monde (`shared/world-map`)
 
