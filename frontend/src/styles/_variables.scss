@@ -1,0 +1,46 @@
+// =============================================================================
+// Jetons du design (docs/design/DESIGN.md) sous forme de variables CSS.
+// On les utilise partout avec var(--nom) : changer une couleur ici la change
+// dans toute l'application.
+// =============================================================================
+
+:root {
+  // --- Couleurs (DESIGN.md §2, extraites du logo) ---
+  --bleu: #086fb7; // couleur principale : boutons, liens, élément actif
+  --bleu-fonce: #0a5a96; // survol, texte bleu sur fond clair
+  --bleu-carte: #4fa3e0; // Europe / Amériques / Asie sur la carte (fond sombre)
+  --vert: #00a346; // décor, Sénégal sur la carte (jamais en petit texte sur blanc)
+  --vert-texte: #007a35; // texte vert, statut « Actif »
+  --vert-clair: #7fd6a2; // sur-titre sur fond marine
+  --orange: #e08121; // décor, Afrique sur la carte
+  --orange-texte: #b4600f; // texte orange, « Échéance proche »
+  --marine: #214254; // textes principaux, menu latéral, pied de page
+  --marine-fonce: #18323f; // section cartographie
+  --marine-survol: #2c5468; // élément actif du menu latéral
+  --texte-2: #52616b; // textes secondaires
+  --texte-3: #3d5361; // libellés de champs
+  --texte-menu: #c9d8e2; // liens du menu sur fond marine
+  --texte-menu-titre: #a9c1d0;
+  --fond: #f4f7fa; // fond de l'espace gestionnaire
+  --blanc: #ffffff;
+  --bordure: #e3e9ef; // bordure des cartes
+  --bordure-champ: #d5dee5; // bordure des champs et boutons secondaires
+  --separateur: #eef2f5; // lignes de tableau, fond des barres de progression
+
+  // --- Fonds des pastilles de statut ---
+  --fond-vert: #e5f6ec;
+  --fond-orange: #fdf1e3;
+  --fond-bleu: #e6f0f9;
+  --fond-gris: #eef1f4;
+
+  // --- Typographie (DESIGN.md §3) ---
+  --police-titre: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --police-texte: 'Nunito', system-ui, sans-serif;
+
+  // --- Formes ---
+  --rayon-carte: 16px; // admin (18px sur le site public)
+  --rayon-carte-public: 18px;
+  --rayon-bouton: 10px;
+  --rayon-pastille: 999px;
+  --ombre-carte: 0 8px 24px rgba(33, 66, 84, 0.05);
+}

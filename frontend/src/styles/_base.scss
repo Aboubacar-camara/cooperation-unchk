@@ -1,0 +1,240 @@
+// =============================================================================
+// Styles de base et composants communs (DESIGN.md §4).
+// Ces classes reprennent exactement les valeurs des maquettes HTML.
+// =============================================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  color: var(--marine);
+  background: var(--blanc);
+}
+
+a {
+  color: var(--bleu);
+}
+a:hover {
+  color: var(--bleu-fonce);
+}
+
+// Texte réservé aux lecteurs d'écran (accessibilité)
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// --- Titres : Barlow Condensed en MAJUSCULES ---
+.titre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.titre-page {
+  @extend .titre;
+  font-size: 40px;
+}
+
+// Sur-titre (« eyebrow »)
+.eyebrow {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vert-texte);
+}
+
+// Fil d'Ariane des pages admin
+.fil-ariane {
+  font-size: 13px;
+  color: var(--texte-2);
+  a {
+    color: var(--texte-2);
+  }
+}
+
+// --- Barre tricolore (motif signature bleu / vert / orange) ---
+.barre-tricolore {
+  display: flex;
+  height: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  span {
+    flex: 1;
+  }
+  span:nth-child(1) {
+    background: var(--bleu);
+  }
+  span:nth-child(2) {
+    background: var(--vert);
+  }
+  span:nth-child(3) {
+    background: var(--orange);
+  }
+}
+
+// --- Cartes ---
+.carte {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre-carte);
+  padding: 24px;
+}
+.carte-titre {
+  margin: 0 0 18px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+// --- Boutons ---
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--rayon-bouton);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-principal {
+  background: var(--bleu);
+  color: var(--blanc);
+  &:hover:not(:disabled) {
+    background: var(--bleu-fonce);
+    color: var(--blanc);
+  }
+}
+.btn-secondaire {
+  background: var(--blanc);
+  color: var(--marine);
+  border: 1.5px solid var(--bordure-champ);
+  &:hover {
+    color: var(--marine);
+    border-color: var(--marine);
+  }
+}
+// Variante arrondie du site public
+.btn-arrondi {
+  border-radius: var(--rayon-pastille);
+  padding: 0 20px;
+}
+
+// --- Pastilles de filtre (chips) : sélection = fond plein, aria-pressed ---
+.chip {
+  font: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  border-radius: var(--rayon-pastille);
+  padding: 0 14px;
+  min-height: 38px;
+  cursor: pointer;
+  border: 1.5px solid var(--bordure-champ);
+  background: var(--blanc);
+  color: var(--marine);
+  &[aria-pressed='true'] {
+    background: var(--marine);
+    border-color: var(--marine);
+    color: var(--blanc);
+  }
+}
+
+// --- Champs de formulaire ---
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--texte-3);
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--marine);
+    border: 1.5px solid var(--bordure-champ);
+    border-radius: var(--rayon-bouton);
+    padding: 9px 12px;
+    background: var(--blanc);
+    min-height: 42px;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--bleu);
+    outline-offset: 1px;
+    border-color: var(--bleu);
+  }
+  input.ng-invalid.ng-touched,
+  select.ng-invalid.ng-touched,
+  textarea.ng-invalid.ng-touched {
+    border-color: var(--orange-texte);
+  }
+}
+.erreur-champ {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange-texte);
+}
+
+// Message d'alerte (erreur de connexion, d'enregistrement...)
+.alerte {
+  padding: 12px 14px;
+  border-radius: var(--rayon-bouton);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--fond-orange);
+  color: var(--orange-texte);
+}
+
+// --- Animations de la carte du monde (DESIGN.md §6) ---
+@keyframes flow {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+@keyframes ping {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+  }
+  80%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+// Respect des préférences d'accessibilité : pas d'animation si l'utilisateur le demande
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
