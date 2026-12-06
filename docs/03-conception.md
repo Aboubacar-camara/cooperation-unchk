@@ -128,7 +128,7 @@ Les énumérations utilisées sont :
   seuls les modèles `publie = true` sont visibles sur le site public.
 - **DemandePartenariat** : une demande envoyée par le formulaire « Devenir partenaire » du site public.
   Cette entité n'est pas dans le JDL : nous l'avons écrite à la main car elle ne fait pas partie du cœur métier
-  (pas d'écran de gestion, pas de DTO MapStruct).
+  (pas de CRUD généré ni de DTO MapStruct). Le gestionnaire la consulte et la marque comme traitée depuis l'écran « Partenaires ».
 
 ### Explication des relations
 

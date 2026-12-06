@@ -98,7 +98,7 @@ cooperation-unchk/
 | [07 — Tests](docs/07-tests.md) | Stratégie et résultats des tests |
 | [08 — Bilan](docs/08-bilan.md) | Difficultés, limites, perspectives |
 | [Journal de bord](docs/journal-de-bord.md) | Suivi hebdomadaire |
-| [Version PDF du dossier](docs/pdf/) | Les parties 01 à 08 en PDF, une par fichier, prêtes à imprimer ou à rendre |
+| [Version PDF du dossier](docs/pdf/) | Les parties 01 à 08 en PDF, une par fichier, et l'annexe « Diagramme de classes UML » (diagramme complet et validation face au code) |
 | [Charte graphique](docs/design/DESIGN.md) | Couleurs, typographie, composants, maquettes |
 
 ## Auteur
