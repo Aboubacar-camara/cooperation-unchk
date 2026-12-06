@@ -1,0 +1,309 @@
+<div>
+  <div class="fil-ariane">
+    <a routerLink="/admin/accords">Accords</a> /
+    @if (idAccord) {
+      <a [routerLink]="['/admin/accords', idAccord]">{{
+        identification.controls.reference.value
+      }}</a>
+      / Modifier
+    } @else {
+      Nouvel accord
+    }
+  </div>
+  <h1 class="titre-admin">{{ idAccord ? "Modifier l'accord" : 'Enregistrer un nouvel accord' }}</h1>
+  <p class="intro">
+    Les champs marqués * sont obligatoires. La référence est générée automatiquement.
+  </p>
+</div>
+
+<div class="colonnes">
+  <form [formGroup]="formulaire" (ngSubmit)="enregistrer(false)" novalidate>
+    <!-- 1. Identification -->
+    <section class="card" formGroupName="identification">
+      <h2 class="card-titre">1. Identification de l'accord</h2>
+      <div class="grid">
+        <label class="fld large">
+          Intitulé *
+          <input
+            type="text"
+            formControlName="intitule"
+            placeholder="Ex. : Mobilité étudiante Master"
+          />
+          @if (
+            identification.controls.intitule.touched && identification.controls.intitule.invalid
+          ) {
+            <span class="erreur-champ">L'intitulé est obligatoire.</span>
+          }
+        </label>
+        <label class="fld">
+          Type *
+          <select formControlName="type">
+            @for (t of types; track t) {
+              <option [value]="t">{{ libellesType[t] }}</option>
+            }
+          </select>
+        </label>
+        <label class="fld">
+          Accord parent
+          <select formControlName="accordParentId">
+            <option [ngValue]="null">Aucun</option>
+            @for (a of accordsParents(); track a.id) {
+              <option [ngValue]="a.id">{{ libelleParent(a) }}</option>
+            }
+          </select>
+          @if (identification.errors?.['avenantSansParent'] && identification.touched) {
+            <span class="erreur-champ">Un avenant doit être rattaché à un accord parent.</span>
+          }
+        </label>
+        <label class="fld">
+          Domaine *
+          <select formControlName="domaine">
+            @for (d of domaines; track d) {
+              <option [value]="d">{{ libellesDomaine[d] }}</option>
+            }
+          </select>
+        </label>
+        <label class="fld"
+          >Référence<input type="text" formControlName="reference" readonly
+        /></label>
+        <label class="fld large">
+          Objet
+          <textarea
+            rows="3"
+            formControlName="objet"
+            placeholder="Résumé de l'objet de l'accord"
+          ></textarea>
+        </label>
+      </div>
+    </section>
+
+    <!-- 2. Partenaire -->
+    <section class="card" formGroupName="partenaire">
+      <h2 class="card-titre">2. Partenaire</h2>
+      <div class="grid">
+        <label class="fld large">
+          Partenaire existant
+          <input
+            type="search"
+            formControlName="recherche"
+            list="liste-partenaires"
+            placeholder="Rechercher un partenaire déjà enregistré…"
+            (input)="rechercherPartenaire()"
+          />
+          <datalist id="liste-partenaires">
+            @for (p of partenaires(); track p.id) {
+              <option [value]="libellePartenaire(p)"></option>
+            }
+          </datalist>
+          @if (partenaire.controls.partenaireId.value) {
+            <span class="choisi">✓ Partenaire existant sélectionné</span>
+          }
+        </label>
+        @if (!partenaire.controls.partenaireId.value) {
+          <label class="fld"
+            >Ou nouveau partenaire : nom<input type="text" formControlName="nom"
+          /></label>
+          <label class="fld">
+            Type d'organisme
+            <select formControlName="typeOrganisme">
+              @for (t of typesOrganisme; track t) {
+                <option [value]="t">{{ libellesTypeOrganisme[t] }}</option>
+              }
+            </select>
+          </label>
+          <label class="fld">
+            Pays *
+            <select formControlName="pays">
+              <option value="">Choisir…</option>
+              @for (p of pays; track p.nom) {
+                <option [value]="p.nom">{{ p.nom }}</option>
+              }
+            </select>
+          </label>
+          <label class="fld">Ville<input type="text" formControlName="ville" /></label>
+        }
+      </div>
+      @if (partenaire.touched && partenaire.errors?.['partenaireAbsent']) {
+        <p class="erreur-champ">
+          Choisissez un partenaire existant ou saisissez le nom d'un nouveau partenaire.
+        </p>
+      }
+      @if (partenaire.touched && partenaire.errors?.['paysAbsent']) {
+        <p class="erreur-champ">Indiquez le pays du nouveau partenaire.</p>
+      }
+    </section>
+
+    <!-- 3. Dates -->
+    <section class="card" formGroupName="dates">
+      <h2 class="card-titre">3. Dates et durée</h2>
+      <div class="grid">
+        <label class="fld">
+          Date de signature *<input type="date" formControlName="dateSignature" />
+          @if (dates.controls.dateSignature.touched && dates.controls.dateSignature.invalid) {
+            <span class="erreur-champ">La date de signature est obligatoire.</span>
+          }
+        </label>
+        <label class="fld"
+          >Entrée en vigueur<input type="date" formControlName="dateEntreeVigueur"
+        /></label>
+        <label class="fld">
+          Date de fin *<input type="date" formControlName="dateFin" />
+          @if (dates.controls.dateFin.touched && dates.controls.dateFin.invalid) {
+            <span class="erreur-champ">La date de fin est obligatoire.</span>
+          }
+          @if (dates.errors?.['dateFinAvantSignature']) {
+            <span class="erreur-champ"
+              >La date de fin doit être postérieure à la date de signature.</span
+            >
+          }
+        </label>
+        <label class="fld">
+          Reconduction
+          <select formControlName="reconduction">
+            @for (r of reconductions; track r) {
+              <option [value]="r">{{ libellesReconduction[r] }}</option>
+            }
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- 4. Version scannée -->
+    <section class="card">
+      <h2 class="card-titre">4. Version scannée</h2>
+      <label class="depot">
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#086FB7"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <span class="depot-titre">{{
+          scan() ? 'Remplacer le fichier choisi' : 'Déposer la convention signée'
+        }}</span>
+        <span class="depot-note">PDF, JPG ou PNG · 10 Mo maximum</span>
+        <input
+          type="file"
+          accept=".pdf,.jpg,.jpeg,.png"
+          class="visually-hidden"
+          (change)="choisirScan($event)"
+        />
+      </label>
+      @if (descriptionScan()) {
+        <div class="fichier-choisi">
+          <span>{{ descriptionScan() }}</span>
+          @if (scan()) {
+            <button type="button" class="btn-lien" (click)="retirerScan()">Retirer</button>
+          }
+        </div>
+      }
+      @if (erreurScan()) {
+        <p class="erreur-champ">{{ erreurScan() }}</p>
+      }
+    </section>
+
+    <!-- 5. Comité de suivi -->
+    <section class="card" id="comite">
+      <div class="entete-section">
+        <h2 class="card-titre">5. Comité de suivi</h2>
+        <button type="button" class="btn2 petit" (click)="ajouterMembre()">
+          + Ajouter un membre
+        </button>
+      </div>
+      <div class="membres" formArrayName="membres">
+        @for (m of membres.controls; track m; let i = $index) {
+          <div class="membre" [formGroupName]="i">
+            <label class="fld">Nom<input type="text" formControlName="nomComplet" /></label>
+            <label class="fld">
+              Rôle
+              <select formControlName="role">
+                @for (r of roles; track r.valeur) {
+                  <option [value]="r.valeur">{{ r.libelle }}</option>
+                }
+              </select>
+            </label>
+            <label class="fld">
+              Établissement
+              <select formControlName="etablissement">
+                <option value="UNCHK">UNCHK</option>
+                <option value="PARTENAIRE">Partenaire</option>
+              </select>
+            </label>
+            @if (membres.length > 1) {
+              <button
+                type="button"
+                class="btn-lien retirer"
+                (click)="retirerMembre(i)"
+                [attr.aria-label]="'Retirer le membre ' + (i + 1)"
+              >
+                Retirer
+              </button>
+            }
+          </div>
+        }
+      </div>
+      @if (membres.errors?.['sansPresident']) {
+        <p class="erreur-champ">Désignez au moins un président du comité de suivi.</p>
+      }
+    </section>
+
+    <!-- 6. Publication -->
+    <section class="card">
+      <h2 class="card-titre">6. Publication</h2>
+      <label class="publication">
+        <input type="checkbox" formControlName="visiblePublic" />
+        <span>
+          <strong>Afficher cet accord sur la page publique Partenaires</strong><br />
+          <span class="note">{{ notePublication() }}</span>
+        </span>
+      </label>
+    </section>
+
+    @if (erreurServeur()) {
+      <div class="alerte" role="alert">{{ erreurServeur() }}</div>
+    }
+
+    <div class="boutons">
+      <a [routerLink]="idAccord ? ['/admin/accords', idAccord] : '/admin/accords'" class="annuler"
+        >Annuler</a
+      >
+      <button type="button" class="btn2" [disabled]="envoi()" (click)="enregistrer(true)">
+        Enregistrer le brouillon
+      </button>
+      <button type="submit" class="btn-admin" [disabled]="envoi()">
+        {{ envoi() ? 'Enregistrement…' : "Enregistrer l'accord" }}
+      </button>
+    </div>
+  </form>
+
+  <aside aria-label="Aide à la saisie">
+    <section class="card">
+      <h2 class="aide-titre">Avant d'enregistrer</h2>
+      <ul>
+        <li>La date de fin doit être postérieure à la date de signature.</li>
+        <li>Un avenant doit toujours être rattaché à un accord parent.</li>
+        <li>Joindre la version signée et scannée de la convention.</li>
+        <li>Désigner au moins un président du comité de suivi.</li>
+      </ul>
+    </section>
+    @if (modeles().length > 0) {
+      <section class="card">
+        <h2 class="aide-titre">Modèles officiels</h2>
+        <div class="modeles">
+          @for (m of modeles(); track m.url) {
+            <a [href]="m.url" download>{{ m.titre }}</a>
+          }
+        </div>
+      </section>
+    }
+  </aside>
+</div>

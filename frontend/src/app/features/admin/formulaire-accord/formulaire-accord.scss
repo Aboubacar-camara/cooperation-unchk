@@ -1,0 +1,168 @@
+// Valeurs reprises de la maquette 05
+.intro {
+  margin: 6px 0 0;
+  color: var(--texte-2);
+  font-size: 15px;
+}
+.colonnes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+form {
+  flex: 2 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+}
+aside {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.large {
+  grid-column: 1 / -1;
+}
+.erreur-champ {
+  font-weight: 600;
+}
+.choisi {
+  font-size: 13px;
+  color: var(--vert-texte);
+}
+
+.depot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 2px dashed #cbd2d9;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  cursor: pointer;
+  &:hover,
+  &:focus-within {
+    border-color: var(--bleu);
+  }
+}
+.depot-titre {
+  font-weight: 600;
+}
+.depot-note {
+  font-size: 13px;
+  color: var(--texte-2);
+}
+.fichier-choisi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.entete-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+  .card-titre {
+    margin: 0;
+  }
+}
+.btn2.petit {
+  min-height: 38px;
+  font-size: 13px;
+}
+.membres {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.membre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--separateur);
+}
+.membre .fld {
+  flex: 1 1 170px;
+}
+.retirer {
+  min-height: 42px;
+}
+
+.publication {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  font-size: 14px;
+  input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--bleu);
+    flex: none;
+  }
+}
+.note {
+  color: var(--texte-2);
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.annuler {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--texte-3);
+}
+
+.aide-titre {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--texte-3);
+  line-height: 1.45;
+}
+.modeles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  a {
+    font-weight: 600;
+  }
+}
