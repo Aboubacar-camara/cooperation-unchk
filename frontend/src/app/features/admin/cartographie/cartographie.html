@@ -1,0 +1,126 @@
+<div class="entete-page">
+  <div>
+    <div class="fil-ariane">
+      <a routerLink="/admin/tableau-de-bord">Tableau de bord</a> / Cartographie
+    </div>
+    <h1 class="titre-admin">Cartographie des partenariats</h1>
+  </div>
+  <div class="actions">
+    <button type="button" class="bouton-contour" (click)="exporter()">
+      Exporter la carte (PNG)
+    </button>
+    <a routerLink="/" fragment="carte" class="bouton-plein">Voir la version publique</a>
+  </div>
+</div>
+
+<section aria-label="Filtres" class="filtres">
+  <div role="group" aria-label="Région" class="puces">
+    @for (p of puces; track p.libelle) {
+      <button
+        type="button"
+        class="puce"
+        [attr.aria-pressed]="region() === p.valeur"
+        (click)="choisirRegion(p.valeur)"
+      >
+        {{ p.libelle }}
+      </button>
+    }
+  </div>
+  <label class="fld">
+    Type d'accord
+    <select [ngModel]="type()" (ngModelChange)="type.set($event)">
+      <option value="">Tous les types</option>
+      @for (t of types; track t) {
+        <option [value]="t">{{ libellesType[t] }}</option>
+      }
+    </select>
+  </label>
+  <label class="fld">
+    Statut
+    <select [ngModel]="statut()" (ngModelChange)="statut.set($event)">
+      <option value="EN_VIGUEUR">En vigueur</option>
+      <option value="ECHEANCE_PROCHE">Échéance proche</option>
+      <option value="TOUS">Tous</option>
+    </select>
+  </label>
+  <label class="fld">
+    Domaine
+    <select [ngModel]="domaine()" (ngModelChange)="domaine.set($event)">
+      <option value="">Tous</option>
+      @for (d of domaines; track d) {
+        <option [value]="d">{{ libellesDomaine[d] }}</option>
+      }
+    </select>
+  </label>
+</section>
+
+@if (erreur()) {
+  <div class="alerte" role="alert">
+    Les données de la carte ne peuvent pas être chargées. Vérifiez que le serveur est démarré.
+  </div>
+}
+
+<div class="ligne-carte">
+  <section class="bloc-carte" aria-label="Carte des partenariats">
+    <div class="zone-centree">
+      <app-world-map
+        [villes]="villes()"
+        [regionFiltre]="region()"
+        [selection]="detail()?.ville?.cle ?? null"
+        (selectionChange)="selection.set($event)"
+      />
+    </div>
+    <div class="legende">
+      <span><span class="rond" style="background: #00a346"></span>Sénégal (siège : Dakar)</span>
+      <span><span class="rond" style="background: #e08121"></span>Afrique</span>
+      <span><span class="rond" style="background: #4fa3e0"></span>Europe, Amériques, Asie</span>
+      <span class="droite">Ligne épaisse = ville sélectionnée</span>
+    </div>
+  </section>
+
+  <aside class="panneau" aria-live="polite">
+    @if (detail(); as d) {
+      <div class="surtitre">
+        <span class="rond" [style.background]="d.couleur"></span>{{ d.libelleRegion }} ·
+        {{ d.ville.pays }}
+      </div>
+      <div class="ville">{{ d.ville.ville }}</div>
+      <div class="chiffres">
+        <div class="chiffre">
+          <div class="nombre">{{ d.actifs }}</div>
+          <div class="legende-chiffre">accords actifs</div>
+        </div>
+        <div class="chiffre orange">
+          <div class="nombre">{{ d.echeance }}</div>
+          <div class="legende-chiffre">échéance &lt; 90 j</div>
+        </div>
+      </div>
+      <div class="surtitre haut">Accords dans cette ville</div>
+      <div class="liste">
+        @for (a of d.accords; track a.id) {
+          <a [routerLink]="['/admin/accords', a.id]">
+            <span class="accord-titre">{{ a.intitule }}</span>
+            <span class="accord-partenaire">{{ a.partenaire.nom }}</span>
+          </a>
+        }
+      </div>
+      <a class="recherche" routerLink="/admin/accords" [queryParams]="parametresRecherche()"
+        >Ouvrir dans la recherche multicritère →</a
+      >
+    } @else {
+      <p class="vide">Aucun accord ne correspond à ces filtres.</p>
+    }
+  </aside>
+</div>
+
+<div class="totaux">
+  @for (t of totaux(); track t.region) {
+    <div class="total">
+      <span class="barre" [style.background]="t.couleur" aria-hidden="true"></span>
+      <div>
+        <div class="nombre">{{ t.nombre }}</div>
+        <div class="total-libelle">{{ t.libelle }}</div>
+      </div>
+    </div>
+  }
+</div>

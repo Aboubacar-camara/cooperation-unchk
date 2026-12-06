@@ -1,0 +1,232 @@
+// Valeurs reprises de la maquette 06
+.bouton-contour {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  background: var(--blanc);
+  color: var(--marine);
+  border: 1.5px solid var(--bordure-champ);
+  padding: 0 16px;
+  border-radius: var(--rayon-bouton);
+  min-height: 44px;
+  cursor: pointer;
+  &:hover {
+    border-color: var(--marine);
+  }
+}
+.bouton-plein {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bleu);
+  color: var(--blanc);
+  text-decoration: none;
+  padding: 0 18px;
+  border-radius: var(--rayon-bouton);
+  font-weight: 800;
+  font-size: 14px;
+  min-height: 44px;
+  &:hover {
+    background: var(--bleu-fonce);
+    color: var(--blanc);
+  }
+}
+
+.filtres {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  box-shadow: var(--ombre-carte);
+}
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 420px;
+}
+.puce {
+  font: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  border-radius: 999px;
+  padding: 0 14px;
+  min-height: 38px;
+  cursor: pointer;
+  border: 1.5px solid var(--bordure-champ);
+  background: var(--blanc);
+  color: var(--marine);
+  &[aria-pressed='true'] {
+    border-color: var(--marine);
+    background: var(--marine);
+    color: var(--blanc);
+  }
+}
+
+.ligne-carte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: stretch;
+}
+.bloc-carte {
+  flex: 3 1 620px;
+  min-width: 0;
+  border-radius: 20px;
+  background: var(--marine-fonce);
+  overflow: hidden;
+  // Le panneau de droite peut être plus haut que la carte : on centre la carte verticalement
+  display: flex;
+  flex-direction: column;
+}
+.zone-centree {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 14px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texte-menu);
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .droite {
+    margin-left: auto;
+  }
+}
+.rond {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.panneau {
+  flex: 1 1 300px;
+  min-width: 0;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--ombre-carte);
+}
+.surtitre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texte-2);
+  &.haut {
+    margin-top: 4px;
+  }
+}
+.ville {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.chiffre {
+  background: var(--fond);
+  border-radius: 12px;
+  padding: 12px;
+  &.orange {
+    background: var(--fond-orange);
+    .nombre {
+      color: var(--orange-texte);
+    }
+  }
+}
+.nombre {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+}
+.legende-chiffre {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--texte-2);
+}
+.liste {
+  display: flex;
+  flex-direction: column;
+  a {
+    display: block;
+    padding: 12px 0;
+    border-top: 1px solid var(--separateur);
+    text-decoration: none;
+    color: var(--marine);
+    &:hover .accord-titre {
+      color: var(--bleu);
+    }
+  }
+}
+.accord-titre {
+  display: block;
+  font-weight: 800;
+  font-size: 15px;
+}
+.accord-partenaire {
+  font-size: 13px;
+  color: var(--texte-2);
+}
+.recherche {
+  margin-top: auto;
+  font-weight: 800;
+  font-size: 14px;
+}
+.vide {
+  color: var(--texte-2);
+  font-size: 14px;
+}
+
+.totaux {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+.total {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.barre {
+  width: 8px;
+  height: 36px;
+  border-radius: 6px;
+}
+.total-libelle {
+  font-size: 13px;
+  color: var(--texte-2);
+  font-weight: 800;
+}

@@ -16,8 +16,8 @@ export interface VilleCarte {
 const DAKAR = { latitude: 14.69, longitude: -17.44 };
 
 /** Dimensions de l'image monde-points.svg (viewBox « 0 0 3600 1360 »). */
-const LARGEUR = 3600;
-const HAUTEUR = 1360;
+export const LARGEUR = 3600;
+export const HAUTEUR = 1360;
 
 /** Couleur d'une région sur fond sombre (DESIGN.md §6). */
 function couleurRegion(region: Region): string {
@@ -68,34 +68,28 @@ export class WorldMapComponent {
   protected readonly hauteur = HAUTEUR;
 
   /** Lignes Dakar → ville, sous forme de courbes de Bézier quadratiques. */
-  protected readonly lignes = computed(() => {
-    const depart = this.versPixels(DAKAR.latitude, DAKAR.longitude);
-    return this.villes()
-      .filter((v) => !this.estDakar(v))
+  protected readonly lignes = computed(() =>
+    this.villes()
+      .filter((v) => !estDakar(v))
       .map((v) => {
-        const arrivee = this.versPixels(v.latitude, v.longitude);
-        // Point de contrôle : milieu du segment, remonté de 0,32 × la distance
-        const distance = Math.hypot(arrivee.x - depart.x, arrivee.y - depart.y);
-        const controleX = (depart.x + arrivee.x) / 2;
-        const controleY = (depart.y + arrivee.y) / 2 - 0.32 * distance;
         const enAvant =
           v.cle === this.selection() ||
           (this.regionFiltre() !== null && v.region === this.regionFiltre());
         return {
           cle: v.cle,
-          chemin: `M${arrondi(depart.x)} ${arrondi(depart.y)} Q${arrondi(controleX)} ${arrondi(controleY)} ${arrondi(arrivee.x)} ${arrondi(arrivee.y)}`,
+          chemin: courbeDepuisDakar(v.latitude, v.longitude),
           couleur: v.region === 'AFRIQUE' ? 'var(--orange)' : 'var(--bleu-carte)',
           epaisseur: enAvant ? 9 : 5,
           opacite: this.estDansLaRegion(v.region) ? (enAvant ? 1 : 0.55) : 0.1,
         };
-      });
-  });
+      }),
+  );
 
   /** Marqueurs (un bouton par ville). */
   protected readonly marqueurs = computed(() =>
     this.villes().map((v) => {
       const position = positionEnPourcentage(v.latitude, v.longitude);
-      const grand = this.estDakar(v) || v.cle === this.selection();
+      const grand = estDakar(v) || v.cle === this.selection();
       return {
         cle: v.cle,
         x: position.x,
@@ -125,20 +119,35 @@ export class WorldMapComponent {
     const filtre = this.regionFiltre();
     return filtre === null || region === filtre || region === 'SENEGAL';
   }
-
-  /** Vrai pour une ville située à Dakar (pas de ligne : c'est le point de départ). */
-  private estDakar(v: VilleCarte): boolean {
-    return (
-      Math.abs(v.latitude - DAKAR.latitude) < 0.2 && Math.abs(v.longitude - DAKAR.longitude) < 0.2
-    );
-  }
-
-  private versPixels(latitude: number, longitude: number): { x: number; y: number } {
-    const p = positionEnPourcentage(latitude, longitude);
-    return { x: (p.x / 100) * LARGEUR, y: (p.y / 100) * HAUTEUR };
-  }
 }
 
 function arrondi(valeur: number): number {
   return Math.round(valeur);
+}
+
+/** Vrai pour une ville située à Dakar (pas de ligne : c'est le point de départ). */
+export function estDakar(v: { latitude: number; longitude: number }): boolean {
+  return (
+    Math.abs(v.latitude - DAKAR.latitude) < 0.2 && Math.abs(v.longitude - DAKAR.longitude) < 0.2
+  );
+}
+
+/** Position en pixels dans l'image de fond (3600 × 1360). */
+export function versPixels(latitude: number, longitude: number): { x: number; y: number } {
+  const p = positionEnPourcentage(latitude, longitude);
+  return { x: (p.x / 100) * LARGEUR, y: (p.y / 100) * HAUTEUR };
+}
+
+/**
+ * Chemin SVG de la courbe Dakar → ville (« M x y Q cx cy x2 y2 ») :
+ * le point de contrôle est le milieu du segment, remonté de 0,32 × la distance.
+ * Utilisé par la carte et par l'export PNG de la cartographie.
+ */
+export function courbeDepuisDakar(latitude: number, longitude: number): string {
+  const depart = versPixels(DAKAR.latitude, DAKAR.longitude);
+  const arrivee = versPixels(latitude, longitude);
+  const distance = Math.hypot(arrivee.x - depart.x, arrivee.y - depart.y);
+  const controleX = (depart.x + arrivee.x) / 2;
+  const controleY = (depart.y + arrivee.y) / 2 - 0.32 * distance;
+  return `M${arrondi(depart.x)} ${arrondi(depart.y)} Q${arrondi(controleX)} ${arrondi(controleY)} ${arrondi(arrivee.x)} ${arrondi(arrivee.y)}`;
 }
