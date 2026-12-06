@@ -4,8 +4,6 @@ Ce guide décrit les principaux parcours dans l'application. Il suppose que le b
 (voir [05-installation-et-lancement.md](05-installation-et-lancement.md)) et que l'application est ouverte
 sur <http://localhost:4200>.
 
-> Les captures d'écran sont à placer dans le dossier `docs/captures/` avec les noms indiqués.
-
 ---
 
 ## 6.1 Consulter le site public (visiteur)
@@ -210,12 +208,12 @@ avant la livraison. Préparer un **PDF** quelconque (la « convention scannée �
 | Étape | Action | Où / quoi saisir | Résultat attendu |
 |---|---|---|---|
 | 1. Ouvrir l'application | Ouvrir <http://localhost:4200>, cliquer sur « Espace gestionnaire → », se connecter | `fatou.diop` / `Gestion2026!` | Tableau de bord |
-| 2. Enregistrer une convention signée | Menu « Nouvel accord » | Intitulé : *Convention de mobilité enseignante en sciences des données* · Type : Convention spécifique · Domaine : Mobilité · Objet : *Mobilité de 4 enseignants par an* · Partenaire existant : *Institut Sahel Numérique (Mali)* · Signature : 15/10/2026 · Entrée en vigueur : 01/11/2026 · Fin : 14/10/2029 · Reconduction : Expresse → « Enregistrer l'accord » | Fiche de l'accord `AC-2026-019`, statut **Actif** |
-| 3. Ajouter le fichier scanné | Sur la fiche, bloc « Version scannée » | « Déposer la convention signée » → choisir le PDF | Message « La version scannée a été enregistrée », bouton « Consulter » |
-| 4. Retrouver la convention | Menu « Accords » | Mot-clé : *données* · Type : Convention spécifique · Domaine : Mobilité · Statut : Actif | **1 accord trouvé** → cliquer sur son intitulé |
-| 5. Associer le comité de suivi | Sur la fiche, bloc « Comité de suivi » → « Gérer » | *Awa Ndiaye* (Président, UNCHK), « + Ajouter un membre » : *Moussa Traoré* (Co-président, Partenaire), *Khady Faye* (Secrétaire, UNCHK) → « Enregistrer l'accord » | Les 3 membres apparaissent sur la fiche |
-| 6a. Ajouter une activité programmée | Bloc « Activités » → « + Activité » | Titre : *Séminaire de lancement de la mobilité* · Date : 20/11/2026 · Statut : Programmée · Lieu : *Campus UNCHK, Dakar* → « Ajouter l'activité » | Activité « Programmée » |
-| 6b. Renseigner son déroulement | Sur l'activité → « Renseigner le déroulement » | Statut : Réalisée · Date de réalisation : 21/11/2026 · Compte rendu : *18 participants, calendrier 2027 validé* → « Enregistrer le déroulement » | Activité « Réalisée », compte rendu affiché, « prévue le 20/11/2026 » |
+| 2. Enregistrer une convention signée | Menu « Nouvel accord » | Intitulé : *Convention de mobilité enseignante en sciences des données* ; Type : Convention spécifique ; Domaine : Mobilité ; Objet : *Mobilité de 4 enseignants par an* ; Partenaire existant : *Institut Sahel Numérique (Mali)* ; Signature : 15/10/2026 ; Entrée en vigueur : 01/11/2026 ; Fin : 14/10/2029 ; Reconduction : Expresse puis « Enregistrer l'accord » | Fiche de l'accord `AC-2026-019`, statut **Actif** |
+| 3. Ajouter le fichier scanné | Sur la fiche, bloc « Version scannée » | « Déposer la convention signée », puis choisir le PDF | Message « La version scannée a été enregistrée », bouton « Consulter » |
+| 4. Retrouver la convention | Menu « Accords » | Mot-clé : *données* ; Type : Convention spécifique ; Domaine : Mobilité ; Statut : Actif | **1 accord trouvé**, puis cliquer sur son intitulé |
+| 5. Associer le comité de suivi | Sur la fiche, bloc « Comité de suivi », lien « Gérer » | *Awa Ndiaye* (Président, UNCHK), « + Ajouter un membre » : *Moussa Traoré* (Co-président, Partenaire), *Khady Faye* (Secrétaire, UNCHK) puis « Enregistrer l'accord » | Les 3 membres apparaissent sur la fiche |
+| 6a. Ajouter une activité programmée | Bloc « Activités », bouton « + Activité » | Titre : *Séminaire de lancement de la mobilité* ; Date : 20/11/2026 ; Statut : Programmée ; Lieu : *Campus UNCHK, Dakar* puis « Ajouter l'activité » | Activité « Programmée » |
+| 6b. Renseigner son déroulement | Sur l'activité, bouton « Renseigner le déroulement » | Statut : Réalisée ; Date de réalisation : 21/11/2026 ; Compte rendu : *18 participants, calendrier 2027 validé* puis « Enregistrer le déroulement » | Activité « Réalisée », compte rendu affiché, « prévue le 20/11/2026 » |
 | 7. Consulter la fiche complète | Recharger la fiche (ou y revenir par « Accords ») | — | Informations, version scannée, comité (3 membres), activité réalisée avec son compte rendu |
 
 Points à montrer au passage : la référence proposée automatiquement (étape 2), le message d'erreur si l'on enregistre

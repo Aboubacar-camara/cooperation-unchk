@@ -82,9 +82,9 @@ Mermaid ne propose pas de diagramme de cas d'utilisation UML ; nous l'avons repr
 
 ```mermaid
 flowchart LR
-    V(["👤 Visiteur"])
-    G(["👤 Gestionnaire"])
-    A(["👤 Administrateur"])
+    V(["Visiteur"])
+    G(["Gestionnaire"])
+    A(["Administrateur"])
 
     subgraph SP["Site public"]
         UC1(["Consulter les chiffres clés"])

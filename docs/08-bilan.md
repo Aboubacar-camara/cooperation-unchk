@@ -44,7 +44,13 @@ animations, et respect de `prefers-reduced-motion`.
 l'ouvrir dans le navigateur alors que l'API est protégée par un jeton : un simple lien `<a href>` n'envoie pas le jeton,
 nous passons donc par `HttpClient` pour récupérer le fichier.
 
-[À COMPLÉTER PAR L'ÉTUDIANT : la difficulté qui m'a personnellement pris le plus de temps et comment je l'ai surmontée.]
+**La connexion refusée (erreur 403).** La difficulté qui m'a personnellement pris le plus de temps est apparue à la fin,
+en testant l'application dans GitHub Codespaces : la page de connexion affichait « Le serveur ne répond pas » alors que
+le backend tournait bien. En regardant l'onglet *Réseau* du navigateur, j'ai vu que la requête recevait en réalité une
+erreur 403 : la configuration CORS du backend n'autorisait pas l'adresse publique de Codespaces. J'ai d'abord corrigé
+le message affiché (pour distinguer mauvais mot de passe, serveur arrêté et refus du serveur), puis j'ai réglé le problème
+à la source en faisant passer les appels par le proxy d'Angular, qui présente au backend l'origine autorisée
+`http://localhost:4200`. J'en retiens qu'un message d'erreur trop général fait perdre beaucoup de temps.
 
 ## 8.3 Limites de la version actuelle
 
@@ -82,11 +88,22 @@ nous passons donc par `HttpClient` pour récupérer le fichier.
 
 ## 8.5 Apports personnels
 
-[À COMPLÉTER PAR L'ÉTUDIANT : ce que ce projet m'a appris sur le plan technique (Spring Boot, JHipster, Angular, Git, tests).]
+**Sur le plan technique**, j'ai compris concrètement l'organisation en couches d'une application Spring Boot
+(contrôleur, service, dépôt, entité, DTO) et l'intérêt de ne pas mettre les règles métier dans les contrôleurs.
+JHipster m'a appris à lire du code que je n'avais pas écrit avant d'y ajouter le mien. Côté Angular, j'ai pratiqué
+les composants standalone, les formulaires réactifs avec des validateurs personnalisés et les appels HTTP protégés
+par un jeton JWT. J'ai aussi découvert Liquibase pour faire évoluer la base sans la recréer, et Testcontainers pour tester
+avec une vraie base PostgreSQL.
 
-[À COMPLÉTER PAR L'ÉTUDIANT : ce que ce projet m'a appris sur l'organisation du travail et la gestion d'un projet.]
+**Sur l'organisation**, découper le projet en phases (backend, site public, espace gestionnaire, tests, documentation)
+m'a évité de tout commencer en même temps. Faire de petits commits avec des messages clairs m'a permis de retrouver
+facilement quand et pourquoi une modification avait été faite. Partir de maquettes validées a aussi évité de longues
+hésitations sur l'interface.
 
-[À COMPLÉTER PAR L'ÉTUDIANT : ce que je ferais différemment si je recommençais.]
+**Si je recommençais**, j'écrirais les tests de bout en bout dès le début plutôt que de vérifier les parcours à la main,
+et je testerais plus tôt l'application dans les conditions réelles d'utilisation (autre machine, autre adresse),
+ce qui m'aurait fait découvrir le problème de CORS bien avant la fin. Je tiendrais aussi le journal de bord
+de façon plus régulière.
 
 ## 8.6 Conclusion
 
@@ -95,4 +112,7 @@ pour un besoin réel du Service de la Coopération de l'UNCHK. L'application cen
 automatiquement les règles de gestion, signale les échéances proches et met en valeur les partenariats de l'université
 auprès du public. Les limites listées ci-dessus constituent une base de travail claire pour une version suivante.
 
-[À COMPLÉTER PAR L'ÉTUDIANT : conclusion personnelle.]
+Sur le plan personnel, ce projet a été ma première application complète en Java. Il m'a montré qu'un logiciel utile
+ne se limite pas au code : il faut comprendre le besoin du service, respecter des règles de gestion précises,
+tester, documenter et pouvoir expliquer chaque choix. Je termine ce projet plus à l'aise avec Spring Boot et Angular,
+et avec l'envie de le voir un jour déployé et utilisé par le Service de la Coopération.

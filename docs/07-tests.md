@@ -22,7 +22,7 @@ pour que les tests ne dépendent pas de la date à laquelle on les lance.
 
 ## 7.2 Tests unitaires du backend : `AccordReglesTest`
 
-Fichier : `backend/src/test/java/sn/unchk/cooperation/service/AccordReglesTest.java` — **15 tests**.
+Fichier : `backend/src/test/java/sn/unchk/cooperation/service/AccordReglesTest.java`, soit **15 tests**.
 
 | Groupe | Cas testé | Résultat attendu |
 |---|---|---|
@@ -45,7 +45,7 @@ Fichier : `backend/src/test/java/sn/unchk/cooperation/service/AccordReglesTest.j
 Les cas **limites** (89 / 90 jours, fin aujourd'hui, dates égales) sont importants : c'est là que se cachent
 les erreurs de type `<` au lieu de `<=`.
 
-### `ActiviteReglesTest` — règle des activités (3 tests)
+### `ActiviteReglesTest` : règle des activités (3 tests)
 
 | Cas testé | Résultat attendu |
 |---|---|
@@ -55,22 +55,22 @@ les erreurs de type `<` au lieu de `<=`.
 
 ## 7.3 Tests d'intégration du backend
 
-### `SitePublicResourceIT` — API publique et sécurité (10 tests)
+### `SitePublicResourceIT` : API publique et sécurité (10 tests)
 
 | Test | Vérification |
 |---|---|
-| Les accords publics sont accessibles sans connexion | `GET /api/public/accords` → 200, seuls les accords `visiblePublic` |
-| Les partenaires, statistiques et modèles sont publics | `GET /api/public/...` → 200 |
-| Une demande de partenariat est enregistrée sans connexion | `POST /api/public/demandes-partenariat` → 201 |
-| Une demande avec un e-mail invalide est refusée | → 400 |
-| L'API métier est refusée sans connexion | `GET /api/accords` → 401 |
-| L'API métier est refusée à un simple utilisateur | rôle `ROLE_USER` → 403 |
-| Le gestionnaire accède au tableau de bord | `GET /api/dashboard` → 200 |
-| Une référence en double est refusée | → 400 `error.referenceexiste` |
-| Un avenant sans parent est refusé | → 400 `error.avenantsansparent` |
+| Les accords publics sont accessibles sans connexion | `GET /api/public/accords` renvoie 200, seuls les accords `visiblePublic` |
+| Les partenaires, statistiques et modèles sont publics | `GET /api/public/...` renvoie 200 |
+| Une demande de partenariat est enregistrée sans connexion | `POST /api/public/demandes-partenariat` renvoie 201 |
+| Une demande avec un e-mail invalide est refusée | Erreur 400 |
+| L'API métier est refusée sans connexion | `GET /api/accords` renvoie 401 |
+| L'API métier est refusée à un simple utilisateur | rôle `ROLE_USER` renvoie 403 |
+| Le gestionnaire accède au tableau de bord | `GET /api/dashboard` renvoie 200 |
+| Une référence en double est refusée | Erreur 400 `error.referenceexiste` |
+| Un avenant sans parent est refusé | Erreur 400 `error.avenantsansparent` |
 | Le statut est calculé automatiquement | un accord enregistré avec une fin dans 30 jours devient `ECHEANCE_PROCHE` |
 
-### `FicheAccordResourceIT` — formulaire complet et recherche (10 tests)
+### `FicheAccordResourceIT` : formulaire complet et recherche (10 tests)
 
 | Test | Vérification |
 |---|---|
@@ -85,14 +85,14 @@ les erreurs de type `<` au lieu de `<=`.
 | Recherche par mot-clé et par région | `recherche.contains` et `region.equals` renvoient les bons accords |
 | Prochaine référence | suit la dernière référence de l'année |
 
-### `GestionPartenairesIT` — écrans Partenaires et demandes (4 tests)
+### `GestionPartenairesIT` : écrans Partenaires et demandes (4 tests)
 
 | Test | Vérification |
 |---|---|
-| Un partenaire avec des accords ne peut pas être supprimé | `DELETE /api/partenaires/{id}` → 400 `error.partenaireavecaccords`, le partenaire est toujours en base |
-| Un partenaire sans accord peut être supprimé | → 204, le partenaire n'est plus en base |
-| Le gestionnaire consulte et traite les demandes | `GET /api/demandes-partenariat` → 200 ; `PATCH …?traitee=true` → la demande est marquée traitée en base |
-| Les demandes sont refusées à un simple utilisateur | rôle `ROLE_USER` → 403 |
+| Un partenaire avec des accords ne peut pas être supprimé | `DELETE /api/partenaires/{id}` renvoie 400 `error.partenaireavecaccords`, le partenaire est toujours en base |
+| Un partenaire sans accord peut être supprimé | Réponse 204, le partenaire n'est plus en base |
+| Le gestionnaire consulte et traite les demandes | `GET /api/demandes-partenariat` renvoie 200 ; `PATCH …?traitee=true` : la demande est marquée traitée en base |
+| Les demandes sont refusées à un simple utilisateur | rôle `ROLE_USER` renvoie 403 |
 
 ### Tests générés par JHipster
 
@@ -102,7 +102,7 @@ Nous les avons conservés ; certains ont été adaptés car l'utilisateur de tes
 
 ## 7.4 Tests unitaires du frontend
 
-Commande : `cd frontend && npm test` — **20 tests** dans 10 fichiers.
+Commande : `cd frontend && npm test`, soit **20 tests** dans 10 fichiers.
 
 | Fichier | Vérification |
 |---|---|
