@@ -1,0 +1,93 @@
+# 8. Bilan
+
+## 8.1 Ce qui a été réalisé
+
+| Objectif | État |
+|---|---|
+| API REST sécurisée (JWT, rôles gestionnaire et administrateur) | Réalisé |
+| Règles métier : statut calculé (90 jours), dates, avenant, référence unique | Réalisé et testé |
+| API publique en lecture seule et demandes de partenariat | Réalisé et testé |
+| Site public fidèle à la maquette 01 | Réalisé |
+| Tableau de bord, recherche multicritère, fiche, formulaire, cartographie (maquettes 02 à 06) | Réalisé |
+| Export CSV de la recherche, export PNG de la carte | Réalisé |
+| Données de démonstration | Réalisé (13 partenaires fictifs, 18 accords) |
+| Documentation du projet | Réalisé (le présent dossier) |
+
+## 8.2 Difficultés rencontrées
+
+**Prise en main de JHipster.** JHipster génère en une commande des centaines de fichiers. Il nous a fallu du temps
+pour comprendre ce qui était généré (entités, DTO, mappers, `Criteria`, `QueryService`…) et **où ajouter notre propre code**
+sans tout casser. Nous avons choisi de garder le code généré tel quel autant que possible et de mettre le code métier
+dans des classes séparées (`AccordRegles`, `FicheAccordService`, `TableauDeBordService`…), commentées en français.
+
+**Adapter la sécurité aux rôles.** Par défaut, JHipster autorise tout utilisateur connecté à utiliser l'API.
+Nous avons ajouté le rôle `ROLE_GESTIONNAIRE` et restreint `/api/**` à ce rôle. Conséquence : une partie des tests générés
+échouaient, car leur utilisateur de test n'avait pas ce rôle ; nous avons dû les adapter.
+
+**Un statut à la fois stocké et calculé.** Le statut « échéance proche » dépend de la date du jour : il change
+sans que personne ne modifie l'accord. Nous l'avons stocké en base (pour pouvoir filtrer dessus dans la recherche)
+et nous le recalculons à chaque enregistrement, au démarrage de l'application et chaque nuit (tâche planifiée).
+Pour tester ce calcul, nous avons dû passer la date du jour en paramètre.
+
+**Enregistrer un accord complet en une fois.** Le formulaire (maquette 05) contient l'accord, éventuellement un nouveau
+partenaire, la version scannée et le comité avec ses membres. Avec les seuls services CRUD générés, il aurait fallu
+enchaîner plusieurs requêtes, et une erreur au milieu aurait laissé des données incomplètes. Nous avons écrit un point
+d'accès unique (`POST /api/accords/formulaire`) qui enregistre tout dans **une seule transaction**.
+
+**Reproduire fidèlement le design.** Les maquettes HTML fixaient des tailles, couleurs et espacements précis.
+Les transformer en composants Angular réutilisables tout en restant fidèles au pixel près a demandé beaucoup d'allers-retours.
+La **carte du monde animée** a été la partie la plus délicate : projection des coordonnées GPS, courbes de Bézier,
+animations, et respect de `prefers-reduced-motion`.
+
+**Les fichiers.** Il a fallu choisir comment transmettre la version scannée (encodage base64 dans le JSON) et comment
+l'ouvrir dans le navigateur alors que l'API est protégée par un jeton : un simple lien `<a href>` n'envoie pas le jeton,
+nous passons donc par `HttpClient` pour récupérer le fichier.
+
+[À COMPLÉTER PAR L'ÉTUDIANT : la difficulté qui m'a personnellement pris le plus de temps et comment je l'ai surmontée.]
+
+## 8.3 Limites de la version actuelle
+
+- Les entrées **« Partenaires »**, **« Modèles de documents »** et **« Administration »** du menu latéral sont affichées
+  (elles font partie de la maquette) mais n'ont pas encore d'écran : ces données sont pour l'instant gérées
+  par l'API (CRUD JHipster, Swagger) ou à travers le formulaire d'accord.
+- Les **demandes de partenariat** sont enregistrées en base mais il n'existe pas encore d'écran pour les consulter
+  et les traiter.
+- Les **membres de comité** n'ont pas de compte et ne peuvent pas consulter les accords qu'ils suivent.
+- Les fichiers sont stockés **dans la base de données** : c'est simple, mais la base grossira vite avec beaucoup de scans.
+- Aucune **notification** n'est envoyée lorsqu'une échéance approche : il faut consulter le tableau de bord.
+- L'application n'a **pas été déployée** sur un serveur : elle fonctionne en local.
+- Il n'y a pas de tests de bout en bout automatisés (voir [07-tests.md](07-tests.md)).
+- L'interface est en français uniquement (le backend prévoit l'anglais, pas le frontend).
+
+## 8.4 Perspectives
+
+1. **Notifications d'échéance par e-mail** : la tâche planifiée qui recalcule les statuts chaque nuit pourrait envoyer
+   un e-mail au gestionnaire et au président du comité 90, 60 et 30 jours avant la fin d'un accord
+   (JHipster fournit déjà un `MailService`).
+2. **Écrans de gestion** des partenaires, des modèles de documents, des demandes de partenariat et des utilisateurs.
+3. **Espace membre de comité** : un rôle `ROLE_COMITE` donnant accès en lecture aux accords suivis et la possibilité
+   de déposer des comptes rendus.
+4. **Déploiement** : construire une image Docker du backend, servir le frontend compilé, une base PostgreSQL de production
+   avec des identifiants fournis par variables d'environnement, HTTPS, et une intégration continue (GitHub Actions)
+   qui lance les tests à chaque `push`.
+5. **Stockage des fichiers** hors de la base (dossier serveur ou stockage objet) pour les gros volumes.
+6. **Tests de bout en bout** avec Playwright ou Cypress sur les parcours principaux.
+7. **Version anglaise** de l'interface pour les partenaires internationaux.
+8. **Statistiques avancées** : évolution du nombre d'accords par année, activités réalisées par domaine.
+
+## 8.5 Apports personnels
+
+[À COMPLÉTER PAR L'ÉTUDIANT : ce que ce projet m'a appris sur le plan technique (Spring Boot, JHipster, Angular, Git, tests).]
+
+[À COMPLÉTER PAR L'ÉTUDIANT : ce que ce projet m'a appris sur l'organisation du travail et la gestion d'un projet.]
+
+[À COMPLÉTER PAR L'ÉTUDIANT : ce que je ferais différemment si je recommençais.]
+
+## 8.6 Conclusion
+
+Ce projet nous a permis de réaliser une application web complète, de l'analyse des besoins jusqu'aux tests,
+pour un besoin réel du Service de la Coopération de l'UNCHK. L'application centralise les accords, applique
+automatiquement les règles de gestion, signale les échéances proches et met en valeur les partenariats de l'université
+auprès du public. Les limites listées ci-dessus constituent une base de travail claire pour une version suivante.
+
+[À COMPLÉTER PAR L'ÉTUDIANT : conclusion personnelle.]
