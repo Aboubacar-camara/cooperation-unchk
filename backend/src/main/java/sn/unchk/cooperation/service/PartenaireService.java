@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import sn.unchk.cooperation.domain.Partenaire;
+import sn.unchk.cooperation.repository.AccordRepository;
 import sn.unchk.cooperation.repository.PartenaireRepository;
 import sn.unchk.cooperation.service.dto.PartenaireDTO;
 import sn.unchk.cooperation.service.mapper.PartenaireMapper;
@@ -23,9 +24,16 @@ public class PartenaireService {
 
     private final PartenaireMapper partenaireMapper;
 
-    public PartenaireService(PartenaireRepository partenaireRepository, PartenaireMapper partenaireMapper) {
+    private final AccordRepository accordRepository;
+
+    public PartenaireService(
+        PartenaireRepository partenaireRepository,
+        PartenaireMapper partenaireMapper,
+        AccordRepository accordRepository
+    ) {
         this.partenaireRepository = partenaireRepository;
         this.partenaireMapper = partenaireMapper;
+        this.accordRepository = accordRepository;
     }
 
     /**
@@ -93,6 +101,14 @@ public class PartenaireService {
      */
     public void delete(Long id) {
         LOG.debug("Request to delete Partenaire : {}", id);
+        // Règle métier : un partenaire qui a signé des accords ne peut pas être supprimé
+        // (sinon ses accords perdraient leur partenaire). Réponse 400 avec un message clair.
+        if (accordRepository.existsByPartenaireId(id)) {
+            throw new RegleMetierException(
+                "Ce partenaire a des accords : il ne peut pas être supprimé.",
+                "partenaireavecaccords"
+            );
+        }
         partenaireRepository.deleteById(id);
     }
 }

@@ -22,6 +22,9 @@ public interface AccordRepository extends JpaRepository<Accord, Long>, JpaSpecif
     /** Vrai si un AUTRE accord (id différent) porte déjà cette référence (modification). */
     boolean existsByReferenceIgnoreCaseAndIdNot(String reference, Long id);
 
+    /** Vrai si le partenaire a au moins un accord (on ne peut alors pas le supprimer). */
+    boolean existsByPartenaireId(Long partenaireId);
+
     /** Accords publiés sur le site public, du plus récent au plus ancien (partenaire chargé en même temps). */
     @Query(
         "select accord from Accord accord left join fetch accord.partenaire where accord.visiblePublic = true order by accord.dateSignature desc"
