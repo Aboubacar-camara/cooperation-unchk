@@ -90,7 +90,9 @@ Chaque entité possède les mêmes opérations :
 avec `<entités>` = `accords`, `partenaires`, `activites`, `comite-suivis`, `membre-comites`, `document-accords`,
 `modele-documents`. Rôle requis : **gestionnaire**. Les règles métier (dates, avenant, référence unique, statut calculé)
 s'appliquent aussi à `POST` et `PUT /api/accords`. `DELETE /api/partenaires/{id}` renvoie une erreur 400
-(`error.partenaireavecaccords`) si le partenaire a des accords.
+(`error.partenaireavecaccords`) si le partenaire a des accords. `POST`, `PUT` et `PATCH /api/activites` refusent
+une activité `REALISEE` sans `dateRealisation` (`error.activitesansdaterealisation`). Le déroulement d'une activité
+est enregistré par `PUT /api/activites/{id}` (statut, date de réalisation, lieu, compte rendu dans `description`).
 
 ## 4.5 Administration
 

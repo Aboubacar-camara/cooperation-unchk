@@ -45,6 +45,14 @@ Fichier : `backend/src/test/java/sn/unchk/cooperation/service/AccordReglesTest.j
 Les cas **limites** (89 / 90 jours, fin aujourd'hui, dates égales) sont importants : c'est là que se cachent
 les erreurs de type `<` au lieu de `<=`.
 
+### `ActiviteReglesTest` — règle des activités (3 tests)
+
+| Cas testé | Résultat attendu |
+|---|---|
+| Activité réalisée sans date de réalisation | erreur `activitesansdaterealisation` |
+| Activité réalisée avec sa date | aucune erreur |
+| Activité programmée sans date de réalisation | aucune erreur |
+
 ## 7.3 Tests d'intégration du backend
 
 ### `SitePublicResourceIT` — API publique et sécurité (10 tests)
@@ -94,11 +102,11 @@ Nous les avons conservés ; certains ont été adaptés car l'utilisateur de tes
 
 ## 7.4 Tests unitaires du frontend
 
-Commande : `cd frontend && npm test` — **19 tests** dans 10 fichiers.
+Commande : `cd frontend && npm test` — **20 tests** dans 10 fichiers.
 
 | Fichier | Vérification |
 |---|---|
-| `regles-formulaire.spec.ts` | Date de fin postérieure à la signature ; accord parent obligatoire pour un avenant ; partenaire existant ou nouveau partenaire avec son pays ; président obligatoire dès qu'un membre est saisi ; format et taille de la version scannée |
+| `regles-formulaire.spec.ts` | Date de fin postérieure à la signature ; accord parent obligatoire pour un avenant ; partenaire existant ou nouveau partenaire avec son pays ; président obligatoire dès qu'un membre est saisi ; format et taille de la version scannée ; date de réalisation obligatoire pour une activité réalisée |
 | `export-csv.spec.ts` | Les valeurs contenant `;` ou des guillemets sont correctement protégées dans le CSV |
 | `world-map.spec.ts` | Dakar est placé à la position de la maquette (45,16 % ; 48,02 %) ; une courbe est tracée vers chaque ville sauf Dakar |
 | `status-badge.spec.ts` | La pastille « Échéance proche » est orange |
@@ -138,6 +146,7 @@ pendant la saisie, et le backend les revérifie car on ne peut pas faire confian
 | R-20 | Ajouter un modèle publié, puis le retirer du site | Il apparaît puis disparaît des « Documents à télécharger » du site public | |
 | R-21 | Désactiver le compte `ousmane.ndiaye` (en tant que `mariama.sall`) puis tenter de se connecter avec | Connexion refusée | |
 | R-22 | Se connecter en `fatou.diop` et ouvrir `/admin/administration` | Entrée absente du menu, redirection vers le tableau de bord | |
+| R-23 | Jouer le parcours de démonstration complet (guide utilisateur § 6.11) : convention signée, scan, recherche, comité, activité et son déroulement, fiche complète | Chaque étape donne le résultat attendu du § 6.11 | |
 
 La colonne « Résultat obtenu » est à remplir lors de la recette.
 
@@ -147,9 +156,10 @@ Dernière exécution (6 décembre 2026) :
 
 | Commande | Résultat |
 |---|---|
-| `./mvnw verify` (backend) | **99 tests unitaires** et **358 tests d'intégration** réussis, 0 échec (dont les 15 + 10 + 10 + 4 tests écrits par nous) |
-| `npm test` (frontend) | **19 tests** réussis dans 10 fichiers, 0 échec |
+| `./mvnw verify` (backend) | **102 tests unitaires** et **358 tests d'intégration** réussis, 0 échec (dont les 15 + 3 + 10 + 10 + 4 tests écrits par nous) |
+| `npm test` (frontend) | **20 tests** réussis dans 10 fichiers, 0 échec |
 | `npm run build` (frontend) | compilation de production réussie |
+| Parcours de démonstration (§ 6.11 du guide) | joué de bout en bout dans un navigateur (Chromium piloté par script) : 7 étapes réussies, aucune erreur dans la console |
 
 ## 7.7 Limites
 

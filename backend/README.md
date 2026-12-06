@@ -105,7 +105,8 @@ Elles se trouvent dans `service/AccordRegles.java` (testées par `AccordReglesTe
 - la **date de fin** doit être postérieure à la date de signature ;
 - un **avenant** doit obligatoirement avoir un accord parent ;
 - la **référence** d'un accord est unique ;
-- un **partenaire** qui a des accords ne peut pas être supprimé (`PartenaireService`, erreur `error.partenaireavecaccords`).
+- un **partenaire** qui a des accords ne peut pas être supprimé (`PartenaireService`, erreur `error.partenaireavecaccords`) ;
+- une **activité réalisée** doit avoir une date de réalisation (`ActiviteRegles`, testée par `ActiviteReglesTest`, erreur `error.activitesansdaterealisation`).
 
 Le formulaire complet (`FicheAccordService`) ajoute :
 
