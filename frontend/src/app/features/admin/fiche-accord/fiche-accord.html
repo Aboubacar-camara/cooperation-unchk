@@ -1,0 +1,286 @@
+@if (fiche(); as f) {
+  <div class="fil-ariane">
+    <a routerLink="/admin/tableau-de-bord">Tableau de bord</a> /
+    <a routerLink="/admin/accords">Accords</a> / {{ f.accord.reference }}
+  </div>
+
+  <div class="entete">
+    <div class="entete-texte">
+      <div class="pastilles">
+        <span class="reference">{{ f.accord.reference }}</span>
+        <app-status-badge [statut]="f.accord.statut" [complement]="complementStatut(f)" />
+        @if (f.accord.visiblePublic) {
+          <span class="pastille-info">Visible sur le site public</span>
+        } @else {
+          <span class="pastille-info grise">Non publié sur le site public</span>
+        }
+      </div>
+      <h1 class="titre-admin">{{ f.accord.intitule }}</h1>
+      <div class="partenaire">{{ f.partenaire.nom }} · {{ lieuPartenaire(f) }}</div>
+    </div>
+    <div class="actions">
+      <a class="btn2" routerLink="/admin/nouvel-accord" [queryParams]="{ parent: f.accord.id }"
+        >Ajouter un avenant</a
+      >
+      <a class="btn-admin" [routerLink]="['/admin/accords', f.accord.id, 'modifier']"
+        >Modifier l'accord</a
+      >
+    </div>
+  </div>
+
+  @if (message()) {
+    <div class="succes" role="status">{{ message() }}</div>
+  }
+  @if (erreur()) {
+    <div class="alerte" role="alert">{{ erreur() }}</div>
+  }
+
+  <div class="colonnes">
+    <div class="colonne-principale">
+      <!-- Informations générales -->
+      <section class="card">
+        <h2 class="card-titre">Informations générales</h2>
+        <dl class="dl">
+          <div>
+            <dt>Type</dt>
+            <dd>{{ libellesType[f.accord.type] }}</dd>
+          </div>
+          <div>
+            <dt>Domaine</dt>
+            <dd>{{ libellesDomaine[f.accord.domaine] }}</dd>
+          </div>
+          <div>
+            <dt>Accord parent</dt>
+            <dd>
+              @if (f.accord.accordParent; as parent) {
+                <a [routerLink]="['/admin/accords', parent.id]">
+                  {{ parent.reference }}{{ parent.type ? ' · ' + libellesType[parent.type] : '' }}
+                </a>
+              } @else {
+                —
+              }
+            </dd>
+          </div>
+          <div>
+            <dt>Date de signature</dt>
+            <dd>{{ f.accord.dateSignature | date: 'dd MMM y' }}</dd>
+          </div>
+          <div>
+            <dt>Entrée en vigueur</dt>
+            <dd>
+              {{
+                f.accord.dateEntreeVigueur ? (f.accord.dateEntreeVigueur | date: 'dd MMM y') : '—'
+              }}
+            </dd>
+          </div>
+          <div>
+            <dt>Date de fin</dt>
+            <dd>{{ f.accord.dateFin ? (f.accord.dateFin | date: 'dd MMM y') : '—' }}</dd>
+          </div>
+          <div>
+            <dt>Reconduction</dt>
+            <dd>{{ libellesReconduction[f.accord.reconduction] }}</dd>
+          </div>
+          <div>
+            <dt>Partenaire</dt>
+            <dd>
+              {{ f.partenaire.nom }}{{ f.partenaire.sigle ? ' (' + f.partenaire.sigle + ')' : '' }}
+            </dd>
+          </div>
+          <div>
+            <dt>Site web</dt>
+            <dd>
+              @if (f.partenaire.siteWeb) {
+                <a [href]="f.partenaire.siteWeb" target="_blank" rel="noopener">{{
+                  f.partenaire.siteWeb
+                }}</a>
+              } @else {
+                —
+              }
+            </dd>
+          </div>
+        </dl>
+        <div class="objet">
+          <div class="objet-titre">Objet</div>
+          <p>{{ f.accord.objet || 'Aucun objet renseigné.' }}</p>
+        </div>
+      </section>
+
+      <!-- Activités -->
+      <section class="card">
+        <div class="card-entete">
+          <h2 class="card-titre">Activités</h2>
+          <div class="onglets" role="group" aria-label="Filtrer les activités">
+            @for (o of ongletsActivites; track o.valeur) {
+              <button
+                type="button"
+                class="chip-admin"
+                [attr.aria-pressed]="filtreActivites() === o.valeur"
+                (click)="filtreActivites.set(o.valeur)"
+              >
+                {{ o.libelle }}
+              </button>
+            }
+            <button
+              type="button"
+              class="btn2 petit"
+              [attr.aria-expanded]="formulaireActiviteOuvert()"
+              (click)="formulaireActiviteOuvert.set(!formulaireActiviteOuvert())"
+            >
+              + Activité
+            </button>
+          </div>
+        </div>
+
+        @if (formulaireActiviteOuvert()) {
+          <form
+            class="nouvelle-activite"
+            [formGroup]="formulaireActivite"
+            (ngSubmit)="ajouterActivite()"
+            novalidate
+          >
+            <label class="fld large">Titre *<input type="text" formControlName="titre" /></label>
+            <label class="fld">Date *<input type="date" formControlName="datePrevue" /></label>
+            <label class="fld">
+              Statut
+              <select formControlName="statut">
+                <option value="PROGRAMMEE">Programmée</option>
+                <option value="REALISEE">Réalisée</option>
+                <option value="ANNULEE">Annulée</option>
+              </select>
+            </label>
+            <label class="fld">Lieu<input type="text" formControlName="lieu" /></label>
+            <label class="fld large"
+              >Description<input type="text" formControlName="description"
+            /></label>
+            <div class="boutons-activite">
+              <button type="button" class="btn-lien" (click)="formulaireActiviteOuvert.set(false)">
+                Annuler
+              </button>
+              <button type="submit" class="btn-admin">Ajouter l'activité</button>
+            </div>
+          </form>
+        }
+
+        <div>
+          @for (a of activitesAffichees(); track a.id) {
+            <div class="activite">
+              <div class="activite-date">
+                <div class="jour">{{ a.dateRealisation ?? a.datePrevue | date: 'dd' }}</div>
+                <div class="mois">{{ a.dateRealisation ?? a.datePrevue | date: 'MMM y' }}</div>
+              </div>
+              <div class="activite-texte">
+                <div class="activite-titre">{{ a.titre }}</div>
+                <div class="secondaire">{{ detailActivite(a) }}</div>
+              </div>
+              <span
+                class="pastille-info"
+                [class.verte]="a.statut === 'REALISEE'"
+                [class.grise]="a.statut === 'ANNULEE'"
+                >{{ libellesStatutActivite[a.statut] }}</span
+              >
+            </div>
+          } @empty {
+            <p class="vide">Aucune activité pour ce filtre.</p>
+          }
+        </div>
+      </section>
+    </div>
+
+    <div class="colonne-laterale">
+      <!-- Version scannée -->
+      <section class="card">
+        <h2 class="card-titre petit">Version scannée</h2>
+        @if (versionSignee(); as doc) {
+          <div class="fichier">
+            <div class="icone-fichier">{{ extensionFichier(doc.fichierContentType) }}</div>
+            <div class="fichier-texte">
+              <div class="fichier-nom">{{ doc.nomFichier }}</div>
+              <div class="secondaire">{{ tailleLisible(doc.taille) }}</div>
+            </div>
+          </div>
+          <div class="boutons-fichier">
+            <button type="button" class="btn2" (click)="consulter(doc)">Consulter</button>
+            <label class="btn2">
+              {{ envoiScan() ? 'Envoi…' : 'Remplacer' }}
+              <input
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+                class="visually-hidden"
+                (change)="remplacerScan($event)"
+              />
+            </label>
+          </div>
+        } @else {
+          <p class="vide">Aucune version signée n'a été déposée.</p>
+          <label class="btn2 pleine-largeur">
+            {{ envoiScan() ? 'Envoi…' : 'Déposer la convention signée' }}
+            <input
+              type="file"
+              accept=".pdf,.jpg,.jpeg,.png"
+              class="visually-hidden"
+              (change)="remplacerScan($event)"
+            />
+          </label>
+        }
+        @for (doc of autresDocuments(); track doc.id) {
+          <button type="button" class="autre-document" (click)="consulter(doc)">
+            {{ doc.nomFichier }} · {{ tailleLisible(doc.taille) }}
+          </button>
+        }
+      </section>
+
+      <!-- Comité de suivi -->
+      <section class="card">
+        <div class="card-entete serre">
+          <h2 class="card-titre">Comité de suivi</h2>
+          <a
+            class="btn-lien gerer"
+            [routerLink]="['/admin/accords', f.accord.id, 'modifier']"
+            fragment="comite"
+            >Gérer</a
+          >
+        </div>
+        @for (m of f.membres; track m.id) {
+          <div class="membre">
+            <div class="initiales" [class.unchk]="m.etablissement === 'UNCHK'">
+              {{ initiales(m.nomComplet) }}
+            </div>
+            <div class="membre-texte">
+              <div class="membre-nom">{{ m.nomComplet }}</div>
+              <div class="secondaire">{{ roleMembre(m, f) }}</div>
+            </div>
+          </div>
+        } @empty {
+          <p class="vide bordure">Aucun comité de suivi n'est encore désigné.</p>
+        }
+      </section>
+
+      <!-- Avenants -->
+      <section class="card">
+        <h2 class="card-titre serre">Avenants</h2>
+        @for (av of f.avenants; track av.id) {
+          <a class="avenant" [routerLink]="['/admin/accords', av.id]">
+            <div class="avenant-titre">{{ av.intitule }}</div>
+            <div class="secondaire">
+              Signé le {{ av.dateSignature | date: 'dd MMM y'
+              }}{{ av.documentJoint ? ' · PDF joint' : '' }}
+            </div>
+          </a>
+        } @empty {
+          <div class="ligne secondaire">Aucun avenant pour cet accord.</div>
+        }
+        @if (urlModeleAvenant(); as url) {
+          <div class="ligne secondaire">
+            Télécharger le <a [href]="url" download>modèle d'avenant</a>
+          </div>
+        }
+      </section>
+    </div>
+  </div>
+} @else if (erreur()) {
+  <div class="fil-ariane"><a routerLink="/admin/accords">Accords</a></div>
+  <div class="alerte" role="alert">{{ erreur() }}</div>
+} @else {
+  <div class="message-vide">Chargement…</div>
+}

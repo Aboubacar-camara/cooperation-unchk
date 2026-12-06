@@ -1,0 +1,318 @@
+// Valeurs reprises de la maquette 04
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.entete-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .titre-admin {
+    margin: 0;
+  }
+}
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.reference {
+  font-size: 13px;
+  color: var(--texte-2);
+  font-variant-numeric: tabular-nums;
+}
+.partenaire {
+  font-size: 15px;
+  color: var(--texte-3);
+}
+
+.colonnes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+.colonne-principale {
+  flex: 2 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.colonne-laterale {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-titre.petit {
+  margin-bottom: 14px;
+}
+.card-titre.serre {
+  margin-bottom: 8px;
+}
+.card-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+
+  .card-titre {
+    margin: 0;
+  }
+  &.serre {
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+}
+
+// Liste de définitions « Informations générales »
+.dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px 24px;
+  margin: 0;
+
+  dt {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--texte-2);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  dd {
+    margin: 4px 0 0;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+}
+.objet {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--separateur);
+
+  p {
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+}
+.objet-titre {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texte-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+// Activités
+.onglets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.btn2.petit {
+  min-height: 36px;
+  font-size: 13px;
+}
+.nouvelle-activite {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: var(--fond);
+  border-radius: 12px;
+
+  .large {
+    grid-column: 1 / -1;
+  }
+}
+.boutons-activite {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+.activite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--separateur);
+  align-items: flex-start;
+}
+.activite-date {
+  width: 64px;
+  flex: none;
+  text-align: center;
+  background: var(--fond);
+  border-radius: 8px;
+  padding: 6px 0;
+}
+.jour {
+  font-family: var(--police-titre);
+  font-size: 20px;
+  font-weight: 600;
+}
+.mois {
+  font-size: 12px;
+  color: var(--texte-2);
+}
+.activite-texte {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.activite-titre {
+  font-weight: 600;
+  font-size: 15px;
+}
+.secondaire {
+  color: var(--texte-2);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+// Version scannée
+.fichier {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+}
+.icone-fichier {
+  width: 44px;
+  height: 54px;
+  flex: none;
+  border-radius: 6px;
+  background: #fbe9e7;
+  color: #b42318;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+.fichier-texte {
+  min-width: 0;
+}
+.fichier-nom {
+  font-weight: 600;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.boutons-fichier {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+
+  .btn2 {
+    flex: 1;
+  }
+}
+.pleine-largeur {
+  width: 100%;
+}
+label.btn2 {
+  cursor: pointer;
+}
+.autre-document {
+  display: block;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bleu);
+  cursor: pointer;
+  text-align: left;
+}
+
+// Comité de suivi
+.gerer {
+  min-height: auto;
+}
+.membre {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--separateur);
+}
+.initiales {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--fond-bleu);
+  color: var(--marine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+
+  &.unchk {
+    background: var(--fond-vert);
+  }
+}
+.membre-texte {
+  font-size: 14px;
+  min-width: 0;
+}
+.membre-nom {
+  font-weight: 600;
+}
+
+// Avenants
+.avenant {
+  display: block;
+  padding: 10px 0;
+  border-top: 1px solid var(--separateur);
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--marine);
+  &:hover .avenant-titre {
+    color: var(--bleu);
+  }
+}
+.avenant-titre {
+  font-weight: 600;
+}
+.ligne {
+  padding: 10px 0;
+  border-top: 1px solid var(--separateur);
+  font-size: 14px;
+}
+
+.vide {
+  color: var(--texte-2);
+  font-size: 14px;
+  margin: 0 0 12px;
+  &.bordure {
+    padding-top: 10px;
+    border-top: 1px solid var(--separateur);
+  }
+}
+.succes {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--fond-vert);
+  color: var(--vert-texte);
+}
