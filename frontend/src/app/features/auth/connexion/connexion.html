@@ -1,0 +1,61 @@
+<!-- Panneau gauche : photo du bâtiment sur fond marine, comme les bannières des maquettes -->
+<section class="visuel" aria-hidden="true">
+  <img src="assets/unchk-batiment.jpg" alt="" />
+  <div class="visuel-texte">
+    <div class="eyebrow-clair">Service de la Coopération</div>
+    <div class="titre visuel-titre">
+      Des partenariats qui relient l'université au Sénégal et au monde
+    </div>
+  </div>
+  <div class="barre-bas"><span></span><span></span><span></span></div>
+</section>
+
+<!-- Panneau droit : formulaire -->
+<section class="panneau">
+  <div class="carte-connexion">
+    <img
+      class="logo"
+      src="assets/logo-unchk-carre.png"
+      alt="Université numérique Cheikh Hamidou Kane"
+    />
+    <div class="barre-tricolore" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <div class="eyebrow">Espace gestionnaire</div>
+      <h1 class="titre titre-connexion">Connexion</h1>
+      <p class="intro">Plateforme de gestion des accords de coopération de l'UNCHK.</p>
+    </div>
+
+    <form [formGroup]="formulaire" (ngSubmit)="seConnecter()" novalidate>
+      @if (erreur()) {
+        <div class="alerte" role="alert">{{ erreur() }}</div>
+      }
+
+      <label class="champ">
+        Identifiant
+        <input type="text" formControlName="identifiant" autocomplete="username" />
+        @if (formulaire.controls.identifiant.touched && formulaire.controls.identifiant.invalid) {
+          <span class="erreur-champ">L'identifiant est obligatoire.</span>
+        }
+      </label>
+
+      <label class="champ">
+        Mot de passe
+        <input type="password" formControlName="motDePasse" autocomplete="current-password" />
+        @if (formulaire.controls.motDePasse.touched && formulaire.controls.motDePasse.invalid) {
+          <span class="erreur-champ">Le mot de passe est obligatoire.</span>
+        }
+      </label>
+
+      <label class="souvenir">
+        <input type="checkbox" formControlName="seSouvenir" />
+        Se souvenir de moi
+      </label>
+
+      <button type="submit" class="btn btn-principal" [disabled]="enCours()">
+        {{ enCours() ? 'Connexion…' : 'Se connecter' }}
+      </button>
+    </form>
+
+    <a routerLink="/" class="retour">← Retour au site public</a>
+  </div>
+</section>

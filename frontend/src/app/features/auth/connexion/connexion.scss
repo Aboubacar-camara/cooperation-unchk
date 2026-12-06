@@ -1,0 +1,141 @@
+// Écran de connexion (pas de maquette dédiée) : composé uniquement des éléments
+// du design validé — fond marine + photo + barre tricolore (bannière de la maquette 02),
+// logo carré, carte blanche, champs et bouton principal de l'espace gestionnaire.
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+  background: var(--fond);
+}
+
+.visuel {
+  flex: 1 1 420px;
+  position: relative;
+  min-height: 260px;
+  background: var(--marine);
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+  }
+}
+
+.visuel-texte {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--blanc);
+}
+
+.eyebrow-clair {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vert-clair);
+}
+
+.visuel-titre {
+  font-size: 44px;
+  line-height: 1;
+  max-width: 520px;
+}
+
+.barre-bas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  height: 6px;
+  span {
+    flex: 1;
+  }
+  span:nth-child(1) {
+    background: var(--bleu);
+  }
+  span:nth-child(2) {
+    background: var(--vert);
+  }
+  span:nth-child(3) {
+    background: var(--orange);
+  }
+}
+
+.panneau {
+  flex: 1 1 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.carte-connexion {
+  width: 100%;
+  max-width: 420px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre-carte);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.logo {
+  width: 88px;
+  height: auto;
+}
+
+.barre-tricolore {
+  width: 120px;
+}
+
+.titre-connexion {
+  margin-top: 6px;
+  font-size: 40px;
+}
+
+.intro {
+  margin: 8px 0 0;
+  color: var(--texte-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.souvenir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte-3);
+
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--bleu);
+  }
+}
+
+.retour {
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
