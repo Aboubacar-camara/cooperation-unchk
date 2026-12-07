@@ -34,7 +34,7 @@ npm test           # tests unitaires (Vitest) : carte, pastilles, site public, r
 
 | Identifiant | Mot de passe | Accès |
 |---|---|---|
-| `mariama.sall` | `Admin2026!` | espace gestionnaire + écran Administration |
+| `admin` | `Admin2026!` | espace gestionnaire + écran Administration |
 | `fatou.diop` | `Gestion2026!` | espace gestionnaire |
 | `ousmane.ndiaye` | `Gestion2026!` | espace gestionnaire |
 

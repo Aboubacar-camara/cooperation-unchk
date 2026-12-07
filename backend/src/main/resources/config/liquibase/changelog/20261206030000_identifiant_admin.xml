@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        Identifiant plus simple pour le compte administrateur de démonstration (contexte "dev") :
+        « mariama.sall » devient « admin ». Le mot de passe (Admin2026!), les rôles et le nom affiché
+        (Mariama Sall) ne changent pas.
+        On ajoute un nouveau changeset au lieu de modifier utilisateur.csv : ce fichier a déjà été chargé
+        et Liquibase refuserait de démarrer si son contenu changeait.
+    -->
+    <changeSet id="20261206030000-identifiant-admin" author="cooperation" context="dev">
+        <update tableName="jhi_user">
+            <column name="login" value="admin"/>
+            <where>login = 'mariama.sall'</where>
+        </update>
+    </changeSet>
+</databaseChangeLog>

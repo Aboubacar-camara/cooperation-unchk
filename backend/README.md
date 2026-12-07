@@ -53,13 +53,14 @@ Autres commandes :
 
 | Identifiant | Mot de passe | Personne (fictive) | Rôles | Accès |
 |---|---|---|---|---|
-| `mariama.sall` | `Admin2026!` | Mariama Sall, cheffe du Service de la Coopération | `ROLE_ADMIN`, `ROLE_GESTIONNAIRE` | espace gestionnaire + administration + Swagger |
+| `admin` | `Admin2026!` | Mariama Sall, cheffe du Service de la Coopération | `ROLE_ADMIN`, `ROLE_GESTIONNAIRE` | espace gestionnaire + administration + Swagger |
 | `fatou.diop` | `Gestion2026!` | Fatou Diop, chargée de coopération | `ROLE_GESTIONNAIRE` | espace gestionnaire |
 | `ousmane.ndiaye` | `Gestion2026!` | Ousmane Ndiaye, chargé de coopération | `ROLE_GESTIONNAIRE` | espace gestionnaire |
 
 Ces comptes sont créés par les données de démonstration (contexte `dev`) :
 `backend/src/main/resources/config/liquibase/demo/utilisateur.csv`. Ils remplacent les comptes génériques
-`admin` / `gestionnaire` de JHipster. Ce sont des **mots de passe de démonstration**, à changer avant toute mise en production.
+`admin` / `gestionnaire` de JHipster. Le compte de Mariama Sall a ensuite été
+renommé `admin` pour être plus simple à retenir (changelog `20261206030000_identifiant_admin.xml`). Ce sont des **mots de passe de démonstration**, à changer avant toute mise en production.
 
 Pour obtenir un jeton JWT :
 
